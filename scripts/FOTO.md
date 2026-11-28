@@ -2,8 +2,31 @@
 
 Regole per la routine giornaliera (passo "foto"). La storia d'apertura è il primo titolo in **grassetto** della prima sezione "## ".
 
+## Linee guida per tutte le immagini (Better Images of AI)
+
+Valgono per foto, poster generati e prompt Midjourney, sul Quotidiano e sul Settimanale. Fonte: *Better Images of AI: A Guide for Users and Creators* (Dihal e Duarte, 2023, betterimagesofai.org). Prima di scegliere o descrivere un'immagine controlla i quattro criteri:
+
+- **Onestà**: mostra quello che la tecnologia fa davvero oggi, niente di più. Niente futuri improbabili (un'AI medica non è un robot con lo stetoscopio).
+- **Umanità**: l'AI la fanno e la usano persone. Mostra persone al lavoro con la tecnologia (sviluppatori, chi etichetta i dati, operai, medici, insegnanti, utenti), di età, genere e origini diverse, non l'AI come una persona.
+- **Necessità**: illustra il tema vero della notizia. Una storia sull'AI in agricoltura vuole campi e trattori, una sull'energia vuole centrali e tralicci, una sul lavoro vuole uffici e persone. Non serve "disegnare l'AI" ogni volta.
+- **Specificità**: scegli l'oggetto concreto di cui si parla (un chip, un data center, un call center, una telecamera di riconoscimento facciale, un modulo, un'aula di tribunale, una miniera di terre rare), non un'"AI" generica.
+
+Da evitare sempre (foto, query, scene Midjourney):
+- robot umanoidi, androidi pensosi, robot bianchi, mani robotiche, il Terminator e ogni riferimento di fantascienza (astronavi, ologrammi, Matrix, 2001, Minority Report);
+- cervelli (luminosi, di circuiti, di neuroni), reti di nodi che "pensano", volti metà umani metà circuito;
+- codice che piove, muri di 0 e 1, schermi pieni di simboli incomprensibili;
+- la *Creazione di Adamo* con la mano del robot e ogni immagine "mistica" o divina dell'AI;
+- uomini bianchi in giacca e cravatta come simbolo di chi comanda l'AI;
+- il blu "tecnologico": bagliori, neon, glow e luci da fantascienza. Nel giorno blu del sito il blu resta un inchiostro piatto da stampa, mai luminoso.
+
+Da preferire: luoghi reali e il loro impatto (data center visti da fuori nel paesaggio, linee elettriche, acqua di raffreddamento, miniere, magazzini), persone comuni e lavoratori in contesti reali, oggetti quotidiani (telefoni, documenti, badge, telecamere, schermi di un ufficio), l'effetto sulla società (una fila, un'aula, un ospedale, un campo, un'urna). Nelle query in inglese usa parole come "workers", "office", "factory", "farm", "hospital", "classroom", "power lines", "server room", "chip factory", "warehouse", mai "artificial intelligence", "AI", "robot" o "brain" da sole.
+
+Prompt Midjourney: lo stile della casa resta lo stesso (bicromia inchiostro #16171b + colore del giorno su carta #f4f1e8, retino a mezzatinta, aspetto da manifesto, `--style raw --v 7`, niente testo, apertura del Quotidiano in `--ar 4:5`). Cambia la scena: persone anonime e diverse (nessuna persona reale riconoscibile) e oggetti o luoghi concreti della notizia. Aggiungi sempre in coda `--no text, letters, words, robot, android, humanoid, cyborg, brain, glowing, neon, hologram, binary code, matrix, circuit face, logos`.
+
+Esempio di scena giusta, per una notizia sugli agenti AI in ufficio: `a customer service worker at a desk reviewing a long checklist on a laptop while a printer outputs forms`. Sbagliata: `robotic hands typing on a keyboard`.
+
 1. **Midjourney di Carlo** vince sempre: se Carlo ha mandato un'illustrazione per quella data, usa quella (vedi `photo.illustration`).
-2. Scegli 2-3 query brevi in inglese su un soggetto generico e reale della notizia (un luogo, un edificio, un oggetto, un settore: "data center", "New York Stock Exchange", "GPU chip"; niente ritratti di privati né loghi). Dalla radice del repo:
+2. Scegli 2-3 query brevi in inglese su un soggetto specifico e reale della notizia, seguendo le linee guida qui sopra (un luogo, un edificio, un oggetto, un settore, persone al lavoro: "data center", "New York Stock Exchange", "GPU chip", "call center workers"; niente ritratti di privati né loghi, niente robot, cervelli o codice). Dalla radice del repo:
 
    ```
    python3 -I scripts/foto.py quotidiano <data> "<query1>" "<query2>"
@@ -12,10 +35,10 @@ Regole per la routine giornaliera (passo "foto"). La storia d'apertura è il pri
    Lo script prova, in ordine:
    - **Wikimedia Commons** (solo licenze libere). L'IP del cloud è condiviso e Wikimedia risponde spesso 429: lo script rispetta `Retry-After` e aspetta fino a ~4 minuti. Con la variabile `WIKIMEDIA_TOKEN` le richieste sono autenticate.
    - **Pexels**, solo se è impostata `PEXELS_API_KEY` (servono anche i domini `api.pexels.com` e `images.pexels.com` nella rete dell'ambiente).
-   - **Poster generato**: composizione astratta in bicromia (inchiostro + colore del giorno), retino a mezzatinta, 4:5. Non serve rete. Ci sono 8 composizioni (disco, sole, diagonali, griglia, rete, onde, triangoli, colonne) che ruotano con la data, quindi due giorni di fila non si somigliano.
+   - **Poster generato**: composizione astratta in bicromia (inchiostro + colore del giorno), retino a mezzatinta, 4:5. Non serve rete. Ci sono 8 composizioni (disco, sole, diagonali, griglia, registro, onde, triangoli, colonne) che ruotano con la data, quindi due giorni di fila non si somigliano.
 
    Salva `quotidiano/img/<data>.jpg` e stampa il JSON da mettere in `photo`.
-3. Guarda l'immagine scaricata (Read). Se è una foto che non c'entra o è fuorviante, cancellala e riprova con altre query.
+3. Guarda l'immagine scaricata (Read). Se è una foto che non c'entra, è fuorviante o cade in uno dei cliché da evitare (robot, cervelli, codice, blu fantascienza), cancellala e riprova con altre query o usa il poster.
 4. Campo `photo`:
    - **Foto** (`source` "Wikimedia Commons" o "Pexels"): sostituisci `alt` con una breve descrizione italiana di ciò che si vede e aggiungi `caption` = "Immagine di repertorio: ..." (mai dire che mostra l'evento).
    - **Poster generato** (`"generated": true`): tieni il JSON così com'è (`illustration`, `alt` già descrittivo, `credit`). Niente `caption`: sotto l'immagine compare solo "Grafica generata dal Quotidiano dell'AI."

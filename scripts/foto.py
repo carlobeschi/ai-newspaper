@@ -204,20 +204,27 @@ def _griglia(g, W, H, day, rnd):
     return "una griglia di quarti di cerchio, cerchi e quadrati"
 
 
-def _rete(g, W, H, day, rnd):
-    cx, cy, R = rnd.uniform(.35, .65) * W, rnd.uniform(.35, .6) * H, rnd.uniform(.35, .5) * W
-    _halftone(g, W, H, W // 54, day, lambda x, y: math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * (R * .55) ** 2)) * 1.15)
-    pts = [(rnd.uniform(.08, .92) * W, rnd.uniform(.08, .92) * H) for _ in range(rnd.randint(11, 16))]
-    for a in pts:
-        near = sorted(pts, key=lambda b: math.hypot(a[0] - b[0], a[1] - b[1]))[1:4]
-        for b in near[:rnd.randint(2, 3)]:
-            g.line([a, b], fill=INK, width=int(W * .006))
-    for k, (x, y) in enumerate(pts):
-        r = W * rnd.choice([.012, .018, .028, .045])
-        if k % 4 == 0:
-            g.ellipse([x - r * 1.8, y - r * 1.8, x + r * 1.8, y + r * 1.8], outline=INK, width=int(W * .006))
-        g.ellipse([x - r, y - r, x + r, y + r], fill=INK if k % 3 else day)
-    return "una rete di nodi e linee d'inchiostro su una nube a mezzatinta"
+def _tabella(g, W, H, day, rnd):
+    # Righe di un registro o di un foglio di dati: al posto della vecchia "rete di nodi",
+    # che ricordava i cervelli e le reti neurali da evitare (linee guida Better Images of AI).
+    m = W * .08; top = H * rnd.uniform(.1, .18); rows = rnd.randint(10, 14)
+    rh = (H * .84 - top) / rows; cols = rnd.randint(3, 5)
+    cx = [m + (W - 2 * m) * k / cols for k in range(cols + 1)]
+    hot = rnd.sample(range(rows), k=rnd.randint(2, 4))
+    g.rectangle([m, top - H * .02, W - m, top], fill=INK)
+    for r in range(rows):
+        y = top + r * rh
+        if r in hot:
+            _halftone(g, int(W - m), int(y + rh), int(W / 60), day,
+                      lambda x, yy, y=y: 1.1 if m <= x <= W - m and y <= yy <= y + rh * .9 else 0)
+        for c in range(cols):
+            x0, x1 = cx[c] + W * .012, cx[c + 1] - W * .012
+            L = (x1 - x0) * rnd.uniform(.3, .95)
+            g.rectangle([x0, y + rh * .38, x0 + L, y + rh * .38 + H * .01], fill=INK)
+        g.line([(m, y + rh), (W - m, y + rh)], fill=INK, width=max(2, int(W * .003)))
+    r = W * rnd.uniform(.07, .1); sx = rnd.choice([.2, .8]) * W; sy = H * .9
+    g.ellipse([sx - r, sy - r, sx + r, sy + r], fill=day, outline=INK, width=int(W * .008))
+    return "righe di un registro a mezzatinta, con alcune righe evidenziate"
 
 
 def _onde(g, W, H, day, rnd):
@@ -272,7 +279,7 @@ def _colonne(g, W, H, day, rnd):
     return "colonne a mezzatinta come un grafico, sotto un disco"
 
 
-LAYOUTS = [_disco, _sole, _diagonali, _griglia, _rete, _onde, _triangoli, _colonne]
+LAYOUTS = [_disco, _sole, _diagonali, _griglia, _tabella, _onde, _triangoli, _colonne]
 
 
 def poster(name, seed, path, W=960, H=1200):

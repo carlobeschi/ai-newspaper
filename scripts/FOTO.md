@@ -25,6 +25,22 @@ Prompt Midjourney: lo stile della casa resta lo stesso (bicromia inchiostro #161
 
 Esempio di scena giusta, per una notizia sugli agenti AI in ufficio: `a customer service worker at a desk reviewing a long checklist on a laptop while a printer outputs forms`. Sbagliata: `robotic hands typing on a keyboard`.
 
+### Fonte: la libreria Better Images of AI
+
+La libreria https://betterimagesofai.org/images raccoglie immagini sull'AI fatte da artisti secondo queste linee guida, gratuite con licenza **CC BY 4.0** (controlla comunque la licenza sulla scheda di ogni immagine). Si usa in due modi:
+
+1. **Come immagine d'apertura o del Settimanale**, quando una sua immagine racconta bene la notizia (temi ricorrenti: lavoro e automazione, dati e sorveglianza, "AI slop", ambiente, corsa all'AI). Dal cloud il sito è bloccato dal proxy, quindi lo script non la scarica da solo: la usiamo quando Carlo manda il link di un'immagine o quando la si può scaricare (agente web-fetch o browser). Salvala come `quotidiano/img/<data>.jpg` (o `settimanale/img/<D>-<id>.jpg`) e scrivi `photo` così, senza `illustration`, in modo che il sito la stampi in bicromia come le foto:
+
+   ```json
+   {"file": "img/<data>.jpg", "author": "<Artista [& partner]>", "license": "CC BY 4.0",
+    "source": "Better Images of AI", "page": "<link alla scheda dell'immagine, oppure https://betterimagesofai.org/images>",
+    "alt": "<cosa si vede, in italiano>",
+    "caption": "Immagine di repertorio: <descrizione>. Adattata in bicromia dal Quotidiano dell'AI."}
+   ```
+
+   La didascalia diventa "Foto: Artista / Better Images of AI · CC BY 4.0", con il link alla scheda e alla licenza: è l'attribuzione che chiede la libreria (*Artista / https://betterimagesofai.org / https://creativecommons.org/licenses/by/4.0/*). La frase "Adattata in bicromia" segnala la modifica, obbligatoria per la licenza. Copia nome dell'artista e titolo esattamente dalla scheda. Edizione inglese: `caption` "Stock image: <...>. Adapted into two colours by The AI Daily." (Settimanale inglese: "...by AI Weekly.").
+2. **Come ispirazione per i prompt Midjourney**: guarda come la libreria mostra un tema (per esempio contadine in un campo con radici che diventano reti, una segretaria tra agende e finestre di gestionali, operai sotto icone di profilazione) e riprendi l'idea della scena, non lo stile né l'immagine. Mai copiare o citare nel prompt un'opera o un artista della libreria.
+
 1. **Midjourney di Carlo** vince sempre: se Carlo ha mandato un'illustrazione per quella data, usa quella (vedi `photo.illustration`).
 2. Scegli 2-3 query brevi in inglese su un soggetto specifico e reale della notizia, seguendo le linee guida qui sopra (un luogo, un edificio, un oggetto, un settore, persone al lavoro: "data center", "New York Stock Exchange", "GPU chip", "call center workers"; niente ritratti di privati né loghi, niente robot, cervelli o codice). Dalla radice del repo:
 

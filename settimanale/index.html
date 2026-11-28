@@ -286,6 +286,8 @@ footer a{color:var(--ink)}
   const BASE=/claude|anthropic/.test(location.hostname)?'https://claude.ai/artifact/HHTyMfdodEP7ddvxxWzwyC':location.href.split('#')[0];
   const SC={"Copertina":"--c-cover","Economia":"--c-econ","Finanza":"--c-fin","Sicurezza":"--c-sec","Il commento":"--c-op","Società":"--c-soc"};
   const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // licenza con link (CC BY 4.0 lo richiede, es. immagini di Better Images of AI)
+  const licLink=l=>{const m=String(l||'').match(/^CC (BY(?:-SA)?)\s*([\d.]+)/i);return m?`<a href="https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/" target="_blank" rel="noopener">${esc(l)}</a>`:esc(l);};
   const sc=sec=>`--sc:var(${SC[sec]||'--accent'})`;
   const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
   const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
@@ -323,7 +325,7 @@ footer a{color:var(--ink)}
   function photo(p,art){
     if(art) return `<figure class="ill"><img src="${esc(art.small||art.file)}" width="${esc(art.width||1456)}" height="${esc(art.height||816)}" alt="${esc(art.alt||'')}" loading="lazy"><figcaption>${esc(art.credit||'')}.</figcaption></figure>`;
     if(!p) return '';
-    return `<figure><div class="duo"><img src="${esc(p.file)}" alt="${esc(p.alt)}" loading="lazy"></div><figcaption>${esc(p.caption||'')} Foto: ${esc(p.author)}, ${esc(p.license)}, <a href="${esc(p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>`;
+    return `<figure><div class="duo"><img src="${esc(p.file)}" alt="${esc(p.alt)}" loading="lazy"></div><figcaption>${esc(p.caption||'')} Foto: ${esc(p.author)}, ${licLink(p.license)}, <a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.source||'Wikimedia Commons')}</a>.</figcaption></figure>`;
   }
   function article(e,a,opts={}){
     const id=`a-${e.date}-${a.id}`;
@@ -450,7 +452,7 @@ footer a{color:var(--ink)}
         </div>
         <div>
           <h4>Foto di questo numero</h4>
-          <ul>${all.filter(a=>a.photo).map(a=>`<li>${esc(a.title)}: ${esc(a.photo.author)}, ${esc(a.photo.license)}, <a href="${esc(a.photo.page)}" target="_blank" rel="noopener">Wikimedia Commons</a></li>`).join('')}</ul>
+          <ul>${all.filter(a=>a.photo).map(a=>`<li>${esc(a.title)}: ${esc(a.photo.author)}, ${licLink(a.photo.license)}, <a href="${esc(a.photo.page)}" target="_blank" rel="noopener">${esc(a.photo.source||'Wikimedia Commons')}</a></li>`).join('')}</ul>
         </div>
       </footer>
       </div>`;

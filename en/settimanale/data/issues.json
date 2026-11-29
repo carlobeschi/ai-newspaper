@@ -73,7 +73,17 @@
       "label": "diginomica — Workday and the atomisation of work",
       "url": "https://diginomica.com/workday-rising-emea-workday-charts-path-towards-atomization-work"
      }
-    ]
+    ],
+    "art": {
+     "file": "../../settimanale/img/2026-11-29-copertina.webp",
+     "small": "../../settimanale/img/2026-11-29-copertina-900.webp",
+     "width": 1456,
+     "height": 816,
+     "alt": "Illustration: a giant hand holds a big red rubber stamp above a long bench, while small silhouetted figures wait along it and one reaches up to touch the handle",
+     "credit": "Illustration generated with Midjourney",
+     "figColor": "#16171b",
+     "titleColor": "#f4f1e8"
+    }
    },
    "brief": [
     {

@@ -261,7 +261,7 @@ footer a{color:var(--ink)}
 <!-- Dati facoltativi per lo stile Manifesto (data/issues.json):
      cover.figure = {"n":"1","of":"su oltre 40","label":"..."}: la cifra gigante della copertina (altrimenti numbers[0]);
      features[].figure = {"n":"1,5%","label":"..."}: la cifra di ogni capitolo nell'indice (altrimenti i minuti di lettura);
-     cover.art = {"file":"img/<data>-copertina.webp","small":"...-900.webp","width":1456,"height":816,"alt":"...","credit":"Illustrazione generata con Midjourney","figColor":"#16171b" (facoltativo: colore della cifra gigante se l'illustrazione è rossa a destra)}:
+     cover.art = {"file":"img/<data>-copertina.webp","small":"...-900.webp","width":1456,"height":816,"alt":"...","credit":"Illustrazione generata con Midjourney","figColor":"#16171b" (facoltativo: colore della cifra gigante se l'illustrazione è rossa a destra),"titleColor":"#f4f1e8" (facoltativo: colore del titolo se l'illustrazione è scura in alto a sinistra)}:
        copertina illustrata a tutta pagina con il titolo sopra lo spazio vuoto (al posto di cover.photo). -->
 <div class="progress" id="progress" hidden><div class="bar" id="bar"></div><span class="ptxt" id="ptxt"></span></div>
 <div class="wrap">
@@ -373,7 +373,7 @@ footer a{color:var(--ink)}
       <section class="hero" aria-label="Cover">
         <img src="${esc(art.file)}"${art.small?` srcset="${esc(art.small)} 900w, ${esc(art.file)} ${esc(art.width||1456)}w" sizes="100vw"`:''} width="${esc(art.width||1456)}" height="${esc(art.height||816)}" alt="${esc(art.alt||'')}">
         <div class="ovl"><div class="wrap">
-          <div>
+          <div${art.titleColor?` style="color:${esc(art.titleColor)}"`:''}>
             <p class="k">Cover story · ${esc(c.tag)}</p>
             <h2><a href="#a-${e.date}-${c.id}">${esc(c.title)}</a></h2>
           </div>

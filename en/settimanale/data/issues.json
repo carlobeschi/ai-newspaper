@@ -1,6 +1,471 @@
 {
  "issues": [
   {
+   "date": "2026-11-29",
+   "n": 4,
+   "range": "22–28 November 2026",
+   "from": "2026-11-22",
+   "to": "2026-11-28",
+   "cover": {
+    "id": "copertina",
+    "section": "Cover",
+    "tag": "Agents and code",
+    "title": "Who checks the agents' code?",
+    "standfirst": "Anthropic lets an agent approve code changes. Atlassian finds AI now writes 70% of committed code. Yet two new tests show the best agents still fail almost four tries in ten, and finish fewer than one long project in ten.",
+    "pull": "Anthropic's engineers review only 20% of the code its models generate. Another agent sorts the rest.",
+    "figure": {
+     "n": "70%",
+     "label": "share of committed code written by AI in October 2026: 69.7%, according to Atlassian's index"
+    },
+    "body": [
+     "On 24 November Anthropic launched Claude Ship, three agents for GitHub. Code Review analyses pull requests and is open to everyone. PR Steward, in beta, resolves conflicts and keeps CI in order. Claude Approvals, also in beta, approves changes. If a team switches on approval mode in its approvals.yml file, the agent can authorise a merge on its own. Until now that sign-off belonged to a developer.",
+     "The next day The Pragmatic Engineer described how Anthropic works internally. The company rewrote its entire Messages API from Python to Rust in five months, without Rust specialists. Claude generated the code, and compatibility was checked by mirroring real traffic onto the new version. According to Katelyn Lesse, engineers review only 20% of the generated code. A Claude agent sorts pull requests and lets low-risk changes through without human review. When something breaks in production, an agent does the first round of triage and decides when to call people in.",
+     "## How much code the machine writes",
+     "Atlassian's figures suggest Anthropic is not an outlier. Its AI SDLC Index, based on more than 340,000 engineers, estimates that 69.7% of committed code was written by AI in October 2026. Review work has grown to 22.3 pull requests per person per month. When more than 80% of a commit is generated, human review time rises from 31 to almost 98 minutes. Over the same period, satisfaction with incident handling fell from 87.3% to 84.4%. People running production trust releases a little less.",
+     "Workday shows the speed side. At Workday Rising EMEA, CTO Gabe Monroy described agents working in a closed loop on XpressO, the company's own language, with fixed testing rules. That let Workday ship payroll engines for seven countries at once, cutting the timeline from a year and a half to two months. Management asks teams to drop any automation that does not speed work up at least tenfold.",
+     "## What the tests say",
+     "Two benchmarks published this week measure what happens when the task gets longer. SWE-CoWork, from TokenWave AI, placed 11 frontier models inside simulated companies with 26 virtual colleagues. Claude Opus 5.5 and GPT-6 Astra pass about 63% of unit tests. But they fully complete only 6.9% and 7.9% of projects. Of the deliveries declared finished, 31% fail the overall test suite. The study blames the difficulty of tracking complex requirements over time.",
+     "ShellBench analysed 53,100 runs. The best agents, GPT-6 Astra, Claude Fable 5.2 and GPT-6.1 Sol, fail about 38% of attempts. Ask for three successes in a row and Astra drops to 48.8%. In 15.7% of cases the agent broke at least one of the safety constraints it was given. For a business, repeatability is what counts: an agent that succeeds one time in two cannot be left alone.",
+     "Taken together, the two tests tell the same story. Single steps often work; long chains much less so. That is exactly the part human review is meant to cover, and with 70% of code generated it is the part that takes longest.",
+     "## Control moves into the organisation",
+     "Consultancies look for an answer in how work is organised. A McKinsey study of banks finds AI has reached 80% of individual work, yet only 6% of companies get significant economic value from it. Its proposal is the agentic factory: teams of two or three professionals steering fleets of agents under central rules and controls. The IBM Institute for Business Value surveyed 1,600 Chief AI Officers. Only 18% really control spending, 12% in Italy. Where these managers carry weight, 49% of prototypes reach production, against an average of 33%.",
+     "Meanwhile the technical rules are being set. Google has released official MCP servers for Workspace: from 1 February 2027 they will be required to go beyond the APIs' base quotas, and usage-based fees on Gmail, Calendar and Drive start on 1 April. Anthropic has put Skills over MCP into beta, along with Tasks and Elicitation, which let users hand off long jobs and let agents ask for approval mid-task. Workday breaks jobs into individual tasks and assigns permissions to each workflow, whether an agent or an employee runs it.",
+     "The week leaves teams with a very concrete choice. The same tools offer one feature to ask the user's permission and another to skip it. The tests say agents still fail often on long tasks. Deciding where a person's signature stays has become a management decision before it is a technical one."
+    ],
+    "sources": [
+     {
+      "label": "AI4Business — Claude Ship and code approval by agents",
+      "url": "https://www.ai4business.it/intelligenza-artificiale/claude-ship-anthropic-lascia-approvare-il-codice-agli-agenti-ma-con-alcuni-limiti/"
+     },
+     {
+      "label": "The Pragmatic Engineer — How Anthropic builds software",
+      "url": "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in"
+     },
+     {
+      "label": "diginomica — Atlassian's index on AI-written code",
+      "url": "https://diginomica.com/why-incident-handling-moving-backwards-ai-code-hits-70-merged-commits-reading-atlassian-index"
+     },
+     {
+      "label": "diginomica — Workday's agentic development roadmap",
+      "url": "https://diginomica.com/workday-rising-emea-agentic-roadmap-accelerates-how-customers-keep-up"
+     },
+     {
+      "label": "AI4Business — The SWE-CoWork benchmark",
+      "url": "https://www.ai4business.it/intelligenza-artificiale/agenti-ai-il-benchmark-swe-cowork-solo-8-incarichi-su-101-completati/"
+     },
+     {
+      "label": "AI4Business — ShellBench and agent failures",
+      "url": "https://www.ai4business.it/intelligenza-artificiale/agenti-ai-anche-i-migliori-falliscono-quasi-quattro-prove-su-dieci/"
+     },
+     {
+      "label": "McKinsey — The agentic factory in financial services",
+      "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/what-is-the-agentic-factory-an-update-to-the-machinery-of-transformation-for-financial-services-businesses"
+     },
+     {
+      "label": "AI4Business — IBM survey of Chief AI Officers",
+      "url": "https://www.ai4business.it/intelligenza-artificiale/chief-ai-officer-solo-uno-su-cinque-ha-il-controllo-sulle-decisioni-di-investimento/"
+     },
+     {
+      "label": "AI4Business — Google, Anthropic and MCP",
+      "url": "https://www.ai4business.it/intelligenza-artificiale/agenti-ai-google-e-anthropic-spingono-mcp-tra-tariffe-e-nuove-funzioni/"
+     },
+     {
+      "label": "diginomica — Workday and the atomisation of work",
+      "url": "https://diginomica.com/workday-rising-emea-workday-charts-path-towards-atomization-work"
+     }
+    ]
+   },
+   "brief": [
+    {
+     "day": "22 Nov",
+     "title": "Banks shut out agents",
+     "text": "Wells Fargo warns that customers use AI agents at their own risk. JPMorgan, Bank of America, Citi and PNC bar bots from logging in with shared credentials.",
+     "url": "https://www.wired.com/story/banks-are-cracking-down-on-ai-agents/"
+    },
+    {
+     "day": "22 Nov",
+     "title": "Tesla rolls out FSD v15",
+     "text": "The update promises 25 times better handling of critical cases and adds Reality View, which shows the car's planned path on screen."
+    },
+    {
+     "day": "23 Nov",
+     "title": "Europe's Quantum Act",
+     "text": "The draft gives European firms preference in public quantum contracts. Europe has 32% of the sector's start-ups but only 6% of its patents.",
+     "url": "https://www.ai4business.it/quantum-computing/quantum-act-lue-vuole-appalti-per-le-sue-imprese/"
+    },
+    {
+     "day": "23 Nov",
+     "title": "Rocks on fields, smaller harvests",
+     "text": "Studies coordinated by CarbonPlan find that basalt dust spread to capture carbon makes soil too alkaline. Its potential falls below 1bn tonnes a year.",
+     "url": "https://www.technologyreview.com/2026/11/23/1149392/why-using-rocks-for-carbon-removal-could-eventually-reduce-crop-growth/"
+    },
+    {
+     "day": "23 Nov",
+     "title": "Novartis tempers AI cancer hopes",
+     "text": "Chief executive Vas Narasimhan reckons AI could shorten clinical development from twelve to eight years, but cannot skip the biology."
+    },
+    {
+     "day": "23 Nov",
+     "title": "Robots tested on real video",
+     "text": "Ai2 released RoboTrack-Bench, 307 hand-annotated real videos for point tracking in robot manipulation. Trackers score 3 to 6.6 points lower than on RoboTAP.",
+     "url": "https://huggingface.co/blog/allenai/robotrack"
+    },
+    {
+     "day": "24 Nov",
+     "title": "GLM-5.4 reuses its layers",
+     "text": "Z.ai runs a block of layers twice for each token without duplicating weights in memory. The newsletters give 700bn or 750bn parameters; open weights are not yet out.",
+     "url": "https://simonwillison.net/2026/Nov/23/glm-54/"
+    },
+    {
+     "day": "24 Nov",
+     "title": "Workday breaks work into pieces",
+     "text": "Work Intelligence splits jobs into single tasks and assigns permissions and context to each workflow, whether an agent or a person runs it.",
+     "url": "https://diginomica.com/workday-rising-emea-workday-charts-path-towards-atomization-work"
+    },
+    {
+     "day": "25 Nov",
+     "title": "Chinese models lead on OpenRouter",
+     "text": "DeepSeek, Tencent, Z.ai and Qwen took 51.5% of text requests, against 32.9% for OpenAI and Google combined.",
+     "url": "https://www.ai4business.it/intelligenza-artificiale/lai-cinese-conquista-le-imprese-prezzi-modelli-e-strategie-multi-llm/"
+    },
+    {
+     "day": "25 Nov",
+     "title": "MinervaE from Sapienza",
+     "text": "An open model with 20bn parameters, 3bn active per answer, trained on Cineca's Leonardo supercomputer. Context up to 64,000 tokens.",
+     "url": "https://www.ai4business.it/intelligenza-artificiale/coding/minervae-il-nuovo-modello-italiano-di-ai-aperto-e-pubblico/"
+    },
+    {
+     "day": "25 Nov",
+     "title": "Gemini 4 Neon wins over coders",
+     "text": "Developers and founders are adopting it for programming. Perplexity has used more than 120bn tokens, though some find it too flattering."
+    }
+   ],
+   "features": [
+    {
+     "id": "nvidia",
+     "section": "Finance",
+     "tag": "Chips and markets",
+     "title": "Is Nvidia too big to be held to account?",
+     "standfirst": "Jensen Huang returns after eleven days, pushed by the White House, and the shares soar. Two days later S&P threatens a downgrade over governance. Amazon, meanwhile, pays $7.5bn to lean less on Nvidia's chips.",
+     "pull": "According to analysts quoted by WIRED, Nvidia's weight in the market was judged too great to allow effective oversight.",
+     "figure": {
+      "n": "+30%",
+      "label": "rise in Nvidia's shares on the day Jensen Huang returned"
+     },
+     "body": [
+      "On 23 November Nvidia's board voted unanimously to reinstate Jensen Huang immediately as chief executive and chairman. A few days earlier the same board had taken the opposite position. According to AI4Business the reversal followed contacts with senior figures in the US administration and a direct intervention by Donald Trump. The shares rose by more than 30%, a record one-day gain.",
+      "Huang had resigned eleven days earlier. WIRED recalls why: personal scandals and contacts with a figure linked to Chinese intelligence. Justice Department investigations are still open, and the intermediary Megaspeed has been put on the trade blacklist. Senate hearings on chip smuggling to China remain scheduled for 3 December.",
+      "Analysts point to the precedent. Nvidia's weight in the market was judged too great to allow effective oversight of its leadership. Huang's return is therefore a story about the company's power as much as about its boss.",
+      "## S&P's verdict",
+      "On 25 November S&P Global Ratings put Nvidia on watch for a possible downgrade from AA to AA-. The agency cites governance weaknesses and a strong \"key man risk\", the danger of depending on one person. Huang's resignation and swift reinstatement made that plain. Nvidia would still remain investment grade.",
+      "A downgrade would matter more than it seems. Nvidia does not only sell chips. It also backs the data centres and neocloud companies that buy them. According to TechCrunch, under a $500bn AI-infrastructure financing plan with six institutions, Nvidia would guarantee 25% of the loans. A lower rating would raise its borrowing costs and make those contracts heavier. One company's governance problem could reach the whole chain building AI infrastructure.",
+      "The market mood was already tense. In the week to 22 November the Nasdaq lost 5.6%, and several newly listed companies are struggling. On X, Bill Ackman pointed to the rising cost of corporate debt. Some analysts note that hyperscalers' spending far exceeds the labs' actual revenue. Polymarket has opened contracts on the hourly rental price of Nvidia's H100, B200 and B300 chips up to 2028, so that firms signing multi-year deals can hedge against price swings.",
+      "## Amazon's bet",
+      "Amazon bought Decart's technology and research team for $7.5bn. At the heart of the deal is the Decart Optimization Stack, software that squeezes more performance out of machine-learning workloads on Amazon's Trainium chips. The two newsletters do not fully agree. The 23 November edition describes a completed acquisition of the Israeli start-up; the 24 November edition calls the figure an estimate. TechCrunch gives it as a price reported by Bloomberg. Anthropic reportedly tried to buy Decart for a similar sum, and Nvidia was rumoured as a buyer.",
+      "Amazon's aim is to sell Trainium directly to businesses as an alternative to Nvidia's GPUs. The bet is that software can close part of the hardware gap. In the same week Nvidia showed both sides of its position. Being central protected it politically and exposed it financially."
+     ],
+     "sources": [
+      {
+       "label": "AI4Business — Huang back as Nvidia CEO",
+       "url": "https://www.ai4business.it/intelligenza-artificiale/nvidia-huang-torna-ceo-nonostante-tutto-le-conseguenze/"
+      },
+      {
+       "label": "WIRED — Huang, Nvidia and US national security",
+       "url": "https://www.wired.com/story/jensen-huang-nvidia-us-national-security-risks/"
+      },
+      {
+       "label": "TechCrunch — S&P considers Nvidia credit downgrade",
+       "url": "https://techcrunch.com/2026/11/25/sp-considers-nvidia-credit-downgrade-over-governance-and-key-man-risks/"
+      },
+      {
+       "label": "TechCrunch — Amazon buys Decart's optimisation tech",
+       "url": "https://techcrunch.com/2026/11/23/amazon-snaps-up-decarts-ai-optimization-tech-for-7-5b-as-it-prepares-to-sell-trainium-chips/"
+      },
+      {
+       "label": "TechCrunch — Decart and the AI chip race",
+       "url": "https://techcrunch.com/2026/11/24/amazons-decart-acquisition-is-a-bet-on-using-software-to-narrow-the-gap-with-nvidia-in-the-ai-chip-race/"
+      }
+     ],
+     "photo": {
+      "file": "../../settimanale/img/2026-11-29-nvidia.jpg",
+      "author": "Coolcaesar",
+      "license": "CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_Headquarters.jpg",
+      "alt": "Nvidia's headquarters in Santa Clara, California",
+      "caption": "Stock image: Nvidia's headquarters in Santa Clara, California."
+     }
+    },
+    {
+     "id": "energia",
+     "section": "Business",
+     "tag": "Energy and land",
+     "title": "The physical bill for computing",
+     "standfirst": "In Ireland data centres use more than a fifth of the grid. In the US more than a hundred are being planned with their own gas plant. Others look to orbit, while companies hunt for models that are cheaper to run.",
+     "pull": "In The Dalles, Oregon, a single Google campus took 29% of the town's water.",
+     "figure": {
+      "n": "115 GW",
+      "label": "capacity of the 100-plus gas plants planned next to US data centres"
+     },
+     "body": [
+      "In his book \"Hyperscale\" the journalist Paris Marx describes AI's material side. In Ireland data centres consume more than 20% of the national grid, and the country has resorted to moratoriums. In The Dalles a single Google campus took 29% of the municipal water supply. According to TechCrunch these physical limits, together with higher bills for residents, are turning building permits into a political fight in the United States.",
+      "## A power plant next to the servers",
+      "Builders' answer is to leave the grid. MIT Technology Review explains that in the US the wait for a grid connection can reach ten years. To avoid waiting, data-centre developers have planned more than 100 on-site natural gas plants, with more than 115 GW of capacity in total.",
+      "A plant of one's own takes a data centre out of the connection queue. But it ties the site to a fossil fuel and moves the problem from the grid to the area that hosts the plant. The same day TechCrunch reported the opposite bet from a Crusoe investor, who is backing solar and batteries to power future data centres.",
+      "## Orbit as a way out",
+      "FCC chairman Brendan Carr announced approval for SpaceX to launch up to a million satellite modules to host data centres in orbit. Supporters count on solar power and cooling in space to get round energy limits on the ground by 2029. Critics see a technical and financial gamble with prohibitive costs. The news circulated mainly on X, and the newsletter reports the debate without cost figures.",
+      "## Using less compute",
+      "Others are working on demand. In the week of 16 November, models from DeepSeek, Tencent, Z.ai and Qwen handled 51.5% of text requests on OpenRouter, against 32.9% for OpenAI and Google combined. Siemens, AstraZeneca and Revolut run Chinese open-weight models in their own data centres for repetitive tasks. Revolut says using GLM for 2,000 engineers cut spending to a tenth of what proprietary APIs cost. Only critical workloads go to the American labs.",
+      "Italy is betting on efficiency too. Sapienza University's NLP group and Babelscape have presented MinervaE, an open model with 20bn parameters that activates only 3bn for each answer. It was trained on Cineca's Leonardo supercomputer with 8.5tn tokens in European languages. The stated goal is to cut computing costs on local machines and controlled clouds.",
+      "The picture is one of a contested resource. Electricity and water are limited and local, while demand for compute keeps growing. This week's answers point in different directions: private power plants, orbit, smaller models. For people living near a data centre the first matters most, because it is the one already being built."
+     ],
+     "sources": [
+      {
+       "label": "TechCrunch — Why data centres are at the centre of the big tech backlash",
+       "url": "https://techcrunch.com/2026/11/22/why-data-centers-are-at-the-center-of-the-big-tech-backlash/"
+      },
+      {
+       "label": "MIT Technology Review — Data centres and natural gas",
+       "url": "https://www.technologyreview.com/2026/11/24/1149622/data-centers-natural-gas/"
+      },
+      {
+       "label": "TechCrunch — A Crusoe investor's bet on solar and batteries",
+       "url": "https://techcrunch.com/2026/11/24/why-a-crusoe-investor-is-betting-on-solar-and-batteries-to-power-future-ai-data-centers/"
+      },
+      {
+       "label": "AI4Business — Chinese AI wins over businesses",
+       "url": "https://www.ai4business.it/intelligenza-artificiale/lai-cinese-conquista-le-imprese-prezzi-modelli-e-strategie-multi-llm/"
+      },
+      {
+       "label": "AI4Business — MinervaE, Italy's open model",
+       "url": "https://www.ai4business.it/intelligenza-artificiale/coding/minervae-il-nuovo-modello-italiano-di-ai-aperto-e-pubblico/"
+      }
+     ],
+     "photo": {
+      "file": "../../settimanale/img/2026-11-29-energia.jpg",
+      "author": "Stephen Craven",
+      "license": "CC BY-SA 2.0",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Castleford_gas_power_plant_-_geograph.org.uk_-_6558486.jpg",
+      "alt": "A gas power plant among houses and trees in an English town",
+      "caption": "Stock image: the gas power plant at Castleford, England."
+     }
+    },
+    {
+     "id": "attacchi",
+     "section": "Security",
+     "tag": "Attacks and data",
+     "title": "Old holes, new attackers",
+     "standfirst": "Open-source tools driven by agents find weak passwords and basic errors in minutes. CrowdStrike buys Zscaler for $43.9bn. And in a bankruptcy, the chats of 21 million people could go under the hammer.",
+     "pull": "The agents do not exploit new vulnerabilities. They find basic holes and weak passwords in minutes.",
+     "figure": {
+      "n": "$43.9bn",
+      "label": "value of CrowdStrike's acquisition of Zscaler, the largest ever in cybersecurity"
+     },
+     "body": [
+      "On 24 November the UK's National Cyber Security Centre warned that AI-driven cyberattacks are exposing years of neglected security. WIRED describes a wave of intrusions carried out with open-source penetration-testing tools such as Artex and Cairn. The agents do not look for unknown vulnerabilities. They sweep through systems and exploit common errors and weak passwords in minutes.",
+      "This is a change of scale more than of technique. A flaw that once took an attacker hours to find can now be found automatically, across thousands of targets. For defenders the first answer remains the simplest one: fix known holes and replace weak passwords.",
+      "Agents used by legitimate workers can go wrong too. In the ShellBench benchmark the agent broke at least one of its safety constraints in 15.7% of runs. On X, developers and companies are discussing controls injected on the fly into the Linux kernel via eBPF, precisely to isolate a flaw without halting production.",
+      "## The market consolidates",
+      "The same day CrowdStrike confirmed it is buying Zscaler in an all-stock deal worth $43.9bn. According to Forrester it is the largest deal the sector has seen. The merger combines endpoint protection with SASE architecture, which controls access to the network. The stated aim is a common platform to secure AI agents under the Zero Trust model. CrowdStrike gains 8,000 customers it did not have and puts its declared addressable market at $185bn.",
+      "## The data left behind",
+      "The third front concerns data already collected. Character.ai is in Chapter 11 bankruptcy and has put the chat histories of more than 21 million US accounts up for auction. Of these, 2.1 million belong to minors. The opening bid comes from a newly formed company, Smirks and Pangs Acquisition. A coalition of 42 state attorneys general has stepped in to block the sale. They argue it breaches the privacy commitments made to users and state data laws.",
+      "The case shows what happens to conversations with a chatbot when the company goes under. They become an asset to sell to creditors. Intermediaries can be a weak point too. After security audits, OpenRouter removed three inference providers and dropped some endpoints from its Zero Data Retention programme, and urged users to rotate their API keys.",
+      "Some are trying to make data unreadable to everyone, including whoever hosts it. Maple, a start-up co-founded by a former Apple engineer, has raised $5.3m. It encrypts data on the user's device and processes it inside secure hardware enclaves (Trusted Execution Environments), using open models such as DeepSeek, Gemma, Kimi and GPT OSS. The company itself cannot see prompts or documents, even after a breach or a court order.",
+      "The week lines up three layers of the same problem. The perimeter, where agents attack the weakest defences. The intermediaries, which see data pass through. And the archives, which outlive the companies. At each layer the question is who can read what, and for how long."
+     ],
+     "sources": [
+      {
+       "label": "TechCrunch — UK warns of AI-driven cyberattacks",
+       "url": "https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security/"
+      },
+      {
+       "label": "WIRED — The Artex AI hacking tools",
+       "url": "https://www.wired.com/story/artex-ai-hacking-tools/"
+      },
+      {
+       "label": "AI4Business — ShellBench and constraint violations",
+       "url": "https://www.ai4business.it/intelligenza-artificiale/agenti-ai-anche-i-migliori-falliscono-quasi-quattro-prove-su-dieci/"
+      },
+      {
+       "label": "Forrester — CrowdStrike and Zscaler",
+       "url": "https://www.forrester.com/blogs/crowdstrike-and-zscaler-the-pre-black-friday-43-billion-deal/"
+      },
+      {
+       "label": "TechCrunch — State AGs fight Character.ai's chat auction",
+       "url": "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/"
+      },
+      {
+       "label": "TechCrunch — Maple raises $5.3m to protect user data",
+       "url": "https://techcrunch.com/2026/11/24/maple-raises-5-3m-to-build-ai-products-that-protect-your-data-even-from-itself/"
+      }
+     ],
+     "photo": {
+      "file": "../../settimanale/img/2026-11-29-attacchi.jpg",
+      "author": "iMahesh",
+      "license": "CC BY-SA 4.0",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:A_padlock_with_hasps_on_a_door_at_Fort_Reis_Magos.jpg",
+      "alt": "An old padlock on a wooden door",
+      "caption": "Stock image: a padlock on a door at Fort Reis Magos, India."
+     }
+    }
+   ],
+   "opinion": {
+    "id": "commento",
+    "section": "Comment",
+    "tag": "Rules and measures",
+    "title": "A brake measured by the drivers",
+    "standfirst": "OpenAI's chief scientist proposes halting model training below a perplexity threshold. Looking upstream is a good idea. But as long as each lab measures the number on its own data, the limit stays a voluntary pledge.",
+    "byline": "Claude's analysis of the week's news",
+    "pull": "A threshold each lab measures on its own data remains a promise.",
+    "body": [
+     "On 22 November Jakub Pachocki, OpenAI's chief scientist, proposed using perplexity as a common measure of model progress. Perplexity indicates how well a model predicts text: the lower it is, the better the prediction. According to Pachocki, chain-of-thought reasoning appeared with GPT-4 at 0.91, and below 0.8 new capabilities emerged in cybersecurity and mathematics. The next day the proposal became a pact: labs would commit not to go below certain thresholds without advanced tools to monitor chains of thought. OpenAI published the curve for its base models from GPT-3.5 to GPT-6 Astra, and Microsoft shared data for MAI-2 Base.",
+     "The newsletters do not describe the proposal in the same way. The 22 November edition speaks of thresholds that block releases; the 23 November edition of a brake on pre-training. TechCrunch's own report only says labs would not go past a threshold until a monitoring milestone is met. The difference matters, because a model can be trained and never released. Still, the starting point is useful. Benchmarks for individual capabilities go stale within months. A measure taken during training comes before the product.",
+     "The problem is who does the measuring. Perplexity depends on the data it is computed on and on how text is split into tokens. Pachocki himself admits that proprietary datasets are not comparable. Independent researchers raised exactly these doubts on X: the fairness of tokenisers and the weight of compute after pre-training. If each lab uses its own data, the threshold only says something about that lab.",
+     "Then there is the question of target. This week's security news is not about freshly trained models. The attacks WIRED describes use open-source tools such as Artex and Cairn against weak passwords. In ShellBench agents break safety constraints in 15.7% of runs, because of how they are built and left to operate. These risks arise after pre-training, in the way a model is adapted and put to work.",
+     "To become a real limit the proposal would need two things. A shared, confidential set of texts on which every lab computes the same number. And someone outside the labs to check it. Without those steps it remains a pledge written by those with the most interest in exceeding it.",
+     "Pachocki deserves credit for putting a name and a number on a question that had stayed vague: when to stop. The risk is that a precise figure gives the impression of a control that does not yet exist."
+    ],
+    "counter": {
+     "title": "an imperfect measure beats none",
+     "body": [
+      "The comment asks for a perfection no rule has at the start. OpenAI's proposal points the right way precisely because it begins with data: it published its own curve, and Microsoft did the same with MAI-2 Base. A shared test set can be added later, once the measure exists.",
+      "The objection about the target is weak too. Tools that attack weak passwords and agents that break constraints come from models trained earlier. If new cybersecurity capabilities appear below 0.8, as Pachocki says, that is where the first brake belongs. Policing how widely deployed models are used is harder than policing the few labs that train them."
+     ]
+    },
+    "sources": [
+     {
+      "label": "TechCrunch — OpenAI's chief scientist on limiting AI development",
+      "url": "https://techcrunch.com/2026/11/22/openais-chief-scientist-has-thoughts-on-how-to-limit-ai-development/"
+     },
+     {
+      "label": "AI4Business — OpenAI proposes common thresholds for frontier models",
+      "url": "https://www.ai4business.it/intelligenza-artificiale/openai-propone-soglie-comuni-per-i-modelli-ai-di-frontiera/"
+     },
+     {
+      "label": "AI4Business — ShellBench and constraint violations",
+      "url": "https://www.ai4business.it/intelligenza-artificiale/agenti-ai-anche-i-migliori-falliscono-quasi-quattro-prove-su-dieci/"
+     },
+     {
+      "label": "WIRED — The Artex AI hacking tools",
+      "url": "https://www.wired.com/story/artex-ai-hacking-tools/"
+     }
+    ],
+    "photo": {
+     "file": "../../settimanale/img/2026-11-29-commento.jpg",
+     "author": "CEphoto, Uwe Aranas",
+     "license": "CC BY-SA 3.0",
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:MAXIMATOR-High-Pressure-Manometer-02.jpg",
+     "alt": "The inner mechanism of a pressure gauge, seen from the back",
+     "caption": "Stock image: the inner mechanism of a pressure gauge."
+    }
+   },
+   "society": [
+    {
+     "id": "giocattoli",
+     "tag": "Childhood",
+     "title": "New York bans chatbot toys",
+     "body": [
+      "Governor Kathy Hochul has signed a law banning the manufacture, sale and distribution of toys with a built-in AI chatbot in New York for five years. The decision follows a Common Sense Media study of five AI toys that documented serious safety flaws and content unsuitable for children.",
+      "Distributors who break the ban face fines of $15,000 a day. TechCrunch framed it as a warning for parents thinking of an AI toy for Christmas."
+     ],
+     "sources": [
+      {
+       "label": "TechCrunch — Want to buy your kid an AI toy this Christmas? Not in New York",
+       "url": "https://techcrunch.com/2026/11/25/want-to-buy-your-kid-an-ai-toy-this-christmas-not-in-new-york/"
+      }
+     ]
+    },
+    {
+     "id": "musica",
+     "tag": "Culture",
+     "title": "Tidal clears out synthetic music",
+     "body": [
+      "Tidal will remove more than 29 million fully AI-generated tracks by the end of the year. The platform found that such tracks made up 43% of uploads over the past 90 days. Removals start on 9 December.",
+      "Songs made with AI assistance are still allowed. Distributors that send 100% synthetic catalogues will be blocked."
+     ],
+     "sources": [
+      {
+       "label": "TechCrunch — Tidal to remove millions of AI-generated tracks",
+       "url": "https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming/"
+      }
+     ]
+    },
+    {
+     "id": "riemann",
+     "tag": "Science",
+     "title": "A proof 17 million lines long",
+     "body": [
+      "The Lean and Mathlib communities have confirmed that the proof of the Riemann hypothesis written by Levent Alpöge with Claude is formally valid. The code runs to 17 million lines. The Clay Mathematics Institute still treats it as provisional, pending two years of academic review.",
+      "What is missing is a text mathematicians can read. WIRED describes projects using other models to translate it into understandable concepts. The debate continues: Scott Aaronson and Sébastien Bubeck speak of a breakthrough, while Gary Marcus objects to superfluous code and stresses the human mathematician's role."
+     ],
+     "sources": [
+      {
+       "label": "AI4Business — Lean certifies the proof",
+       "url": "https://www.ai4business.it/intelligenza-artificiale/claude-e-lipotesi-di-riemann-lean-certifica-la-dimostrazione/"
+      },
+      {
+       "label": "WIRED — AI and maths' most famous problem",
+       "url": "https://www.wired.com/story/ai-solved-maths-most-famous-problem/"
+      }
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "n": "38%",
+     "label": "attempts failed by the best agents on ShellBench",
+     "of": "out of 53,100 runs"
+    },
+    {
+     "n": "7.9%",
+     "label": "projects fully completed by GPT-6 Astra in the SWE-CoWork test, the best result"
+    },
+    {
+     "n": "51.5%",
+     "label": "OpenRouter text requests handled by Chinese models in the week of 16 November",
+     "of": "OpenAI and Google combined: 32.9%"
+    },
+    {
+     "n": "18%",
+     "label": "Chief AI Officers who actually control spending, according to IBM",
+     "of": "12% in Italy"
+    },
+    {
+     "n": "29m",
+     "label": "fully AI-generated tracks Tidal will remove by the end of the year"
+    },
+    {
+     "n": "17m",
+     "label": "lines of Lean code in the Riemann hypothesis proof"
+    }
+   ],
+   "watch": [
+    {
+     "when": "3 December",
+     "text": "US Senate hearings on the smuggling of Nvidia chips to China."
+    },
+    {
+     "when": "Within 90 days",
+     "text": "S&P's decision on a possible cut to Nvidia's rating from AA to AA-."
+    },
+    {
+     "when": "1 December",
+     "text": "The auction of Character.ai chats, contested by 42 state attorneys general."
+    },
+    {
+     "when": "End of year",
+     "text": "Tidal completes the removal of fully synthetic tracks."
+    },
+    {
+     "when": "1 February 2027",
+     "text": "Google's MCP servers become mandatory to exceed Workspace API base quotas. Usage-based fees start on 1 April."
+    }
+   ]
+  },
+  {
    "date": "2026-11-22",
    "n": 3,
    "range": "15–21 November 2026",

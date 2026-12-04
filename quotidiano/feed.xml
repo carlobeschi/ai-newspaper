@@ -4,8 +4,15 @@
 <title>Il Quotidiano dell&#x27;AI</title>
 <link>https://carlobeschi.github.io/ai-newspaper/quotidiano/</link>
 <atom:link href="https://carlobeschi.github.io/ai-newspaper/quotidiano/feed.xml" rel="self" type="application/rss+xml"/>
-<description>Le notizie sull&#x27;intelligenza artificiale, ogni mattina. Basato sulla newsletter Daily Brief di PierG.</description>
+<description>Archivio, nov–dic 2026: le notizie sull&#x27;intelligenza artificiale giorno per giorno. Ora la domenica c&#x27;è il Settimanale dell&#x27;AI.</description>
 <language>it</language>
+<item>
+<title>Il Quotidiano dell&#x27;AI ora è un archivio: la domenica c&#x27;è il Settimanale</title>
+<link>https://carlobeschi.github.io/ai-newspaper/settimanale/</link>
+<guid isPermaLink="false">quotidiano-archivio-2026-12-04</guid>
+<pubDate>Fri, 04 Dec 2026 18:00:00 +0000</pubDate>
+<description>&lt;p&gt;Il Quotidiano è uscito dal 5 novembre al 4 dicembre 2026 ed è ora un archivio: &lt;a href=&quot;https://carlobeschi.github.io/ai-newspaper/quotidiano/&quot;&gt;le edizioni restano tutte online&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Le notizie di ogni giorno sono nel Daily Brief di PierG. La domenica esce &lt;a href=&quot;https://carlobeschi.github.io/ai-newspaper/settimanale/&quot;&gt;Il Settimanale dell&#x27;AI&lt;/a&gt;, con i temi della settimana e una nota di Carlo. Il suo feed è &lt;a href=&quot;https://carlobeschi.github.io/ai-newspaper/settimanale/feed.xml&quot;&gt;https://carlobeschi.github.io/ai-newspaper/settimanale/feed.xml&lt;/a&gt;.&lt;/p&gt;</description>
+</item>
 <item>
 <title>Venerdì 4 dicembre 2026: L&#x27;allarme di NSA e Big Tech impone la migrazione alla crittografia post-quantistica</title>
 <link>https://carlobeschi.github.io/ai-newspaper/quotidiano/#e-2026-12-04</link>

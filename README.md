@@ -15,7 +15,9 @@ I giornali dell'AI di Carlo, generati da Claude a partire dalla newsletter *Dail
 
 ## Aggiornamento
 
-Un'attività pianificata di Claude ogni mattina legge la nuova newsletter, aggiunge l'edizione a `quotidiano/data/issues.json`, scarica la foto con `scripts/foto.py` e fa commit su `main`. GitHub Pages pubblica il sito dalla radice di `main`.
+Il Quotidiano (italiano e inglese) è uscito dal 5 novembre al 4 dicembre 2026 ed è ora un archivio congelato: l'attività pianificata che aggiungeva un'edizione ogni mattina è disattivata (per riattivarlo basta riaccenderla). I dati in `quotidiano/` e `en/quotidiano/` restano: la home e il Settimanale li leggono. Vedi [MEMO.md](MEMO.md).
+
+Ogni domenica un'attività pianificata di Claude scrive il nuovo numero del Settimanale (italiano e inglese) a partire dalle newsletter della settimana e fa commit su `main`. Il campo facoltativo `note` = `{"body": ["paragrafo", ...]}` è «La nota di Carlo» sotto la copertina: la scrive Carlo, mai Claude. Per il numero di domenica Carlo può scriverla in `settimanale/nota.md`, che la routine copia nel numero e poi svuota. GitHub Pages pubblica il sito dalla radice di `main`.
 
 Formato di un'edizione:
 

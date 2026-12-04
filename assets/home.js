@@ -6,10 +6,10 @@
   const T = EN
     ? { months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
         days: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
-        lead: 'Today’s lead story', cover: 'Cover story', issue: 'No.' }
+        lead: 'The last edition', cover: 'Cover story', issue: 'No.' }
     : { months: ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'],
         days: ['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'],
-        lead: 'Oggi in apertura', cover: 'In copertina', issue: 'N.' };
+        lead: 'L’ultima edizione', cover: 'In copertina', issue: 'N.' };
   // stessi colori del Quotidiano (quotidiano/index.html, DAY_COLORS)
   const COLORS = [
     ['#16171b', '#f4f1e8', '#ff6a3d'], ['#d2452b', '#f4f1e8', '#ffd23f'], ['#1f7a4f', '#f4f1e8', '#ffd23f'],

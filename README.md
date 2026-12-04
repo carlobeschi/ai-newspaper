@@ -13,6 +13,8 @@ I giornali dell'AI di Carlo, generati da Claude a partire dalla newsletter *Dail
 | `scripts/feeds.py` | Genera i feed RSS `quotidiano/feed.xml`, `settimanale/feed.xml` e le versioni inglesi `en/quotidiano/feed.xml`, `en/settimanale/feed.xml` (lo lancia la GitHub Action `feeds.yml` a ogni nuova edizione) |
 | `scripts/check.py` | Controlla i quattro `data/issues.json`: JSON valido, campi obbligatori, date uniche e dalla più recente, immagini esistenti, numeri del Settimanale presenti in entrambe le lingue (lo lancia la GitHub Action `check.yml`) |
 | `scripts/check_parser.py` | Controlla con node che `feeds.py` e `quotidiano/index.html` leggano il markdown delle edizioni allo stesso modo (lo lancia `check.yml`) |
+| `scripts/en_settimanale.py` | Costruisce `en/settimanale/index.html` da `settimanale/index.html`: si modifica solo la pagina italiana, poi si lancia lo script (`check.yml` controlla che siano allineate) |
+| `scripts/pagine.py` | Scrive `settimanale/numero/<data>/` (e la versione inglese): una pagina statica per numero, con titolo e copertina per le anteprime dei link. La lancia `feeds.yml` |
 | `*/img/og.png`, `og.png` | Immagini di anteprima per i link condivisi (WhatsApp, social) |
 
 ## Aggiornamento
@@ -21,7 +23,7 @@ Il Quotidiano (italiano e inglese) è uscito dal 5 novembre al 4 dicembre 2026 e
 
 Ogni domenica un'attività pianificata di Claude scrive il nuovo numero del Settimanale (italiano e inglese) a partire dalle newsletter della settimana e fa commit su `main`. Il campo facoltativo `note` = `{"body": ["paragrafo", ...]}` è «La nota di Carlo» sotto la copertina: la scrive Carlo, mai Claude. Per il numero di domenica Carlo può scriverla in `settimanale/nota.md`, che la routine copia nel numero e poi svuota. GitHub Pages pubblica il sito dalla radice di `main`.
 
-Prima di ogni commit dei dati lanciare `python3 scripts/check.py`: se segnala problemi, correggerli prima di pubblicare.
+Prima di ogni commit dei dati lanciare `python3 scripts/check.py` e `python3 scripts/pagine.py`: se segnala problemi, correggerli prima di pubblicare.
 
 Formato di un'edizione:
 

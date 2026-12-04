@@ -95,9 +95,20 @@ def daily():
             "date": pub_date(x["date"], 6),
             "html": f"<p>{escape(lead['text'])}</p><p>In questa edizione:</p><ul>{lis}</ul>",
         })
+    # Il Quotidiano è fermo dal 4 dicembre 2026: l'ultima voce porta gli iscritti al Settimanale.
+    items.insert(0, {
+        "title": "Il Quotidiano dell'AI ora è un archivio: la domenica c'è il Settimanale",
+        "link": SITE + "settimanale/", "guid": "quotidiano-archivio-2026-12-04",
+        "date": pub_date("2026-12-04", 18),
+        "html": ("<p>Il Quotidiano è uscito dal 5 novembre al 4 dicembre 2026 ed è ora un archivio: "
+                 f'<a href="{base}">le edizioni restano tutte online</a>.</p>'
+                 "<p>Le notizie di ogni giorno sono nel Daily Brief di PierG. La domenica esce "
+                 f'<a href="{SITE}settimanale/">Il Settimanale dell\'AI</a>, con i temi della settimana e una nota di Carlo. '
+                 f'Il suo feed è <a href="{SITE}settimanale/feed.xml">{SITE}settimanale/feed.xml</a>.</p>'),
+    })
     (ROOT / "quotidiano/feed.xml").write_text(rss(
         "Il Quotidiano dell'AI", base,
-        "Le notizie sull'intelligenza artificiale, ogni mattina. Basato sulla newsletter Daily Brief di PierG.", items))
+        "Archivio, nov–dic 2026: le notizie sull'intelligenza artificiale giorno per giorno. Ora la domenica c'è il Settimanale dell'AI.", items))
 
 
 def weekly():

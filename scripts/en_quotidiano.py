@@ -12,6 +12,9 @@ R = [
 ('content="it_IT"', 'content="en_GB"'),
 ('<link rel="alternate" type="application/rss+xml" title="Il Quotidiano dell\'AI" href="feed.xml">\n', ''),
 ('../assets/', '../../assets/'),
+# avviso d'archivio
+("Il Quotidiano è uscito dal 5 novembre al 4 dicembre 2026 ed è ora un archivio. Le notizie di ogni giorno sono nel <em>Daily Brief</em> di PierG; la domenica c'è <a href=\"../settimanale/\" style=\"color:inherit;font-weight:600\">il Settimanale</a>.",
+ "The AI Daily came out from 17 November to 4 December 2026 and is now an archive. The day's news is in PierG's <em>Daily Brief</em> (in Italian); on Sundays there is <a href=\"../settimanale/\" style=\"color:inherit;font-weight:600\">AI Weekly</a>."),
 # header / credit
 ('<a class="who" href="../chi-siamo/">Chi siamo</a>Un\'idea di Carlo, generata da Claude, basata sulla newsletter <em>Daily Brief</em> di PierG (Piergiorgio Grossi).</span>',
  '<a class="who" href="../chi-siamo/">About</a>English edition · an idea by Carlo, written by Claude, based on the <em>Daily Brief</em> newsletter by PierG (Piergiorgio Grossi).</span>'),

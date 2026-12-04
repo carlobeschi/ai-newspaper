@@ -48,6 +48,8 @@ def check_dates(rel, issues):
     for i, x in enumerate(issues):
         d = x.get("date") if isinstance(x, dict) else None
         try:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+                raise ValueError
             date.fromisoformat(d)
         except (TypeError, ValueError):
             err(f"{rel} #{i}", f"date non valida: {d!r} (serve YYYY-MM-DD)")

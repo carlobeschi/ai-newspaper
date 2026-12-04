@@ -3,7 +3,7 @@
 
 Uso: python3 -I scripts/foto.py OUT_DIR NOME "query 1" ["query 2" ...] [--poster | --no-poster]
 
-Salva OUT_DIR/img/NOME.jpg e stampa su stdout il JSON del campo "photo" (o {} se non trova nulla).
+Salva OUT_DIR/img/NOME.webp e stampa su stdout il JSON del campo "photo" (o {} se non trova nulla).
 Ordine delle fonti:
   1. Wikimedia Commons (licenze libere). L'IP del cloud è condiviso e Wikimedia risponde spesso 429:
      lo script rispetta Retry-After e aspetta fino a ~4 minuti in tutto. Se è impostata la variabile
@@ -13,7 +13,7 @@ Ordine delle fonti:
      Attivo di default quando OUT_DIR è "quotidiano"; --poster / --no-poster lo forzano.
 I messaggi diagnostici vanno su stderr.
 """
-import datetime, hashlib, html, json, math, os, pathlib, random, re, sys, time
+import datetime, hashlib, html, io, json, math, os, pathlib, random, re, sys, time
 import urllib.error, urllib.parse, urllib.request
 
 UA = "IlQuotidianoDellAI/1.1 (https://github.com/carlobeschi/ai-newspaper)"
@@ -298,7 +298,7 @@ def poster(name, seed, path, W=960, H=1200):
     px = im.load()  # grana di stampa
     for _ in range(W * H // 12):
         px[rnd.randrange(W * S), rnd.randrange(H * S)] = (244, 241, 232) if rnd.random() < .5 else (40, 40, 44)
-    im.resize((W, H), Image.LANCZOS).save(path, quality=80, optimize=True)
+    im.resize((W, H), Image.LANCZOS).save(path, "WEBP", quality=80, method=6)
     return f"Composizione astratta in bicromia {DAY_IT[wd]} e nera: {desc}"
 
 
@@ -307,7 +307,7 @@ def main():
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
     out, name, queries = pathlib.Path(args[0]), args[1], args[2:]
     use_poster = "--poster" in flags or (out.name == "quotidiano" and "--no-poster" not in flags)
-    img = out / "img" / f"{name}.jpg"
+    img = out / "img" / f"{name}.webp"
     for label, fn in (("Wikimedia", wikimedia), ("Pexels", pexels)):
         for q in queries:
             try:
@@ -324,14 +324,15 @@ def main():
                 log(f"{label}: download fallito: {e}")
                 continue
             img.parent.mkdir(parents=True, exist_ok=True)
-            img.write_bytes(data)
-            print(json.dumps({"file": f"img/{name}.jpg", **meta}, ensure_ascii=False))
+            from PIL import Image
+            Image.open(io.BytesIO(data)).convert("RGB").save(img, "WEBP", quality=75, method=6)
+            print(json.dumps({"file": f"img/{name}.webp", **meta}, ensure_ascii=False))
             return
     if use_poster:
         img.parent.mkdir(parents=True, exist_ok=True)
         alt = poster(name, " ".join(queries), img)
         log("Nessuna foto trovata: generato il poster di riserva")
-        print(json.dumps({"file": f"img/{name}.jpg", "illustration": True, "generated": True, "alt": alt,
+        print(json.dumps({"file": f"img/{name}.webp", "illustration": True, "generated": True, "alt": alt,
                           "credit": "Grafica generata dal Quotidiano dell'AI.",
                           "author": "Grafica generata dal Quotidiano dell'AI",
                           "source": "Il Quotidiano dell'AI"}, ensure_ascii=False))

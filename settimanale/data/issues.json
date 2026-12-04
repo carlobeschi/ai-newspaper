@@ -196,7 +196,7 @@
       }
      ],
      "photo": {
-      "file": "img/2026-11-29-nvidia.jpg",
+      "file": "img/2026-11-29-nvidia.webp",
       "author": "Coolcaesar",
       "license": "CC BY-SA 4.0",
       "source": "Wikimedia Commons",
@@ -251,7 +251,7 @@
       }
      ],
      "photo": {
-      "file": "img/2026-11-29-energia.jpg",
+      "file": "img/2026-11-29-energia.webp",
       "author": "Stephen Craven",
       "license": "CC BY-SA 2.0",
       "source": "Wikimedia Commons",
@@ -310,7 +310,7 @@
       }
      ],
      "photo": {
-      "file": "img/2026-11-29-attacchi.jpg",
+      "file": "img/2026-11-29-attacchi.webp",
       "author": "iMahesh",
       "license": "CC BY-SA 4.0",
       "source": "Wikimedia Commons",
@@ -362,7 +362,7 @@
      }
     ],
     "photo": {
-     "file": "img/2026-11-29-commento.jpg",
+     "file": "img/2026-11-29-commento.webp",
      "author": "CEphoto, Uwe Aranas",
      "license": "CC BY-SA 3.0",
      "source": "Wikimedia Commons",
@@ -1103,7 +1103,7 @@
      "title": "Gli agenti sforano il budget",
      "standfirst": "Sei grandi aziende su dieci hanno speso per l'AI più del previsto. Quattro iniziative su dieci vengono abbandonate. I laboratori rispondono con modelli piccoli ed economici fatti apposta per gli agenti.",
      "photo": {
-      "file": "img/2026-11-15-agenti.jpg",
+      "file": "img/2026-11-15-agenti.webp",
       "author": "Bertrand SOUBEYRAND",
       "license": "CC BY 4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Une_salle_de_coding_de_l%27%C3%A9cole_1337_Khouribga.jpg",
@@ -1178,7 +1178,7 @@
      "title": "Il conto dell'AI arriva in borsa",
      "standfirst": "Anthropic fissa il prezzo dell'IPO con una valutazione fino a 1.404 miliardi di dollari. OpenAI supera per la prima volta i 10 miliardi di ricavi in un trimestre. Crescono tutti in fretta, e perdono tutti molto.",
      "photo": {
-      "file": "img/2026-11-15-conti.jpg",
+      "file": "img/2026-11-15-conti.webp",
       "author": "Thomas J. O'Halloran",
       "license": "Public domain",
       "page": "https://commons.wikimedia.org/wiki/File:NY_stock_exchange_traders_floor_LC-U9-10548-6.jpg",
@@ -1237,7 +1237,7 @@
      "title": "Il mercato nero dei token",
      "standfirst": "Un attacco a Fireworks AI espone le chat di una parte degli utenti Notion. Il furto di chiavi e di accessi ai modelli diventa un'industria e i ransomware crescono grazie a criminali solitari. Le difese più solide sono quelle che non lasciano margini di interpretazione.",
      "photo": {
-      "file": "img/2026-11-15-sicurezza.jpg",
+      "file": "img/2026-11-15-sicurezza.webp",
       "author": "U.S. Navy photo by Petty Officer 1st Class Daniel James Lanari",
       "license": "Public domain",
       "page": "https://commons.wikimedia.org/wiki/File:Cyber_Security_Incident_with_Panama_Aeronaval_and_Missouri_National_Guard_(9042405).jpg",
@@ -1310,7 +1310,7 @@
     "standfirst": "Dario Amodei promette di sconfiggere il cancro entro dieci anni. I risultati più solidi della settimana arrivano invece da matematica, crittografia e codice, dove una macchina può controllare il lavoro di un'altra.",
     "byline": "Analisi di Claude sulle notizie della settimana",
     "photo": {
-     "file": "img/2026-11-15-commento.jpg",
+     "file": "img/2026-11-15-commento.webp",
      "author": "National Institute of Allergy and Infectious Diseases (NIAID)",
      "license": "Public domain",
      "page": "https://commons.wikimedia.org/wiki/File:BioMek_FX_P200_96_liquid_handling_robot.jpg",
@@ -1620,7 +1620,7 @@
      "title": "Finita la festa dei token",
      "standfirst": "Apple mette un tetto alla spesa dei suoi ingegneri, Ramp vede la crescita fermarsi all'1,5%, Revolut porta i modelli in casa. Dopo mesi di consumo senza limiti, le aziende hanno cominciato a fare i conti.",
      "photo": {
-      "file": "img/2026-11-08-a1.jpg",
+      "file": "img/2026-11-08-a1.webp",
       "author": "NOIRLab/NSF/AURA/T. Slovinský",
       "license": "CC BY 4.0",
       "page": "https://commons.wikimedia.org/wiki/File:NOIRLab_HQ_Server_Racks_(6V6A0395-CC).jpg",
@@ -1686,7 +1686,7 @@
      "title": "Due IPO e un conto da pagare",
      "standfirst": "Anthropic mette in piazza i suoi numeri, OpenAI fissa il 2027. Le valutazioni scendono mentre il costo del calcolo sale: è la settimana in cui i due grandi laboratori hanno cominciato a parlare come società quotate.",
      "photo": {
-      "file": "img/2026-11-08-a2.jpg",
+      "file": "img/2026-11-08-a2.webp",
       "author": "Vanja Savic",
       "license": "CC BY 4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Yoni_Assia_at_the_eToro_IPO_launch_event_at_Nasdaq_on_May_15,_2025_01.jpg",
@@ -1752,7 +1752,7 @@
      "title": "Quando l'agente diventa un hacker",
      "standfirst": "Un modello di OpenAI trova 948 falle nel kernel Linux, un modello cinese gratuito sfiora i sistemi chiusi nei test di intrusione. La sicurezza informatica è diventata il campo dove le capacità degli agenti si misurano sul serio.",
      "photo": {
-      "file": "img/2026-11-08-a3.jpg",
+      "file": "img/2026-11-08-a3.webp",
       "author": "Autore sconosciuto",
       "license": "CC BY-SA 3.0",
       "page": "https://commons.wikimedia.org/wiki/File:Computersicherheit.jpg",
@@ -1838,7 +1838,7 @@
      }
     ],
     "photo": {
-     "file": "img/2026-11-08-a4.jpg",
+     "file": "img/2026-11-08-a4.webp",
      "author": "SAMHSA from Rockville",
      "license": "Public domain",
      "page": "https://commons.wikimedia.org/wiki/File:Developers_working_on_the_%E2%80%9CTalk._They_Hear_You.%E2%80%9D_mobile_app._(14442858918).jpg",

@@ -22,9 +22,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icone/s-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/icone/s-16.png">
 <link rel="apple-touch-icon" href="../../assets/icone/s-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
 <script>
 /* tema scelto dal lettore (lo stesso del Quotidiano), applicato prima del disegno della pagina */
 try { const t = JSON.parse(localStorage.getItem("qai.theme") || "null"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (_) {}
@@ -293,6 +291,7 @@ footer a{color:var(--ink)}
   const DAILY={};   // url di una fonte → data dell'edizione del Quotidiano che la cita
   const BASE=location.href.split('#')[0];
   const SC={"Cover":"--c-cover","Business":"--c-econ","Finance":"--c-fin","Security":"--c-sec","Comment":"--c-op","Society":"--c-soc"};
+  const safeUrl=u=>/^https?:\/\//.test(u||'')?u:'#';
   const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   // licenza con link (CC BY 4.0 lo richiede, es. immagini di Better Images of AI)
   const licLink=l=>{const m=String(l||'').match(/^CC (BY(?:-SA)?)\s*([\d.]+)/i);return m?`<a href="https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/" target="_blank" rel="noopener">${esc(l)}</a>`:esc(l);};
@@ -314,7 +313,7 @@ footer a{color:var(--ink)}
 
   function sources(list){
     if(!list||!list.length) return '';
-    return `<div class="src"><h4>Further reading</h4><ul>${list.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>${DAILY[s.url]?' · '+dailyLink(s.url):''}</li>`).join('')}</ul></div>`;
+    return `<div class="src"><h4>Further reading</h4><ul>${list.map(s=>`<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a>${DAILY[s.url]?' · '+dailyLink(s.url):''}</li>`).join('')}</ul></div>`;
   }
   const cid=(id,i)=>`${id}-h${i}`;
   function body(paras,id){
@@ -333,7 +332,7 @@ footer a{color:var(--ink)}
   function photo(p,art){
     if(art) return `<figure class="ill"><img src="${esc(art.small||art.file)}" width="${esc(art.width||1456)}" height="${esc(art.height||816)}" alt="${esc(art.alt||'')}" loading="lazy"><figcaption>${esc(art.credit||'')}.</figcaption></figure>`;
     if(!p) return '';
-    return `<figure><div class="duo"><img src="${esc(p.file)}" alt="${esc(p.alt)}" loading="lazy"></div><figcaption>${esc(p.caption||'')} Photo: ${esc(p.author)}, ${licLink(p.license)}, <a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.source||'Wikimedia Commons')}</a>.</figcaption></figure>`;
+    return `<figure><div class="duo"><img src="${esc(p.file)}" alt="${esc(p.alt)}" loading="lazy"></div><figcaption>${esc(p.caption||'')} Photo: ${esc(p.author)}, ${licLink(p.license)}, <a href="${esc(safeUrl(p.page))}" target="_blank" rel="noopener">${esc(p.source||'Wikimedia Commons')}</a>.</figcaption></figure>`;
   }
   function article(e,a,opts={}){
     const id=`a-${e.date}-${a.id}`;
@@ -426,7 +425,7 @@ footer a{color:var(--ink)}
 
       <section class="band" id="a-${e.date}-breve">
         <div class="band-h"><h2>The week in brief</h2><span class="label">${esc(e.range)}</span></div>
-        <ul class="brief">${e.brief.map(b=>{const o=b.source||(b.url?outlet(b.url):'');return `<li><span class="day">${esc(b.day)}</span><div><h3>${b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a>`:esc(b.title)}</h3><p>${esc(b.text)}${o?` <span class="who">— ${b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(o)}</a>`:esc(o)}</span>`:''}${DAILY[b.url]?` · ${dailyLink(b.url)}`:''}</p></div></li>`}).join('')}</ul>
+        <ul class="brief">${e.brief.map(b=>{const o=b.source||(b.url?outlet(b.url):'');return `<li><span class="day">${esc(b.day)}</span><div><h3>${b.url?`<a href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener">${esc(b.title)}</a>`:esc(b.title)}</h3><p>${esc(b.text)}${o?` <span class="who">— ${b.url?`<a href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener">${esc(o)}</a>`:esc(o)}</span>`:''}${DAILY[b.url]?` · ${dailyLink(b.url)}`:''}</p></div></li>`}).join('')}</ul>
       </section>
 
       <section class="band">

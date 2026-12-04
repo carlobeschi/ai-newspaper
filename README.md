@@ -7,11 +7,12 @@ I giornali dell'AI di Carlo, generati da Claude a partire dalla newsletter *Dail
 | Percorso | Cosa contiene |
 |---|---|
 | `index.html` | Pagina d'ingresso con i link ai giornali |
-| `quotidiano/` | **Il Quotidiano dell'AI**: `index.html`, `data/issues.json` (edizioni, la più recente per prima), `img/<data>.jpg` (foto di apertura) |
-| `settimanale/` | **Il Settimanale dell'AI**: `index.html`, `data/issues.json` (numeri, il più recente per primo), `img/<data>-<pezzo>.jpg` |
+| `quotidiano/` | **Il Quotidiano dell'AI**: `index.html`, `data/issues.json` (edizioni, la più recente per prima), `img/<data>.webp` (foto di apertura) |
+| `settimanale/` | **Il Settimanale dell'AI**: `index.html`, `data/issues.json` (numeri, il più recente per primo), `img/<data>-<pezzo>.webp` |
 | `scripts/foto.py` | Immagine d'apertura: foto con licenza libera da Wikimedia Commons, poi Pexels (se c'è `PEXELS_API_KEY`), poi un poster generato nel colore del giorno. Le regole per la routine sono in `scripts/FOTO.md`, insieme alle linee guida Better Images of AI per foto, poster e prompt Midjourney |
 | `scripts/feeds.py` | Genera i feed RSS `quotidiano/feed.xml`, `settimanale/feed.xml` e le versioni inglesi `en/quotidiano/feed.xml`, `en/settimanale/feed.xml` (lo lancia la GitHub Action `feeds.yml` a ogni nuova edizione) |
 | `scripts/check.py` | Controlla i quattro `data/issues.json`: JSON valido, campi obbligatori, date uniche e dalla più recente, immagini esistenti, numeri del Settimanale presenti in entrambe le lingue (lo lancia la GitHub Action `check.yml`) |
+| `scripts/check_parser.py` | Controlla con node che `feeds.py` e `quotidiano/index.html` leggano il markdown delle edizioni allo stesso modo (lo lancia `check.yml`) |
 | `*/img/og.png`, `og.png` | Immagini di anteprima per i link condivisi (WhatsApp, social) |
 
 ## Aggiornamento
@@ -25,7 +26,7 @@ Prima di ogni commit dei dati lanciare `python3 scripts/check.py`: se segnala pr
 Formato di un'edizione:
 
 ```json
-{"date": "YYYY-MM-DD", "markdown": "...", "photo": {"file": "img/YYYY-MM-DD.jpg", "author": "...", "license": "...", "source": "Wikimedia Commons", "page": "...", "alt": "...", "caption": "Immagine di repertorio: ..."}}
+{"date": "YYYY-MM-DD", "markdown": "...", "photo": {"file": "img/YYYY-MM-DD.webp", "author": "...", "license": "...", "source": "Wikimedia Commons", "page": "...", "alt": "...", "caption": "Immagine di repertorio: ..."}}
 ```
 
 Il Settimanale ha lo stesso schema (`settimanale/data/issues.json`). Sotto il commento, il campo facoltativo `opinion.counter` = `{"title": "...", "body": ["paragrafo", ...]}` diventa il riquadro «Un'altra lettura»: l'obiezione più forte alla tesi del commento. Nelle brevi la testata viene ricavata dall'url; per forzarla, aggiungere `"source": "Nome testata"`.

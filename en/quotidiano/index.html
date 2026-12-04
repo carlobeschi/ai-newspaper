@@ -22,9 +22,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icone/q-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/icone/q-16.png">
 <link rel="apple-touch-icon" href="../../assets/icone/q-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
 <script>
 /* tema scelto dal lettore, applicato prima del disegno della pagina */
 try { const t = JSON.parse(localStorage.getItem("qai.theme") || "null"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (_) {}
@@ -68,6 +66,9 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 a { color: inherit; }
 a:focus-visible, select:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.archive-note { background: #16171b; color: #f4f1e8; font-size: 13px; line-height: 1.5; }
+.archive-note .wrap { padding-block: 9px; }
+.archive-note a { color: inherit; font-weight: 600; }
 .label { font-family: var(--f-mono); }
 .up { text-transform: uppercase; letter-spacing: 0.08em; }
 
@@ -333,7 +334,7 @@ footer button { font: inherit; color: var(--ink); background: none; border: 0; p
 </head>
 <body>
 
-<div class="archive-note" role="note" style="background:#16171b;color:#f4f1e8;font-size:13px;line-height:1.5"><div class="wrap" style="padding-block:9px">The AI Daily came out from 17 November to 4 December 2026 and is now an archive. The day's news is in PierG's <em>Daily Brief</em> (in Italian); on Sundays there is <a href="../settimanale/" style="color:inherit;font-weight:600">AI Weekly</a>.</div></div>
+<div class="archive-note" role="note"><div class="wrap">The AI Daily came out from 17 November to 4 December 2026 and is now an archive. The day's news is in PierG's <em>Daily Brief</em> (in Italian); on Sundays there is <a href="../settimanale/">AI Weekly</a>.</div></div>
 
 <div class="credit"><div class="wrap"><span><a class="who" href="../chi-siamo/">About</a>English edition · an idea by Carlo, written by Claude, based on the <em>Daily Brief</em> newsletter by PierG (Piergiorgio Grossi).</span><span class="credit-r"><button type="button" class="theme" id="theme" aria-label="Page theme">Theme: auto</button><a href="../../quotidiano/" hreflang="it" lang="it" onclick="this.href=this.href.split('#')[0]+location.hash">Italiano</a><a href="../settimanale/">AI Weekly →</a></span></div></div>
 

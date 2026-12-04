@@ -1,0 +1,28 @@
+name: Controllo dei dati
+
+# Controlla i data/issues.json (campi obbligatori, date, immagini) a ogni modifica.
+on:
+  push:
+    paths:
+      - "quotidiano/**"
+      - "settimanale/**"
+      - "en/quotidiano/**"
+      - "en/settimanale/**"
+      - "scripts/check.py"
+      - "scripts/feeds.py"
+      - ".github/workflows/check.yml"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/check.py

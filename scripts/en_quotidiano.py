@@ -10,7 +10,7 @@ R = [
 ('content="Le notizie sull\'intelligenza artificiale, ogni mattina. Basato sulla newsletter Daily Brief di PierG."', 'content="Artificial intelligence news, every morning. Based on PierG\'s Daily Brief newsletter."'),
 ('content="https://carlobeschi.github.io/ai-newspaper/quotidiano/">', 'content="https://carlobeschi.github.io/ai-newspaper/en/quotidiano/">'),
 ('content="it_IT"', 'content="en_GB"'),
-('<link rel="alternate" type="application/rss+xml" title="Il Quotidiano dell\'AI" href="feed.xml">\n', ''),
+('<link rel="alternate" type="application/rss+xml" title="Il Quotidiano dell\'AI" href="feed.xml">', '<link rel="alternate" type="application/rss+xml" title="The AI Daily" href="feed.xml">'),
 ('../assets/', '../../assets/'),
 # avviso d'archivio
 ("Il Quotidiano è uscito dal 5 novembre al 4 dicembre 2026 ed è ora un archivio. Le notizie di ogni giorno sono nel <em>Daily Brief</em> di PierG; la domenica c'è <a href=\"../settimanale/\" style=\"color:inherit;font-weight:600\">il Settimanale</a>.",

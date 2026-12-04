@@ -1,12 +1,14 @@
 name: Feed RSS
 
-# Rigenera quotidiano/feed.xml e settimanale/feed.xml quando cambiano le edizioni.
+# Rigenera i feed RSS (quotidiano/, settimanale/ e le versioni inglesi in en/) quando cambiano le edizioni.
 on:
   push:
     branches: [main]
     paths:
       - "quotidiano/data/issues.json"
       - "settimanale/data/issues.json"
+      - "en/quotidiano/data/issues.json"
+      - "en/settimanale/data/issues.json"
       - "scripts/feeds.py"
   workflow_dispatch:
 
@@ -30,7 +32,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add quotidiano/feed.xml settimanale/feed.xml
+          git add quotidiano/feed.xml settimanale/feed.xml en/quotidiano/feed.xml en/settimanale/feed.xml
           if git diff --cached --quiet; then echo "Feed invariati"; exit 0; fi
           git commit -m "Aggiorna i feed RSS"
           git pull --rebase origin main

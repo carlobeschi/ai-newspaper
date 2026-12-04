@@ -196,7 +196,7 @@
       }
      ],
      "photo": {
-      "file": "../../settimanale/img/2026-11-29-nvidia.jpg",
+      "file": "../../settimanale/img/2026-11-29-nvidia.webp",
       "author": "Coolcaesar",
       "license": "CC BY-SA 4.0",
       "source": "Wikimedia Commons",
@@ -251,7 +251,7 @@
       }
      ],
      "photo": {
-      "file": "../../settimanale/img/2026-11-29-energia.jpg",
+      "file": "../../settimanale/img/2026-11-29-energia.webp",
       "author": "Stephen Craven",
       "license": "CC BY-SA 2.0",
       "source": "Wikimedia Commons",
@@ -310,7 +310,7 @@
       }
      ],
      "photo": {
-      "file": "../../settimanale/img/2026-11-29-attacchi.jpg",
+      "file": "../../settimanale/img/2026-11-29-attacchi.webp",
       "author": "iMahesh",
       "license": "CC BY-SA 4.0",
       "source": "Wikimedia Commons",
@@ -362,7 +362,7 @@
      }
     ],
     "photo": {
-     "file": "../../settimanale/img/2026-11-29-commento.jpg",
+     "file": "../../settimanale/img/2026-11-29-commento.webp",
      "author": "CEphoto, Uwe Aranas",
      "license": "CC BY-SA 3.0",
      "source": "Wikimedia Commons",
@@ -1103,7 +1103,7 @@
      "title": "Agents blow the budget",
      "standfirst": "Six in ten large companies have spent more on AI than planned. Four in ten initiatives are abandoned. The labs are answering with small, cheap models built specifically for agents.",
      "photo": {
-      "file": "../../settimanale/img/2026-11-15-agenti.jpg",
+      "file": "../../settimanale/img/2026-11-15-agenti.webp",
       "author": "Bertrand SOUBEYRAND",
       "license": "CC BY 4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Une_salle_de_coding_de_l%27%C3%A9cole_1337_Khouribga.jpg",
@@ -1178,7 +1178,7 @@
      "title": "The AI bill reaches the stock market",
      "standfirst": "Anthropic prices its IPO at a valuation of up to $1.404 trillion. OpenAI tops $10bn in quarterly revenue for the first time. Everyone is growing fast, and everyone is losing a lot.",
      "photo": {
-      "file": "../../settimanale/img/2026-11-15-conti.jpg",
+      "file": "../../settimanale/img/2026-11-15-conti.webp",
       "author": "Thomas J. O'Halloran",
       "license": "Public domain",
       "page": "https://commons.wikimedia.org/wiki/File:NY_stock_exchange_traders_floor_LC-U9-10548-6.jpg",
@@ -1237,7 +1237,7 @@
      "title": "The black market in tokens",
      "standfirst": "An attack on Fireworks AI exposes the chats of some Notion users. Stealing keys and model access is becoming an industry, and ransomware is growing thanks to lone criminals. The strongest defences are the ones that leave no room for interpretation.",
      "photo": {
-      "file": "../../settimanale/img/2026-11-15-sicurezza.jpg",
+      "file": "../../settimanale/img/2026-11-15-sicurezza.webp",
       "author": "U.S. Navy photo by Petty Officer 1st Class Daniel James Lanari",
       "license": "Public domain",
       "page": "https://commons.wikimedia.org/wiki/File:Cyber_Security_Incident_with_Panama_Aeronaval_and_Missouri_National_Guard_(9042405).jpg",
@@ -1310,7 +1310,7 @@
     "standfirst": "Dario Amodei promises to defeat cancer within ten years. The week's most solid results came instead from mathematics, cryptography and code, where one machine can check another's work.",
     "byline": "Claude's analysis of the week's news",
     "photo": {
-     "file": "../../settimanale/img/2026-11-15-commento.jpg",
+     "file": "../../settimanale/img/2026-11-15-commento.webp",
      "author": "National Institute of Allergy and Infectious Diseases (NIAID)",
      "license": "Public domain",
      "page": "https://commons.wikimedia.org/wiki/File:BioMek_FX_P200_96_liquid_handling_robot.jpg",
@@ -1620,7 +1620,7 @@
      "title": "The token party is over",
      "standfirst": "Apple caps its engineers' spending, Ramp sees growth stall at 1.5%, Revolut brings its models in-house. After months of unlimited consumption, companies have started doing the sums.",
      "photo": {
-      "file": "../../settimanale/img/2026-11-08-a1.jpg",
+      "file": "../../settimanale/img/2026-11-08-a1.webp",
       "author": "NOIRLab/NSF/AURA/T. Slovinský",
       "license": "CC BY 4.0",
       "page": "https://commons.wikimedia.org/wiki/File:NOIRLab_HQ_Server_Racks_(6V6A0395-CC).jpg",
@@ -1686,7 +1686,7 @@
      "title": "Two IPOs and a bill to pay",
      "standfirst": "Anthropic puts its numbers on show, OpenAI sets 2027. Valuations fall while the cost of compute rises: this was the week the two big labs started talking like listed companies.",
      "photo": {
-      "file": "../../settimanale/img/2026-11-08-a2.jpg",
+      "file": "../../settimanale/img/2026-11-08-a2.webp",
       "author": "Vanja Savic",
       "license": "CC BY 4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Yoni_Assia_at_the_eToro_IPO_launch_event_at_Nasdaq_on_May_15,_2025_01.jpg",
@@ -1752,7 +1752,7 @@
      "title": "When the agent becomes a hacker",
      "standfirst": "An OpenAI model finds 948 flaws in the Linux kernel; a free Chinese model comes close to closed systems in penetration tests. Cybersecurity has become the field where agents' abilities are measured for real.",
      "photo": {
-      "file": "../../settimanale/img/2026-11-08-a3.jpg",
+      "file": "../../settimanale/img/2026-11-08-a3.webp",
       "author": "Unknown author",
       "license": "CC BY-SA 3.0",
       "page": "https://commons.wikimedia.org/wiki/File:Computersicherheit.jpg",
@@ -1838,7 +1838,7 @@
      }
     ],
     "photo": {
-     "file": "../../settimanale/img/2026-11-08-a4.jpg",
+     "file": "../../settimanale/img/2026-11-08-a4.webp",
      "author": "SAMHSA from Rockville",
      "license": "Public domain",
      "page": "https://commons.wikimedia.org/wiki/File:Developers_working_on_the_%E2%80%9CTalk._They_Hear_You.%E2%80%9D_mobile_app._(14442858918).jpg",

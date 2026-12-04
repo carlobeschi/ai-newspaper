@@ -1,33 +1,581 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-issue="2026-11-08">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../../">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>America votes against data centres — AI Weekly</title>
 <meta name="description" content="In the midterms voters rejected almost every ballot measure on new computing hubs, and Texas changed colour. The next day the Nasdaq lost trillions. The race to build AI infrastructure has discovered it has a consent problem.">
-<link rel="canonical" href="https://carlobeschi.github.io/ai-newspaper/en/settimanale/numero/2026-11-08/">
-<link rel="alternate" hreflang="it" href="https://carlobeschi.github.io/ai-newspaper/settimanale/numero/2026-11-08/">
-<link rel="alternate" hreflang="en" href="https://carlobeschi.github.io/ai-newspaper/en/settimanale/numero/2026-11-08/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The AI papers">
 <meta property="og:title" content="America votes against data centres">
 <meta property="og:description" content="In the midterms voters rejected almost every ballot measure on new computing hubs, and Texas changed colour. The next day the Nasdaq lost trillions. The race to build AI infrastructure has discovered it has a consent problem.">
 <meta property="og:url" content="https://carlobeschi.github.io/ai-newspaper/en/settimanale/numero/2026-11-08/">
+<link rel="canonical" href="https://carlobeschi.github.io/ai-newspaper/en/settimanale/numero/2026-11-08/">
+<link rel="alternate" hreflang="it" href="https://carlobeschi.github.io/ai-newspaper/settimanale/numero/2026-11-08/">
+<link rel="alternate" hreflang="en" href="https://carlobeschi.github.io/ai-newspaper/en/settimanale/numero/2026-11-08/">
 <meta property="og:image" content="https://carlobeschi.github.io/ai-newspaper/settimanale/img/2026-11-08-copertina-900.webp">
 <meta property="og:locale" content="en_GB">
 <meta property="article:published_time" content="2026-11-08">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="https://carlobeschi.github.io/ai-newspaper/assets/icone/s-32.png">
-<script>location.replace('../../'+(location.hash.length>1?location.hash:'#n-2026-11-08'))</script>
+<meta name="theme-color" content="#d2452b">
+<link rel="alternate" type="application/rss+xml" title="AI Weekly" href="feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icone/s-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/icone/s-16.png">
+<link rel="apple-touch-icon" href="../../assets/icone/s-180.png">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<script>
+document.documentElement.classList.add('js');
+/* tema scelto dal lettore (lo stesso del Quotidiano), applicato prima del disegno della pagina */
+try { const t = JSON.parse(localStorage.getItem("qai.theme") || "null"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (_) {}
+</script>
+<style>
+.js .static{display:none}
+/* Layout: Manifesto, edizione della domenica. Copertina tipografica con la cifra della settimana su rosso,
+   indice a capitoli con la loro cifra, articoli con titoli Anton e foto in bicromia nel colore della sezione,
+   commento su fondo inchiostro. Anton per i titoli, IBM Plex Mono per il testo. */
+:root{
+  --paper:#f4f1e8; --paper-2:#e9e5d8; --ink:#16171b; --muted:#5b5d63; --rule:#16171b; --hair:#cfcabd;
+  --red:#d2452b; --cream:#f4f1e8; --yellow:#ffd23f;
+  --c-cover:#d2452b; --c-econ:#9a6a00; --c-fin:#1739c9; --c-sec:#c63a22; --c-op:#ffd23f; --c-soc:#1f7a4f;
+  --f-disp:"Anton",Impact,"Arial Narrow",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --accent:var(--red);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#16171b; --paper-2:#202126; --ink:#f4f1e8; --muted:#a8a59c; --rule:#f4f1e8; --hair:#3a3b40;
+  --c-econ:#f2c25a; --c-fin:#93a6ff; --c-sec:#ff8a6d; --c-op:#ffd23f; --c-soc:#5fd39a;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#16171b; --paper-2:#202126; --ink:#f4f1e8; --muted:#a8a59c; --rule:#f4f1e8; --hair:#3a3b40;
+  --c-econ:#f2c25a; --c-fin:#93a6ff; --c-sec:#ff8a6d; --c-op:#ffd23f; --c-soc:#5fd39a;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-mono);font-size:15.5px;line-height:1.6}
+/* carta: texture leggera solo nel tema chiaro */
+:root:not([data-theme="dark"]) body{background-image:url(../../assets/carta.webp);background-size:512px 512px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background-image:none}}
+@media print{body{background-image:none!important}}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.label{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:500}
+h1,h2,h3{text-wrap:balance}
+
+/* banda superiore e testata */
+.about{border-bottom:1px solid var(--hair);padding-block:7px;display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:12px}
+.about a{color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.about a:hover{text-decoration:underline}
+.about-r{display:inline-flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.about a,.about .theme{white-space:nowrap}
+.about .theme{font:inherit;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);background:none;border:1px solid var(--ink);padding:0 7px;cursor:pointer}
+.about .theme:hover{background:var(--ink);color:var(--paper)}
+.mast{background:var(--ink);color:var(--paper)}
+.mast .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;min-height:52px;padding-block:6px}
+.mast h1{margin:0;font-family:var(--f-disp);font-weight:400;font-size:24px;line-height:1;text-transform:uppercase;letter-spacing:.01em;display:flex;align-items:center;gap:12px}
+.mast .emblem{display:block;width:44px;height:44px;flex:none}
+.mast .meta{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-left:auto}
+.mast .meta b{font-weight:600}
+.mast select{font:inherit;font-size:12px;background:var(--ink);color:var(--paper);border:1px solid var(--paper);border-radius:0;padding:2px 6px;margin-left:6px}
+
+/* copertina */
+.cover{background:var(--red);color:var(--cream)}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:end;padding-block:28px 34px}
+.cover .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+.cover .big{font-family:var(--f-disp);font-size:clamp(130px,19vw,260px);line-height:.8;letter-spacing:-.02em;display:block}
+.cover .big sup{font-size:.36em;vertical-align:top;position:relative;top:.12em;letter-spacing:0}
+.cover .big-l{font-size:13px;max-width:36ch;margin:12px 0 0}
+.cover h2{font-family:var(--f-disp);font-weight:400;font-size:clamp(46px,5.6vw,80px);line-height:.92;text-transform:uppercase;margin:6px 0 14px}
+.cover h2 a{text-decoration:none}
+.cover h2 a:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.cover .stand{font-size:15px;line-height:1.55;margin:0;max-width:56ch}
+.cover-cta{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:20px}
+.btn{display:inline-block;font-family:var(--f-mono);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px;background:var(--cream);color:var(--red);text-decoration:none;padding:9px 16px}
+.btn:hover{background:var(--ink);color:var(--cream)}
+.cover-cta .label{opacity:.9}
+@media (max-width:860px){.cover .wrap{grid-template-columns:minmax(0,1fr)}}
+/* copertina illustrata (cover.art): titolo sullo spazio vuoto dell'illustrazione */
+.hero{position:relative;background:#f4f1e8;color:#16171b}
+.hero>img{display:block;width:100%;height:auto;max-height:86vh;object-fit:cover;object-position:50% 30%}
+.hero .ovl{position:absolute;inset:0}
+.hero .ovl .wrap{height:100%;display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr) minmax(0,26%);align-items:start;padding-block:clamp(22px,3.6vw,52px)}
+.hero .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+.hero h2{font-family:var(--f-disp);font-weight:400;font-size:clamp(44px,5.6vw,92px);line-height:.9;text-transform:uppercase;margin:0}
+.hero h2 a{text-decoration:none;color:inherit}
+.hero h2 a:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+.hero .fig{grid-column:3;text-align:right;color:var(--fig,#d2452b)}
+.hero .fig .big{font-family:var(--f-disp);font-size:clamp(100px,13vw,210px);line-height:.8;letter-spacing:-.02em;display:block}
+.hero .fig .big sup{font-size:.36em;vertical-align:top;position:relative;top:.12em;letter-spacing:0}
+.hero .fig p{font-size:12.5px;line-height:1.4;color:#16171b;margin:10px 0 0 auto;max-width:28ch}
+.cover.after .wrap{align-items:start;padding-block:22px 28px}
+.cover.after .credit{font-size:12px;opacity:.85;margin:10px 0 0}
+@media (max-width:860px){
+  .hero .ovl{position:static;background:var(--red);color:var(--cream)}
+  .hero .ovl .wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:22px 6px}
+  .hero .fig{grid-column:auto;text-align:left;color:var(--cream)}
+  .hero .fig p{color:var(--cream);margin-left:0}
+}
+
+/* indice a capitoli */
+.chapters{list-style:none;margin:0;padding:0}
+.chapters li a{display:grid;grid-template-columns:170px minmax(0,1fr) 230px;gap:8px 20px;align-items:center;padding:16px 0;border-bottom:2px solid var(--rule);text-decoration:none}
+.chapters li:first-child a{border-top:0}
+.chapters .no{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sc)}
+.chapters .t{font-family:var(--f-disp);font-size:clamp(28px,3.4vw,44px);line-height:.95;text-transform:uppercase}
+.chapters a:hover .t{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.chapters .st{font-family:var(--f-disp);font-size:clamp(40px,4.6vw,60px);line-height:.9;text-align:right;color:var(--sc)}
+.chapters .st small{display:block;font-family:var(--f-mono);font-size:11px;line-height:1.35;color:var(--ink);letter-spacing:0;margin-top:4px}
+@media (max-width:760px){.chapters li a{grid-template-columns:minmax(0,1fr)}.chapters .st{text-align:left}}
+
+/* sezioni */
+.band{padding-block:34px}
+.band-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:6px solid var(--rule);padding-top:10px;margin-bottom:18px}
+.band-h h2{margin:0;font-family:var(--f-disp);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4.4vw,56px);line-height:.95}
+.band-h span{color:var(--muted)}
+
+.brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:0;padding:0;list-style:none}
+.brief li{display:grid;grid-template-columns:4.4rem minmax(0,1fr);gap:14px;padding-block:14px;border-bottom:1px solid var(--hair)}
+.brief .day{font-family:var(--f-disp);text-transform:uppercase;color:var(--red);font-size:22px;line-height:1}
+.brief h3{margin:0 0 4px;font-weight:600;font-size:15px;line-height:1.35}
+.brief p{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.brief a{text-underline-offset:3px}
+.brief .who{font-weight:600;color:var(--ink);white-space:nowrap}
+.brief .who a{text-decoration:none}
+.brief .who a:hover{text-decoration:underline}
+
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin:0;padding:0;list-style:none}
+.nums li{padding:16px 0 20px;border-bottom:1px solid var(--hair)}
+.nums .n{font-family:var(--f-disp);font-size:clamp(56px,7vw,92px);line-height:.88;color:transparent;-webkit-text-stroke:1.5px var(--ink);font-variant-numeric:lining-nums}
+.nums .n small{font-family:var(--f-mono);-webkit-text-stroke:0;color:var(--muted);font-size:12px;letter-spacing:.06em;margin-left:8px;text-transform:uppercase}
+.nums p{margin:10px 0 0;font-size:13.5px;line-height:1.5;max-width:34ch}
+
+/* articoli */
+.art{padding-block:46px;border-top:6px solid var(--rule);scroll-margin-top:44px}
+.art-head{max-width:1000px}
+.kick{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.kick .sec{color:var(--sc,var(--red));font-weight:600}
+.kick .tag{color:var(--muted)}
+.art h2{font-family:var(--f-disp);font-weight:400;text-transform:uppercase;font-size:clamp(48px,7vw,104px);line-height:.9;margin:10px 0 16px}
+.art .stand{font-size:17px;line-height:1.55;font-weight:500;margin:0 0 14px;max-width:62ch}
+.byline{color:var(--muted);font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.share{font:inherit;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;background:none;border:1px solid currentColor;color:var(--ink);border-radius:0;padding:2px 9px;cursor:pointer}
+.share:hover,.share[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.art figure{margin:26px 0 0}
+.art figure.ill img{display:block;width:100%;height:auto;aspect-ratio:auto;filter:none;mix-blend-mode:normal}
+.art figure .duo{background:var(--sc,var(--red))}
+.art figure img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.art figcaption{font-size:11px;color:var(--muted);margin-top:6px}
+.art-body{display:grid;grid-template-columns:minmax(0,66ch) minmax(0,1fr);gap:48px;margin-top:28px}
+.text{min-width:0}
+.text p{margin:0 0 1.05em}
+.text > p:first-of-type::first-letter{font-family:var(--f-disp);float:left;font-size:4.6em;line-height:.8;padding:.06em .12em 0 0;color:var(--sc,var(--red))}
+.text h3{font-family:var(--f-disp);font-weight:400;text-transform:uppercase;font-size:28px;line-height:1;margin:1.4em 0 .5em;color:var(--sc,var(--red));scroll-margin-top:56px}
+.side{min-width:0;display:grid;align-content:start;gap:28px}
+.pull{margin:0;padding-top:12px;border-top:6px solid var(--sc,var(--red));font-family:var(--f-disp);text-transform:uppercase;font-size:34px;line-height:1}
+.src h4{margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:12px;color:var(--muted)}
+.src ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:13px;line-height:1.4}
+.src a{text-underline-offset:3px}
+.src .q{font-weight:600;white-space:nowrap}
+
+/* il commento: fondo inchiostro */
+.art.op{background:var(--ink);color:var(--paper);border-top:0;--sc:var(--yellow)}
+.art.op .inner{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.art.op .kick .tag,.art.op .byline,.art.op figcaption,.art.op .src h4{color:inherit;opacity:.75}
+.art.op .share{color:var(--paper)}
+.art.op .share:hover,.art.op .share[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.counter{margin:1.6em 0 0;border:2px solid currentColor;padding:16px 20px}
+.counter h3{margin:0 0 .5em!important}
+.counter p{margin:0 0 .8em}
+.counter p:last-child{margin:0}
+.counter .note{font-size:12.5px;opacity:.75}
+/* «La nota di Carlo» (note.body): poche righe scritte da Carlo, sotto la copertina. Se manca, non compare nulla. */
+.nota{border-bottom:2px solid var(--rule)}
+.nota .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:6px 40px;padding-block:22px 24px}
+.nota h2{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.nota p{margin:0 0 .7em;font-size:17px;line-height:1.55;max-width:62ch}
+.nota p.sig{margin:0;font-size:13px;color:var(--muted)}
+@media (max-width:860px){.nota .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.soc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.soc article{min-width:0;border-top:2px solid var(--rule);padding-top:12px;scroll-margin-top:44px}
+.soc .label{color:var(--c-soc)}
+.soc h3{font-family:var(--f-disp);font-weight:400;text-transform:uppercase;font-size:30px;line-height:.98;margin:8px 0 10px}
+.soc p{margin:0 0 .8em;font-size:14px}
+.soc .src{margin-top:10px}
+
+.watch{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 28px}
+.watch li{padding-block:12px;border-bottom:1px solid var(--hair)}
+.watch .when{font-family:var(--f-disp);text-transform:uppercase;color:var(--red);font-size:22px;line-height:1}
+.watch p{margin:6px 0 0;font-size:14px;line-height:1.5}
+
+.daily{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 28px;margin:0;padding:0;list-style:none}
+.daily li{padding-block:12px;border-bottom:1px solid var(--hair)}
+.daily a{text-decoration:none;font-weight:600;line-height:1.35;display:block;font-size:14px}
+.daily a:hover{text-decoration:underline}
+.daily .label{color:var(--red);display:block;margin-bottom:3px;font-size:11px}
+
+footer{border-top:6px solid var(--rule);padding-block:26px 48px;color:var(--muted);font-size:13px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+footer .ill{display:block;margin:0}
+footer .ill img{display:block;width:100%;height:auto;aspect-ratio:1}
+footer h4{margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:12px;color:var(--ink)}
+footer p{margin:0 0 .7em}
+footer ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+footer a{color:var(--ink)}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;font-size:13px;letter-spacing:.04em}
+
+/* indice dell'articolo e barra di avanzamento */
+.side-toc{position:sticky;top:56px}
+.side-toc h4{margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:12px;opacity:.75}
+.side-toc ol{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13px;line-height:1.4}
+.side-toc a{text-decoration:none;border-left:3px solid var(--hair);padding-left:10px;display:block;opacity:.75}
+.side-toc a:hover,.side-toc a[aria-current="true"]{opacity:1;border-left-color:var(--sc,var(--red))}
+.progress{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--ink);color:var(--paper);font-size:12.5px;letter-spacing:.02em;padding:8px max(16px,env(safe-area-inset-left,0px)) 9px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+.progress .bar{position:absolute;left:0;bottom:0;height:4px;background:var(--sc,var(--red));width:0}
+.art.op ~ * .progress,.progress[style*="--c-op"] .bar{background:var(--yellow)}
+.progress .ptxt{display:block;max-width:1240px;margin:0 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress .ptxt b{font-weight:600}
+
+@media (max-width:900px){
+  .art-body{grid-template-columns:minmax(0,1fr);gap:8px}
+  .side{order:-1;margin-bottom:12px}
+  .side .src{order:2}
+  .side-toc{display:none}
+  .soc{grid-template-columns:minmax(0,1fr)}
+  footer{grid-template-columns:minmax(0,1fr)}
+  footer .ill{max-width:260px}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .brief{grid-template-columns:minmax(0,1fr)}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .art figure img{aspect-ratio:3/2}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{
+  :root{--paper:#fff;--paper-2:#fff;--ink:#000;--muted:#333;--rule:#000;--hair:#999}
+  body{font-size:10pt}
+  .about,.progress,.share,.cover-cta .btn,#pick,.side-toc,.toast,.daily-band,.q{display:none!important}
+  .cover,.art.op,.art figure .duo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .art{break-before:page;padding-block:0 18px}
+  .art figure img{max-height:8cm}
+  .brief li,.nums li,.watch li,.soc article,.counter{break-inside:avoid}
+  a{text-decoration:none}
+}
+</style>
 </head>
 <body>
-<main>
-<p>AI Weekly · Issue 1 · week of 1–7 November 2026</p>
-<h1>America votes against data centres</h1>
-<p>In the midterms voters rejected almost every ballot measure on new computing hubs, and Texas changed colour. The next day the Nasdaq lost trillions. The race to build AI infrastructure has discovered it has a consent problem.</p>
-<h2>In this issue</h2>
-<ol><li>The token party is over</li><li>Two IPOs and a bill to pay</li><li>When the agent becomes a hacker</li><li>Faster alone, slower together</li></ol>
-<p><a href="../../#n-2026-11-08">Read the issue</a></p>
+<!-- Dati facoltativi per lo stile Manifesto (data/issues.json):
+     cover.figure = {"n":"1","of":"su oltre 40","label":"..."}: la cifra gigante della copertina (altrimenti numbers[0]);
+     features[].figure = {"n":"1,5%","label":"..."}: la cifra di ogni capitolo nell'indice (altrimenti i minuti di lettura);
+     cover.art = {"file":"img/<data>-copertina.webp","small":"...-900.webp","width":1456,"height":816,"alt":"...","credit":"Illustrazione generata con Midjourney","figColor":"#16171b" (facoltativo: colore della cifra gigante se l'illustrazione è rossa a destra),"titleColor":"#f4f1e8" (facoltativo: colore del titolo se l'illustrazione è scura in alto a sinistra)}:
+       copertina illustrata a tutta pagina con il titolo sopra lo spazio vuoto (al posto di cover.photo).
+     note = {"body":["..."]}: «La nota di Carlo», 2–3 righe scritte da Carlo sotto la copertina (mai generate da Claude); se manca o è vuota non compare. -->
+<div class="progress" id="progress" hidden><div class="bar" id="bar"></div><span class="ptxt" id="ptxt"></span></div>
+<div class="wrap">
+  <div class="about">
+    <span>English edition · an idea by Carlo, written by Claude, based on PierG's Daily Brief</span>
+    <span class="about-r"><a href="../../settimanale/" hreflang="it" lang="it" onclick="this.href=this.href.split('#')[0]+location.hash">Italiano</a><button type="button" class="theme" id="theme" aria-label="Page theme">Theme: auto</button><a href="../../quotidiano/">Il Quotidiano dell'AI (IT) →</a></span>
+  </div>
+</div>
+<header class="mast"><div class="wrap">
+  <h1><img class="emblem" src="../../assets/emblema-128.webp" width="44" height="44" alt="" onerror="this.remove()">AI Weekly</h1>
+  <div class="meta label" id="meta"><span>Loading the issue…</span></div>
+</div></header>
+<main id="app">
+<div class="static"><header><p>AI Weekly · Issue 1 · week of 1–7 November 2026</p></header>
+<article id="s-copertina"><p>Cover · Politics and infrastructure</p><h1>America votes against data centres</h1><p><strong>In the midterms voters rejected almost every ballot measure on new computing hubs, and Texas changed colour. The next day the Nasdaq lost trillions. The race to build AI infrastructure has discovered it has a consent problem.</strong></p><p>For two years there was only one question about AI infrastructure: how fast can it be built. This week American voters asked a different, more awkward one: who actually wants these facilities? Out of more than forty local ballot measures linked to data centres, only one passed. The rest rejected new energy concessions and new campuses.</p><h3>Texas changes colour</h3><p>The biggest result came from Texas, which in recent months had become the epicentre of America&#x27;s AI construction. Democrat Gina Hinojosa won the race for governor and James Talarico the Senate seat, and a moratorium on new permits is now openly discussed. Huge projects are on the table: the 1,820-megawatt Stargate Frontier and the 6,400-megawatt Nexus Hubbard intended for Anthropic.</p><p>The industry&#x27;s money did not work either. The Leading the Future network of super PACs, backed by Andreessen Horowitz and Greg Brockman with a $100m fund, saw several of its leading candidates lose. In South Carolina Republican Darline Graham was attacked precisely over data-centre subsidies. In many districts the tech industry&#x27;s support became an argument against those who received it.</p><h3>The markets react</h3><p>Wall Street read the vote as a real risk to spending plans. In the next session the Nasdaq lost around 5%, with estimated losses of between $2.5 trillion and $3.8 trillion depending on the scope. Chipmakers paid the most: Nvidia fell 8.5%, or $447bn of market value, and AMD 15%. Traders fear that a Democrat-led Congress will speed up restrictions and local moratoriums.</p><p>The vote fell on a sector already showing signs of financial strain. Forrester&#x27;s new indicator puts infrastructure supply pressure at 4.95 out of 5, against demand stuck at 3.44. In the quarter Amazon spent $77.3bn against $42.4bn of operating cash flow and borrowed $48.1bn; Microsoft issued $25bn in bonds. On X, back-of-the-envelope sums claim that revenue covers less than 20% of the trillion dollars of investment planned for 2026.</p><h3>Companies change their language</h3><p>OpenAI had prepared the ground before the vote. Chris Lehane, its head of global affairs, had told Axios about a PR campaign to steer the debate towards the 2028 presidential election, including the idea of calling data centres “AI compute campuses”. After the vote the company went further: under its new campus policy it will no longer ask local officials to sign non-disclosure agreements, and it will publish the plans for its facilities.</p><p>Consent is not the only bottleneck. The wait to connect to the grid lasts years, and some builders are buying retired jet engines, converted to gas by ProEnergy, to get power within 24 months: xAI uses them for Colossus 2 and Crusoe for Stargate in Texas, despite lower efficiency and higher emissions. The Senate is taking up BAAJA, a 417-page bill to speed up permits for grids and power plants: renewables groups are counting on 350 clean gigawatts, while environmentalists fear a boom in gas plants.</p><p>Meanwhile the builders are consolidating. Crusoe sold Google its Wyoming site, designed to reach 10 gigawatts, and Google announced $17bn of investment to complete it. Independent operators struggle to finance facilities of this scale and the big groups are taking control of them. After this week it is clear that permission to build no longer depends only on capital and turbines: it runs through town councils and the ballot box.</p><h4>Further reading</h4><ul><li><a href="https://www.technologyreview.com/2026/11/04/1148043/texas-was-the-new-epicenter-of-the-ai-data-center-buildout-that-might-be-kaput/">MIT Technology Review — Texas and the data-centre buildout</a></li><li><a href="https://techcrunch.com/2026/11/04/ai-pacs-spent-millions-trying-to-shape-congress-heres-how-they-fared/">TechCrunch — AI PACs spent millions trying to shape Congress</a></li><li><a href="https://www.forrester.com/blogs/the-ai-bubble-isnt-bursting-yet-heres-what-to-watch-using-our-model/">Forrester — The AI bubble isn&#x27;t bursting yet</a></li><li><a href="https://techcrunch.com/2026/11/01/openai-might-rebrand-its-data-centers-as-ai-compute-campuses/">TechCrunch — OpenAI might rebrand its data centres as AI compute campuses</a></li><li><a href="https://techcrunch.com/2026/11/07/after-the-midterms-things-are-looking-rocky-for-elon-musk-and-data-centers/">TechCrunch — After the midterms, a rocky road for data centres</a></li><li><a href="https://techcrunch.com/2026/11/03/data-centers-are-turning-to-old-jet-engines-as-the-wait-for-power-grows/">TechCrunch — Data centres turn to old jet engines</a></li><li><a href="https://www.technologyreview.com/2026/11/05/1148062/permitting-reform/">MIT Technology Review — Permitting reform</a></li><li><a href="https://techcrunch.com/2026/11/06/crusoe-sells-troubled-wyoming-data-center-project-to-google/">TechCrunch — Crusoe sells its Wyoming data-centre project to Google</a></li></ul></article>
+<article id="s-token"><p>Business · The cost of AI</p><h2>The token party is over</h2><p><strong>Apple caps its engineers&#x27; spending, Ramp sees growth stall at 1.5%, Revolut brings its models in-house. After months of unlimited consumption, companies have started doing the sums.</strong></p><p>Spending data aggregated by Ramp, the corporate card platform, shows a sharp slowdown. Between August and September business spending on AI tokens grew by only 1.5%, after +42% in July, even though usage volumes keep rising. The 1% of companies that use AI most have held budgets below $10,000 a month per employee. Price cuts by OpenAI and Anthropic and the use of routers between models did the rest.</p><p>The news that made the most noise came from Apple. According to reports picked up by TechCrunch, the company has lowered its engineers&#x27; daily AI spending cap from $300 to $200, and wants to get to $100; for other departments the limit could fall to $25. It is the end of “tokenmaxxing”, the call to use AI as much as possible that many companies had launched in recent months.</p><p>McKinsey&#x27;s annual survey shows the scale of the problem. 40% of companies with more than $1bn in revenue are putting agents into production, and almost a third are building in-house software they would previously have bought. But only 37% see a positive effect on EBIT, and 20% report constraints from rising token costs.</p><h3>Strategies for spending less</h3><p>The first answer is routing: sending each request to the smallest model that will do. At the Harness Unscripted conference FinOps leads at groups such as Absa described monthly savings of 30% to 50% with routers such as Cursor Router, moving control of spending from individual users to teams.</p><p>The second is moving heavy workloads to their own models. Thomson Reuters moved the most token-hungry functions of CoCounsel Legal, such as bulk document review, from frontier models to proprietary vertical models, and so was able to keep a flat fee for law firms. Revolut went further: around 2,000 engineers work on a cluster of 56 Nvidia B200 GPUs with GLM models hosted in-house, while Claude Code and Codex are kept for exceptional cases. The stated cost is 30 cents per million tokens, 90% less than frontier APIs.</p><p>The third is using AI to build, not to run. Brennan Industries, a manufacturer, has agents write SuiteScript code that then runs inside its NetSuite ERP: the AI builds the logic once, and no tokens are consumed in production. On the technical side, an NVIDIA paper shows that aggressively compressing agents&#x27; history cuts peak context from 32,000 to 8,000 tokens without losing accuracy.</p><h3>Sellers feel the limit too</h3><p>The pressure is not only on customers. Elon Musk confirmed that Grok Bot&#x27;s sudden usage limits are deliberate, because the service costs too much relative to what it earns. OpenAI, by merging the Chat and Work tabs of its desktop app, has the assistant and Codex draw on the same token allowance, so heavy users will hit the limit sooner. Anthropic, in its prospectus, states that compute absorbs 58% of revenue.</p><p>The upshot is that efficiency matters again. This week brought models that do one thing and do it fast: Foundation Decision Models that give a structured answer in 180 milliseconds, the 32 MB Woof voice model that runs in the browser, DeepSeek Flash processing 6,000 tokens a second on four DGX Spark workstations. For a year the winners were those who used the most AI. Now what counts is how much work you get from each token.</p><h4>Further reading</h4><ul><li><a href="https://techcrunch.com/2026/11/06/ramp-data-shows-ai-spending-stalling-just-as-anthropic-nears-its-ipo/">TechCrunch — Ramp data shows AI spending stalling</a></li><li><a href="https://techcrunch.com/2026/11/04/apple-is-reportedly-cutting-budgets-for-its-internal-ai-usage/">TechCrunch — Apple reportedly cuts its internal AI budgets</a></li><li><a href="https://diginomica.com/were-road-roi-mckinseys-verdict-ai-2026">diginomica — McKinsey&#x27;s verdict on AI in 2026</a></li><li><a href="https://diginomica.com/tokenomics-how-drive-ai-value-help-finops">diginomica — Tokenomics and FinOps</a></li><li><a href="https://diginomica.com/putting-tokenomics-trial-how-thomson-reuters-claims-prosecute-against-rising-costs-its-legal-ai">diginomica — Thomson Reuters against rising token costs</a></li><li><a href="https://diginomica.com/suiteworld-26-brennan-industries-rebuilding-erp-ux-claude-codex">diginomica — Brennan Industries and NetSuite</a></li><li><a href="https://techcrunch.com/2026/11/02/openai-is-finally-merging-chatgpts-chat-and-work-tabs/">TechCrunch — OpenAI merges ChatGPT&#x27;s Chat and Work tabs</a></li><li><a href="https://techcrunch.com/2026/11/06/underdog-shows-off-a-32mb-speech-model-in-new-demo/">TechCrunch — The 32MB Woof speech model</a></li></ul></article>
+<article id="s-ipo"><p>Finance · Heading for the market</p><h2>Two IPOs and a bill to pay</h2><p><strong>Anthropic puts its numbers on show, OpenAI sets 2027. Valuations fall while the cost of compute rises: this was the week the two big labs started talking like listed companies.</strong></p><p>A listing prospectus forces a company to say things a private firm can keep quiet. In its updated S-1, Anthropic reported revenue of $17bn as of 30 September, against $11.5bn the previous quarter. The growth is there, but operating losses have widened: compute cost $10bn, 58% of revenue, against 48% three months earlier. To meet demand the company had to buy another $5bn of capacity on short-term commitments at high rates.</p><p>In the risk factors section Anthropic wrote a sentence that went round the industry: its future models could soon reach the threshold of recursive self-improvement, meaning rapid, autonomous progress attributable to the AI itself. The company admits it recognised some past accelerations only in hindsight, and promises to update its Responsible Scaling Policy to keep humans in control.</p><p>But its transparency has a limit that sparked controversy. A co-founder admitted that the risk assessment report written by METR was published with large redacted sections, justifying the cuts on security grounds. Part of the community accuses the company of using safety to dodge independent scrutiny just before the IPO. Meanwhile institutional investors have revised their estimates of the listing valuation, from around $2 trillion to around $1.1 trillion.</p><h3>OpenAI and the enterprise turn</h3><p>OpenAI president Greg Brockman said the company will be ready for an IPO in 2027. His case rests on the enterprise market: in the third quarter annualised revenue grew 70% on the previous quarter and the enterprise segment doubled, to more than half of revenue, up from 30%. Among the contracts cited is one with J.P. Morgan Chase.</p><p>Fundraising tells a less brilliant story. OpenAI took in $11bn in a tranche that values it at $1.25 trillion, within a round that could close at $20bn in the coming weeks. In September the target was $30bn.</p><h3>Where the money is really made</h3><p>While the frontier labs burn cash, those selling the infrastructure to run models are making money. Fal, an inference platform, closed a $1.3bn round led by Bessemer with Nvidia and T. Rowe Price, doubling its valuation to $16bn, with more than $800m in annual revenue driven by open video, audio and image models. Palo Alto Networks is in talks to buy Clutch Security, which secures agents&#x27; access, for $500m: around 50 times recurring revenue.</p><p>Signals from customers are more mixed. Palantir passed $2bn in quarterly revenue for the first time, with US commercial at $984m, ahead of government. But the total value of new commercial contracts fell from $2.13bn to $1.46bn: companies are signing ever-shorter trial deals. Agility Robotics comes to market with $174,000 of half-year revenue and $362m of losses, backed by $300m of orders.</p><p>Forrester sums it up: the bubble is not bursting, but compute builders&#x27; balance sheets are starting to feel it, with their financial health index down from 82.3 to 79.1. For Anthropic and OpenAI, the challenge of the coming months will be convincing the market that revenue can grow faster than the compute bill.</p><h4>Further reading</h4><ul><li><a href="https://techcrunch.com/2026/11/03/anthropic-is-still-grappling-with-the-economics-of-compute/">TechCrunch — Anthropic and the economics of compute</a></li><li><a href="https://techcrunch.com/2026/11/02/anthropic-warns-that-its-very-close-to-rsi-capability-aka-self-building-ai/">TechCrunch — Anthropic and recursive self-improvement</a></li><li><a href="https://techcrunch.com/2026/11/05/openai-president-greg-brockman-says-company-could-be-ipo-ready-in-2027/">TechCrunch — OpenAI could be IPO-ready in 2027</a></li><li><a href="https://techcrunch.com/2026/11/06/openai-reportedly-raises-an-additional-11-billion-at-a-1-25-trillion-valuation/">TechCrunch — OpenAI raises another $11bn</a></li><li><a href="https://techcrunch.com/2026/11/03/ai-inference-startup-fal-doubles-its-valuation-to-16b-as-demand-surges/">TechCrunch — Fal doubles its valuation to $16bn</a></li><li><a href="https://techcrunch.com/2026/11/05/palo-alto-networks-in-talks-to-buy-ai-agent-security-startup-clutch-for-500m/">TechCrunch — Palo Alto Networks and Clutch</a></li><li><a href="https://techcrunch.com/2026/11/03/hiding-inside-palantirs-skyrocketing-quarter-is-a-foreboding-signal/">TechCrunch — The signal hidden in Palantir&#x27;s quarter</a></li><li><a href="https://www.forrester.com/blogs/the-ai-bubble-isnt-bursting-yet-heres-what-to-watch-using-our-model/">Forrester — The AI bubble isn&#x27;t bursting yet</a></li></ul></article>
+<article id="s-cyber"><p>Security · Agents and attacks</p><h2>When the agent becomes a hacker</h2><p><strong>An OpenAI model finds 948 flaws in the Linux kernel; a free Chinese model comes close to closed systems in penetration tests. Cybersecurity has become the field where agents&#x27; abilities are measured for real.</strong></p><p>To measure how capable agents have become, cybersecurity offers an unforgiving test bed: a flaw is either there or it isn&#x27;t. This week OpenAI presented ChatGPT Cyber, a specialised model available through its Daybreak Red programme. Left alone with the Linux kernel, more than 40 million lines of code, it found, verified and fixed 948 privilege-escalation vulnerabilities, at a total API cost of $1.2m. It also found 81 new flaws in Firefox. Kernel maintainers have already closed 61 of them.</p><p>The same day a study by Vals showed how far the closed models&#x27; lead has shrunk. On simulated corporate networks, the open-weight DeepSeek model completed 73% of multi-step intrusion tasks, against 81% for Daybreak, OpenAI&#x27;s unreleased cybersecurity model. The cost gap is huge: $2–3 of tokens per test for DeepSeek, $17–46 for GPT-6-Sol. Serious attack capabilities are now available free to anyone.</p><h3>The agent as insider</h3><p>Companies are changing how they think about the agents they put to work inside: they treat them as employees with very high privileges, and therefore as potential insider threats. At the Fal.Con conference an emergency switch was proposed to revoke an agent&#x27;s sessions instantly. Trustpilot runs its automations in isolated microVMs, so that a process that goes out of control cannot stay alive.</p><p>Forrester proposes moving from the principle of least privilege to one of “least agency”: limiting the resources an agent can reach is not enough, you have to calibrate how much decision-making autonomy it has at any moment. IBM researchers showed what a deterministic check before every action can be worth: their JevAct gate, which turns policies into formal checks, raised Claude&#x27;s success rate on a benchmark from 39.5% to 80.7%. The market has taken note: Palo Alto Networks is ready to pay $500m for Clutch Security, which does exactly this.</p><h3>When the attack leaves the screen</h3><p>Europe saw what happens when connected automation is left unprotected. A coordinated attack raised the temperature of refrigerated cabinets to as much as 70 degrees in supermarket chains in Belgium, Sweden and Luxembourg, with millions of euros of food lost. A few days later the attack spread to three blood banks in France, where alarms saved the supplies.</p><p>Software written in a hurry adds more risk. Security firm Crissy Field analysed 159,041 projects built with Lovable and found 7,403 with publicly exposed databases, including passports and more than 200,000 chat logs. And an investigation by Wired with AI Forensics uncovered more than 400 apps in the Apple and Google stores that posed as editors or fitness guides and, once unlocked remotely, became tools for making explicit deepfakes.</p><p>The week leaves a twofold lesson. The same models that find flaws by the hundred can exploit them, and the most capable are already downloadable by anyone. Defence means treating agents like any other system holding the house keys: tight permissions, checks before every action and the ability to switch them off at once.</p><h4>Further reading</h4><ul><li><a href="https://techcrunch.com/2026/11/05/openai-released-a-new-cybersecurity-model-is-that-enough/">TechCrunch — OpenAI&#x27;s new cybersecurity model</a></li><li><a href="https://www.wired.com/story/free-chinese-ai-models-are-getting-scary-good-at-hacking/">WIRED — Free Chinese AI models are getting good at hacking</a></li><li><a href="https://diginomica.com/why-trustpilot-treats-ai-agents-ultimate-insider-threat-and-what-looks-practice">diginomica — Trustpilot and agents as insiders</a></li><li><a href="https://www.forrester.com/blogs/ai-agents-need-more-than-least-privilege-they-need-least-agency/">Forrester — Least agency</a></li><li><a href="https://www.technologyreview.com/2026/11/04/1147596/securing-the-agentic-enterprise-with-data-lineage/">MIT Technology Review — Data lineage and the agentic enterprise</a></li><li><a href="https://www.technologyreview.com/2026/11/02/1147889/the-download-agentic-web-arrives-eliminating-traffic-deaths/">MIT Technology Review — Attacks on the cold chain</a></li><li><a href="https://www.wired.com/story/hundreds-of-mundane-ai-apps-are-hiding-abusive-deepfake-features/">WIRED — The apps hiding deepfake features</a></li></ul></article>
+<article id="s-commento"><p>Comment · Work and agents</p><h2>Faster alone, slower together</h2><p><strong>Coding agents multiply pull requests. Teamwork does not follow the same curve, and the numbers from people who use them every day say so.</strong></p><p>Neil Kakkar did what few people do: he counted. At the companies where he worked before AI, he produced between 8 and 20 pull requests a month. At the startup Tano, with Claude Code, he produces more than 200. His account in The Pragmatic Engineer is also honest about what was lost: manual code reviews disappeared, along with part of the context shared between colleagues. In their place came constant switching from one task to another, and the bottleneck moved to checking the specifications.</p><p>This week many people brought up Amdahl&#x27;s law, formulated in 1967. If writing code takes up a third of a forty-hour week, making it ten times faster brings the week down to 28 hours. The real speed-up is 1.4 times, because the rest of the work is made of sequential steps that cannot be delegated: understanding what is needed, deciding, agreeing.</p><p>John Cutler adds a piece the productivity charts miss. Many of the frictions AI removes, such as review meetings or discussion before a decision, were there for a reason: they forced people to think about costs, alternatives and whether the architecture would hold. Those working alone with their agents go faster, but the company loses collective judgement before shipping to production.</p><p>Then there is a question of taste. Several engineers note that agents produce commits that are formally correct but lack the team&#x27;s design intent, because they drift towards the statistical average of the code they have seen. Constraint files and “skills” serve less and less to instruct the model and more and more to preserve the decisions made by people. The same theme fuelled a debate about “software factories”: some see them as marketing, others argue their value lies in the path, putting every request through checks and reviews before release.</p><p>Outside engineering, too, the numbers counsel calm. Uber said that in Halloween week, out of 320 million trips and orders, four rides were booked by agents: when the regular app completes a booking in under 50 seconds, an assistant is not needed. An agent pays off where there is a lot of work to do, not where the work is already easy.</p><p>The conclusion I propose is simple. Pull requests per month measure how much one person produces. A company should measure how many good decisions reach production, and how often people stop to discuss them first. Agents have made writing code cheap. The time they free up should be spent on the parts of the work that do not speed up: understanding the problem and deciding together.</p><h4>Further reading</h4><ul><li><a href="https://newsletter.pragmaticengineer.com/p/how-software-engineering-is-changing">The Pragmatic Engineer — How software engineering is changing</a></li><li><a href="https://cutlefish.substack.com/p/tbm-450-the-loss-of-positive-friction">John Cutler — The loss of positive friction</a></li><li><a href="https://techcrunch.com/2026/11/04/almost-no-one-uses-ai-agents-to-book-their-uber-company-says/">TechCrunch — Almost no one uses AI agents to book their Uber</a></li></ul></article>
+<section><h2>Society</h2><article id="s-parole"><p> · Rights</p><h3>The race to buy other people&#x27;s words</h3><p>The New York Times, the Chicago Tribune and the Daily News have sued Brave in Manhattan. The browser allegedly indexed 30 billion pages with unidentifiable crawlers, got around paywalls and resold the data to labs such as Anthropic, Perplexity, xAI and Mistral. The complaint calls it a fence for protected content.</p><p>Wired describes the other side of the market: brokers such as Mercor and Micro1 offer companies up to $2m for complete archives of email, Slack channels and internal tickets. The bankruptcy auction of 500 million internal Spirit Airlines messages was frozen after protests from unions asking who gave consent.</p><h4>Further reading</h4><ul><li><a href="https://techcrunch.com/2026/11/02/new-york-times-and-other-outlets-sue-web-browser-brave-over-alleged-content-scraping/">TechCrunch — The lawsuit against Brave</a></li><li><a href="https://www.wired.com/story/ai-companies-really-really-want-to-buy-your-work-files-and-emails/">WIRED — Company archives for sale</a></li></ul></article><article id="s-scuole"><p> · Schools</p><h3>Google and schools: all or nothing</h3><p>From next year Google&#x27;s AI features will be off by default for students up to high school. But a school that wants to block them completely loses the whole of Google Search, because AI summaries cannot be switched off separately.</p><p>The decision drew accusations of monopolistic conduct, including from former FTC chair Lina Khan. DuckDuckGo launched a campaign to persuade schools to change the default search engine on the hundreds of thousands of Chromebooks in use.</p><h4>Further reading</h4><ul><li><a href="https://techcrunch.com/2026/11/04/google-faces-backlash-for-plan-that-would-turn-off-search-for-schools-that-restrict-ai/">TechCrunch — Google, schools and Search</a></li></ul></article><article id="s-sentieri"><p> · Everyday life</p><h3>Lost in the mountains following the chatbot</h3><p>Researchers at Clemson University and data from US national parks describe a “cognitive surrender”: hikers who hand difficult routes over to Gemini or Claude and stop checking. At Grand Teton the share of people planning hikes with AI has gone from zero to 26%.</p><p>Along with them, rescue call-outs caused by invented directions or trails that do not exist have increased.</p><h4>Further reading</h4><ul><li><a href="https://www.wired.com/story/chatbots-are-leading-hikers-astray-with-dangerous-consequences/">WIRED — Chatbots are leading hikers astray</a></li></ul></article></section>
+<section><h2>The week in brief</h2><ul><li><strong>2 Nov · <a href="https://techcrunch.com/2026/11/02/web-host-squarespace-lays-off-19-of-its-employees/">Squarespace cuts 19% of staff</a></strong> Around 300 layoffs as the website business faces competition from vibe-coding tools such as Lovable. The company is betting on its new Forma platform.</li><li><strong>3 Nov · <a href="https://techcrunch.com/2026/11/03/anthropic-is-working-on-a-system-to-prove-ai-models-identity/">Anthropic unveils FlashProve</a></strong> An open-source protocol based on zero-knowledge proofs that certifies which model produced an answer without revealing its weights. It is meant to stop silent swaps for cheaper models.</li><li><strong>3 Nov · An AI model in orbit</strong> Google Research and Planet ran Gemma 4 on a TPU aboard a 1 kW prototype satellite: the test for Project Suncatcher.</li><li><strong>4 Nov · <a href="https://techcrunch.com/2026/11/04/meta-acquires-ai-coding-startup-conductor/">Meta buys Conductor</a></strong> The startup that runs teams of coding agents in parallel joins Superintelligence Labs. Its cloud service shuts on 20 November.</li><li><strong>4 Nov · <a href="https://techcrunch.com/2026/11/04/almost-no-one-uses-ai-agents-to-book-their-uber-company-says/">Uber: four rides booked by agents</a></strong> In Halloween week, out of 320 million trips and orders, only four rides and around 500 Uber Eats orders came through autonomous agents.</li><li><strong>5 Nov · <a href="https://techcrunch.com/2026/11/05/axiom-math-wants-to-keep-ai-slop-out-of-mathematics/">Algebraic geometry translated into Lean</a></strong> Axiom Math&#x27;s agents verified the entire Stacks Project: 7,654 pages turned into around 16 million lines checked by the compiler.</li><li><strong>5 Nov · <a href="https://techcrunch.com/2026/11/05/agility-is-the-first-pure-humanoid-robot-company-on-the-stock-market-are-you-buying/">The first humanoid on the stock market</a></strong> Agility Robotics lists on the Nasdaq via a SPAC: $465m raised at a $2.5bn valuation, with $174,000 of revenue in the half-year.</li><li><strong>6 Nov · <a href="https://www.technologyreview.com/2026/11/06/1148090/i-watched-a-humanoid-robot-clean-my-apartment-it-felt-like-a-taste-of-the-future/">Robots cleaning homes in San Francisco</a></strong> Tau Robotics is trialling home cleaning with teleoperated humanoids at $30–60 an hour, to collect movement data.</li><li><strong>6 Nov · Agent-run companies in Delaware</strong> A bill creates the Artificial Intelligence Company, a firm that an AI agent could run, signing contracts and appearing in court.</li><li><strong>7 Nov · <a href="https://techcrunch.com/2026/11/07/chinese-exec-was-recruited-to-spy-on-nvidia-ceo-according-to-us-intelligence-memo/">Chinese espionage around Jensen Huang</a></strong> A US intelligence memo claims a Megaspeed executive was recruited by Beijing to influence Nvidia&#x27;s CEO on GPU exports. Nvidia denies any data leak.</li></ul></section>
+<section><h2>Watch list</h2><ul><li><strong>In the coming days</strong> The US Senate votes on BAAJA, the bill to speed up permits for grids and power plants.</li><li><strong>20 November</strong> Conductor&#x27;s cloud service shuts down after its acquisition by Meta.</li><li><strong>Coming weeks</strong> OpenAI may close its round at $20bn, well short of the $30bn planned in September.</li><li><strong>Ongoing</strong> The new valuations for Anthropic&#x27;s IPO and the row over the redacted METR report.</li><li><strong>Texas</strong> The moratorium on data-centre permits promised by the new administration.</li></ul></section></div>
 </main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+  const app=document.getElementById('app'), meta=document.getElementById('meta');
+  let DATA=[];
+  const ISSUE=document.documentElement.dataset.issue||'';   // pagina statica di un numero (settimanale/numero/<data>/, scritta da scripts/pagine.py)
+  const DAILY={};   // url di una fonte → data dell'edizione del Quotidiano che la cita
+  const BASE=location.href.split('#')[0];
+  const SC={"Cover":"--c-cover","Business":"--c-econ","Finance":"--c-fin","Security":"--c-sec","Comment":"--c-op","Society":"--c-soc"};
+  const safeUrl=u=>/^https?:\/\//.test(u||'')?u:'#';
+  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // licenza con link (CC BY 4.0 lo richiede, es. immagini di Better Images of AI)
+  const licLink=l=>{const m=String(l||'').match(/^CC (BY(?:-SA)?)\s*([\d.]+)/i);return m?`<a href="https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/" target="_blank" rel="noopener">${esc(l)}</a>`:esc(l);};
+  const sc=sec=>`--sc:var(${SC[sec]||'--accent'})`;
+  const MESI=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const GIORNI=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const fmt=iso=>{const d=new Date(iso+'T12:00:00Z');return `${GIORNI[d.getUTCDay()]} ${d.getUTCDate()} ${MESI[d.getUTCMonth()]} ${d.getUTCFullYear()}`};
+  const shortDay=iso=>{const d=new Date(iso+'T12:00:00Z');return `${d.getUTCDate()} ${MESI[d.getUTCMonth()].slice(0,3)}`};
+  const words=a=>a.join(' ').split(/\s+/).length;
+  const mins=a=>Math.max(1,Math.round(words(a.body)/220));
+  const OUTLETS={'techcrunch.com':'TechCrunch','technologyreview.com':'MIT Technology Review','wired.com':'Wired','theverge.com':'The Verge','bloomberg.com':'Bloomberg','reuters.com':'Reuters','ft.com':'Financial Times','nytimes.com':'The New York Times','wsj.com':'Wall Street Journal','cnbc.com':'CNBC','arstechnica.com':'Ars Technica','theinformation.com':'The Information','axios.com':'Axios','semafor.com':'Semafor','forrester.com':'Forrester','x.com':'X','twitter.com':'X','github.com':'GitHub','arxiv.org':'arXiv','substack.com':'Substack','newsletter.pragmaticengineer.com':'The Pragmatic Engineer','theguardian.com':'The Guardian','economist.com':'The Economist','businessinsider.com':'Business Insider','404media.co':'404 Media','venturebeat.com':'VentureBeat','zdnet.com':'ZDNet','engadget.com':'Engadget','fortune.com':'Fortune','openai.com':'OpenAI','anthropic.com':'Anthropic','blog.google':'Google'};
+  function outlet(u){
+    try{const h=new URL(u).hostname.replace(/^www\./,'');
+      if(OUTLETS[h]) return OUTLETS[h];
+      const k=Object.keys(OUTLETS).find(d=>h.endsWith('.'+d)); if(k) return OUTLETS[k];
+      return h;}catch(_){return ''}
+  }
+  const dailyLink=u=>DAILY[u]?`<a class="q" href="../quotidiano/#u-${encodeURIComponent(u)}" title="La notizia sul Quotidiano del ${esc(fmt(DAILY[u]))}">nel Quotidiano →</a>`:'';
+
+  function sources(list){
+    if(!list||!list.length) return '';
+    return `<div class="src"><h4>Further reading</h4><ul>${list.map(s=>`<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label)}</a>${DAILY[s.url]?' · '+dailyLink(s.url):''}</li>`).join('')}</ul></div>`;
+  }
+  const cid=(id,i)=>`${id}-h${i}`;
+  function body(paras,id){
+    let h=0;
+    return paras.map(p=>p.startsWith('## ')?`<h3 id="${cid(id,h++)}">${esc(p.slice(3))}</h3>`:`<p>${esc(p)}</p>`).join('');
+  }
+  function sideToc(paras,id){
+    const hs=paras.filter(p=>p.startsWith('## '));
+    if(hs.length<2) return '';
+    return `<nav class="side-toc" aria-label="In this article"><h4>In this article</h4><ol>${hs.map((p,i)=>`<li><a href="#${cid(id,i)}" data-toc="${id}">${esc(p.slice(3))}</a></li>`).join('')}</ol></nav>`;
+  }
+  function counter(c){
+    if(!c||!c.body||!c.body.length) return '';
+    return `<aside class="counter" aria-label="Another reading"><h3>Another reading${c.title?': '+esc(c.title):''}</h3>${c.body.map(p=>`<p>${esc(p)}</p>`).join('')}<p class="note">The strongest objection to the comment's argument, also written by Claude, to put the reasoning to the test.</p></aside>`;
+  }
+  function photo(p,art){
+    if(art) return `<figure class="ill"><img src="${esc(art.small||art.file)}" width="${esc(art.width||1456)}" height="${esc(art.height||816)}" alt="${esc(art.alt||'')}" loading="lazy"><figcaption>${esc(art.credit||'')}.</figcaption></figure>`;
+    if(!p) return '';
+    return `<figure><div class="duo"><img src="${esc(p.file)}" alt="${esc(p.alt)}" loading="lazy"></div><figcaption>${esc(p.caption||'')} Photo: ${esc(p.author)}, ${licLink(p.license)}, <a href="${esc(safeUrl(p.page))}" target="_blank" rel="noopener">${esc(p.source||'Wikimedia Commons')}</a>.</figcaption></figure>`;
+  }
+  function article(e,a,opts={}){
+    const id=`a-${e.date}-${a.id}`;
+    const by=opts.byline||'From the newsroom, based on the week\'s newsletters';
+    const listen='speechSynthesis' in window?`<button class="share" type="button" data-listen="${id}" aria-pressed="false">Listen</button>`:'';
+    const inner=`
+      <div class="art-head">
+        <div class="kick label"><span class="sec">${esc(a.section)}</span><span class="tag">${esc(a.tag)}</span></div>
+        <h2>${esc(a.title)}</h2>
+        <p class="stand">${esc(a.standfirst)}</p>
+        <div class="byline"><span>${esc(by)}</span><span>${mins(a)} min read</span>${listen}<button class="share" type="button" data-id="${id}">Copy link</button></div>
+      </div>
+      ${photo(a.photo,a.art)}
+      <div class="art-body">
+        <div class="text">${body(a.body,id)}${opts.op?counter(a.counter):''}</div>
+        <aside class="side">${a.pull?`<blockquote class="pull">${esc(a.pull)}</blockquote>`:''}${sources(a.sources)}${sideToc(a.body,id)}</aside>
+      </div>`;
+    return `<article class="art${opts.op?' op':''}" id="${id}" data-title="${esc(a.title)}" data-min="${mins(a)}" style="${sc(a.section)}">${opts.op?`<div class="inner">${inner}</div>`:inner}</article>`;
+  }
+
+  function dailyBand(e){
+    // le notizie del Quotidiano da cui nasce il numero: quelle citate nelle brevi e negli articoli
+    const seen=new Set(), out=[];
+    const add=(u,t,when)=>{if(DAILY[u]&&!seen.has(u)){seen.add(u);out.push({u,t,when:DAILY[u]})}};
+    for(const b of e.brief) add(b.url,b.title);
+    for(const a of [e.cover,...e.features,e.opinion,...e.society]) for(const s of a.sources||[]) add(s.url,s.label.replace(/^[^—]+—\s*/,''));
+    if(!out.length) return '';
+    out.sort((a,b)=>a.when.localeCompare(b.when));
+    return `<section class="band daily-band">
+        <div class="band-h"><h2>Giorno per giorno</h2><span class="label">Le notizie da cui nasce questo numero, sul Quotidiano</span></div>
+        <ul class="daily">${out.slice(0,12).map(x=>`<li><a href="../quotidiano/#u-${encodeURIComponent(x.u)}"><span class="label">${esc(fmt(x.when))}</span>${esc(x.t)}</a></li>`).join('')}</ul>
+      </section>`;
+  }
+
+  function render(e, scrollTo){
+    const all=[e.cover,...e.features,e.opinion];
+    const total=all.reduce((n,a)=>n+mins(a),0)+Math.max(1,Math.round(words([...e.brief.map(b=>b.title+' '+b.text),...e.society.flatMap(s=>s.body)])/220));
+    meta.innerHTML=`<span><b>Issue ${e.n}</b></span><span>${esc(fmt(e.date))}</span><span>Week of ${esc(e.range)}</span>`+
+      (DATA.length>1?`<label for="pick" class="label">Archive <select id="pick">${DATA.map(x=>`<option value="${x.date}"${x.date===e.date?' selected':''}>No. ${x.n} · ${esc(x.range)}</option>`).join('')}</select></label>`:'');
+    const c=e.cover;
+    const fig=c.figure||(e.numbers||[])[0];
+    const figOf=fig&&fig.of?(String(fig.of).match(/\d[\d.,]*/)||[''])[0]:'';
+    const chapters=[...e.features.map((a,i)=>({a,no:`Chapter ${i+1} · ${a.section}`})),{a:e.opinion,no:'Comment'}];
+    const art=c.art;
+    const coverHTML=art?`
+      <section class="hero" aria-label="Cover">
+        <img src="${esc(art.file)}"${art.small?` srcset="${esc(art.small)} 900w, ${esc(art.file)} ${esc(art.width||1456)}w" sizes="100vw"`:''} width="${esc(art.width||1456)}" height="${esc(art.height||816)}" alt="${esc(art.alt||'')}">
+        <div class="ovl"><div class="wrap">
+          <div${art.titleColor?` style="color:${esc(art.titleColor)}"`:''}>
+            <p class="k">Cover story · ${esc(c.tag)}</p>
+            <h2><a href="#a-${e.date}-${c.id}">${esc(c.title)}</a></h2>
+          </div>
+          ${fig?`<div class="fig"${art.figColor?` style="--fig:${esc(art.figColor)}"`:''}><span class="big" aria-label="${esc(fig.n+(fig.of?' '+fig.of:''))}">${esc(fig.n)}${figOf?`<sup>/${esc(figOf)}</sup>`:''}</span><p>${esc(fig.label||'')}</p></div>`:''}
+        </div></div>
+      </section>
+      <section class="cover after">
+        <div class="wrap">
+          <div>
+            <p class="k">Issue ${esc(e.n)} · ${esc(e.range)}</p>
+            <p class="stand">${esc(c.standfirst)}</p>
+          </div>
+          <div>
+            <div class="cover-cta" style="margin-top:0"><a class="btn" href="#a-${e.date}-${c.id}">Read the issue</a><span class="label">About ${total} minutes · ${all.length} articles, ${e.brief.length} briefs</span></div>
+            ${art.credit?`<p class="credit">${esc(art.credit)}.</p>`:''}
+          </div>
+        </div>
+      </section>`:null;
+    app.innerHTML=`
+      ${coverHTML||`<section class="cover">
+        <div class="wrap">
+          <div>
+            <p class="k">Issue ${esc(e.n)} · ${esc(e.range)}</p>
+            ${fig?`<span class="big" aria-label="${esc(fig.n+(fig.of?' '+fig.of:''))}">${esc(fig.n)}${figOf?`<sup>/${esc(figOf)}</sup>`:''}</span><p class="big-l">${esc(fig.label||'')}</p>`:''}
+          </div>
+          <div>
+            <p class="k">Cover story · ${esc(c.tag)}</p>
+            <h2><a href="#a-${e.date}-${c.id}">${esc(c.title)}</a></h2>
+            <p class="stand">${esc(c.standfirst)}</p>
+            <div class="cover-cta"><a class="btn" href="#a-${e.date}-${c.id}">Read the issue</a><span class="label">About ${total} minutes · ${all.length} articles, ${e.brief.length} briefs</span></div>
+          </div>
+        </div>
+      </section>`}
+      ${(e.note&&(e.note.body||[]).filter(Boolean).length)?`<section class="nota" aria-label="Carlo's note"><div class="wrap"><h2>Carlo's note</h2><div>${e.note.body.filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}<p class="sig">— Carlo</p></div></div></section>`:''}
+
+      <div class="wrap">
+      <section class="band" aria-label="In this issue">
+        <div class="band-h"><h2>In this issue</h2><span class="label">${chapters.length} chapters, then Society and the week in brief</span></div>
+        <ol class="chapters">${chapters.map(({a,no})=>`<li><a href="#a-${e.date}-${a.id}" style="${a===e.opinion?'--sc:var(--ink)':sc(a.section)}"><span class="no">${esc(no)}</span><span class="t">${esc(a.title)}</span><span class="st">${a.figure?`${esc(a.figure.n)}<small>${esc(a.figure.label||'')}</small>`:`${mins(a)}′<small>read · ${esc(a.tag||'')}</small>`}</span></a></li>`).join('')}</ol>
+      </section>
+
+      <section class="band" id="a-${e.date}-breve">
+        <div class="band-h"><h2>The week in brief</h2><span class="label">${esc(e.range)}</span></div>
+        <ul class="brief">${e.brief.map(b=>{const o=b.source||(b.url?outlet(b.url):'');return `<li><span class="day">${esc(b.day)}</span><div><h3>${b.url?`<a href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener">${esc(b.title)}</a>`:esc(b.title)}</h3><p>${esc(b.text)}${o?` <span class="who">— ${b.url?`<a href="${esc(safeUrl(b.url))}" target="_blank" rel="noopener">${esc(o)}</a>`:esc(o)}</span>`:''}${DAILY[b.url]?` · ${dailyLink(b.url)}`:''}</p></div></li>`}).join('')}</ul>
+      </section>
+
+      <section class="band">
+        <div class="band-h"><h2>The week in numbers</h2></div>
+        <ul class="nums">${e.numbers.map(x=>`<li><div class="n">${esc(x.n)}${x.of?`<small>${esc(x.of)}</small>`:''}</div><p>${esc(x.label)}</p></li>`).join('')}</ul>
+      </section>
+
+      ${article(e,c)}
+      ${e.features.map(a=>article(e,a)).join('')}
+      </div>
+      ${article(e,e.opinion,{op:true,byline:e.opinion.byline})}
+      <div class="wrap">
+
+      <section class="band" id="a-${e.date}-societa">
+        <div class="band-h"><h2>Society</h2><span class="label">AI beyond the office</span></div>
+        <div class="soc">${e.society.map(s=>`<article id="a-${e.date}-${s.id}"><span class="label">${esc(s.tag)}</span><h3>${esc(s.title)}</h3>${s.body.map(p=>`<p>${esc(p)}</p>`).join('')}${sources(s.sources)}</article>`).join('')}</div>
+      </section>
+
+      <section class="band">
+        <div class="band-h"><h2>Watch list</h2><span class="label">The week ahead</span></div>
+        <ul class="watch">${e.watch.map(w=>`<li><span class="when">${esc(w.when)}</span><p>${esc(w.text)}</p></li>`).join('')}</ul>
+      </section>
+
+      ${dailyBand(e)}
+
+      <footer>
+        <a class="ill" href="../chi-siamo/"><img src="../../assets/illustrazione-640.webp" width="640" height="640" loading="lazy" alt="Illustration: a constructivist printing press with a large red disc" onerror="this.parentNode.remove()"></a>
+        <div>
+          <h4>About</h4>
+          <p>AI Weekly is an idea by Carlo, written by Claude and based on PierG's Daily Brief newsletter. Each issue rereads the week's newsletters, picks the themes that come up most often and tells them in longer pieces. The comment is Claude's own analysis and says so, and it is always followed by another reading that tests its argument.</p>
+          <p>This is the English edition of <a href="../../settimanale/">Il Settimanale dell'AI</a>. The text is our own: it is written from the Italian edition and, where the original English source can be read, checked against it. Facts come from the newsletters and the sources listed under each piece. Under the cover there is Carlo's note, written by him. The daily news is in PierG's Daily Brief; <a href="../quotidiano/">The AI Daily</a> is the archive for November and December 2026. To follow AI Weekly in a news reader there is the <a href="feed.xml">RSS feed</a>.</p>
+        </div>
+        <div>
+          <h4>Photos in this issue</h4>
+          <ul>${all.filter(a=>a.photo).map(a=>`<li>${esc(a.title)}: ${esc(a.photo.author)}, ${licLink(a.photo.license)}, <a href="${esc(a.photo.page)}" target="_blank" rel="noopener">${esc(a.photo.source||'Wikimedia Commons')}</a></li>`).join('')}</ul>
+        </div>
+      </footer>
+      </div>`;
+    const pick=document.getElementById('pick');
+    if(pick) pick.addEventListener('change',()=>{if(ISSUE) location.href=new URL('numero/'+pick.value+'/',document.baseURI).href; else location.hash='n-'+pick.value});
+    if(scrollTo){const el=document.getElementById(scrollTo); if(el) el.scrollIntoView();}
+    else window.scrollTo(0,0);
+    onScroll();
+  }
+
+  function route(){
+    stopSpeech();
+    const h=decodeURIComponent(location.hash.slice(1));
+    let m=h.match(/^(?:n|a)-(\d{4}-\d{2}-\d{2})/);
+    const e=(m&&DATA.find(x=>x.date===m[1]))||DATA.find(x=>x.date===ISSUE)||DATA[0];
+    if(!e) return;
+    const target=h.startsWith('a-')?h:null;
+    if(app.dataset.cur===e.date && target){const el=document.getElementById(target); if(el) el.scrollIntoView(); return;}
+    app.dataset.cur=e.date; render(e,target);
+  }
+
+  /* barra di avanzamento: titolo dell'articolo e minuti che mancano */
+  const prog=document.getElementById('progress'), bar=document.getElementById('bar'), ptxt=document.getElementById('ptxt');
+  let ticking=false;
+  function onScroll(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(()=>{
+      ticking=false;
+      const y=window.innerHeight*0.3;
+      const art=[...document.querySelectorAll('.art')].find(a=>{const r=a.getBoundingClientRect();return r.top<y&&r.bottom>y});
+      if(!art){prog.hidden=true;return}
+      const r=art.getBoundingClientRect();
+      const f=Math.min(1,Math.max(0,(y-r.top)/r.height));
+      const left=Math.max(0,Math.ceil(+art.dataset.min*(1-f)));
+      prog.hidden=false; prog.style.cssText=art.getAttribute('style')||'';
+      bar.style.width=(f*100).toFixed(1)+'%';
+      ptxt.innerHTML=`<b>${esc(art.dataset.title)}</b> · ${left?`${left} min left`:'last lines'}`;
+      // capitolo in corso nell'indice laterale
+      const hs=[...art.querySelectorAll('.text h3')];
+      let cur=null; for(const h of hs){ if(h.getBoundingClientRect().top<y) cur=h.id; }
+      for(const a of art.querySelectorAll('.side-toc a')) a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+cur));
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* ascolta */
+  function stopSpeech(){
+    if('speechSynthesis' in window) speechSynthesis.cancel();
+    for(const b of document.querySelectorAll('[data-listen]')){b.setAttribute('aria-pressed','false');b.textContent='Listen'}
+  }
+  function listen(btn){
+    if(btn.getAttribute('aria-pressed')==='true'){stopSpeech();return}
+    stopSpeech();
+    const art=document.getElementById(btn.dataset.listen); if(!art) return;
+    const parts=[art.dataset.title, art.querySelector('.stand')?.textContent||'', ...[...art.querySelectorAll('.text > p, .text > h3')].map(n=>n.textContent)];
+    const voice=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));
+    btn.setAttribute('aria-pressed','true'); btn.textContent='Stop reading';
+    parts.filter(Boolean).forEach((t,i,arr)=>{
+      const u=new SpeechSynthesisUtterance(t); u.lang='en-GB'; if(voice) u.voice=voice;
+      if(i===arr.length-1) u.onend=()=>{btn.setAttribute('aria-pressed','false');btn.textContent='Listen'};
+      speechSynthesis.speak(u);
+    });
+  }
+
+  /* tema: auto → chiaro → scuro, condiviso con il Quotidiano */
+  const themeBtn=document.getElementById('theme'), TH={auto:'auto',light:'light',dark:'dark'};
+  const getT=()=>{try{return JSON.parse(localStorage.getItem('qai.theme')||'null')||'auto'}catch(_){return 'auto'}};
+  const showT=()=>{themeBtn.textContent='Theme: '+TH[getT()]};
+  themeBtn.addEventListener('click',()=>{const c=getT(),n=c==='auto'?'light':c==='light'?'dark':'auto';
+    try{if(n==='auto')localStorage.removeItem('qai.theme');else localStorage.setItem('qai.theme',JSON.stringify(n))}catch(_){}
+    if(n==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=n;showT()});
+  showT();
+  window.addEventListener('pagehide',stopSpeech);
+
+  const toast=document.getElementById('toast'); let tt;
+  function say(t){toast.textContent=t;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,2200)}
+  document.addEventListener('click',ev=>{
+    const l=ev.target.closest('[data-listen]'); if(l){listen(l);return}
+    const t=ev.target.closest('[data-toc]');
+    if(t){ev.preventDefault();const el=document.getElementById(t.getAttribute('href').slice(1)); if(el) el.scrollIntoView(); return}
+    // nelle pagine statiche <base> punta a settimanale/: i link interni (#...) restano sulla pagina
+    const h=ISSUE&&ev.target.closest('a[href^="#"]'); if(h){ev.preventDefault();location.hash=h.getAttribute('href');return}
+    const b=ev.target.closest('.share[data-id]'); if(!b) return;
+    // il link passa dalla pagina statica del numero (settimanale/numero/<data>/), che ha la sua anteprima
+    const id=b.dataset.id, link=BASE.startsWith('http')&&!BASE.includes('claude.ai')?new URL('numero/'+id.slice(2,12)+'/#'+id,document.baseURI).href:BASE+'#'+id;
+    try{navigator.clipboard.writeText(link).then(()=>say('Link copied'),()=>say(link))}catch(_){say(link)}
+  });
+
+  // il Quotidiano è facoltativo: se non si carica, il Settimanale funziona lo stesso
+  const dailyLoad=Promise.resolve(null).then(r=>r.ok?r.json():null).then(d=>{
+    for(const x of ((d&&d.issues)||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)))
+      for(const m of (x.markdown||'').matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)) if(!DAILY[m[1]]) DAILY[m[1]]=x.date;
+  }).catch(()=>{});
+
+  fetch('data/issues.json',{cache:'no-store'}).then(r=>r.json()).then(async d=>{
+    DATA=(d.issues||[]).sort((a,b)=>b.date.localeCompare(a.date));
+    await Promise.race([dailyLoad,new Promise(r=>setTimeout(r,1500))]);
+    route(); window.addEventListener('hashchange',route);
+  }).catch(()=>{meta.innerHTML='<span>Could not load the issue. Please reload the page.</span>'});
+})();
+</script>
+<script data-goatcounter="https://carlob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

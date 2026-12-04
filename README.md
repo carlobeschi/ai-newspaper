@@ -14,7 +14,7 @@ I giornali dell'AI di Carlo, generati da Claude a partire dalla newsletter *Dail
 | `scripts/check.py` | Controlla i quattro `data/issues.json`: JSON valido, campi obbligatori, date uniche e dalla più recente, immagini esistenti, numeri del Settimanale presenti in entrambe le lingue (lo lancia la GitHub Action `check.yml`) |
 | `scripts/check_parser.py` | Controlla con node che `feeds.py` e `quotidiano/index.html` leggano il markdown delle edizioni allo stesso modo (lo lancia `check.yml`) |
 | `scripts/en_settimanale.py` | Costruisce `en/settimanale/index.html` da `settimanale/index.html`: si modifica solo la pagina italiana, poi si lancia lo script (`check.yml` controlla che siano allineate) |
-| `scripts/pagine.py` | Scrive `settimanale/numero/<data>/` (e la versione inglese): una pagina statica per numero, con titolo e copertina per le anteprime dei link. La lancia `feeds.yml` |
+| `scripts/pagine.py` | Scrive `settimanale/numero/<data>/` (e la versione inglese): una pagina completa per numero, con il testo in HTML statico (motori di ricerca, anteprime dei link) e la stessa impaginazione della pagina principale. Va rilanciata dopo ogni modifica ai numeri o a `settimanale/index.html`; la lancia anche `feeds.yml` |
 | `*/img/og.png`, `og.png` | Immagini di anteprima per i link condivisi (WhatsApp, social) |
 
 ## Aggiornamento

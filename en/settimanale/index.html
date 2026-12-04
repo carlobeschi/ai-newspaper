@@ -288,6 +288,7 @@ footer a{color:var(--ink)}
 (function(){
   const app=document.getElementById('app'), meta=document.getElementById('meta');
   let DATA=[];
+  const ISSUE=document.documentElement.dataset.issue||'';   // pagina statica di un numero (settimanale/numero/<data>/, scritta da scripts/pagine.py)
   const DAILY={};   // url di una fonte → data dell'edizione del Quotidiano che la cita
   const BASE=location.href.split('#')[0];
   const SC={"Cover":"--c-cover","Business":"--c-econ","Finance":"--c-fin","Security":"--c-sec","Comment":"--c-op","Society":"--c-soc"};
@@ -465,7 +466,7 @@ footer a{color:var(--ink)}
       </footer>
       </div>`;
     const pick=document.getElementById('pick');
-    if(pick) pick.addEventListener('change',()=>{location.hash='n-'+pick.value});
+    if(pick) pick.addEventListener('change',()=>{if(ISSUE) location.href=new URL('numero/'+pick.value+'/',document.baseURI).href; else location.hash='n-'+pick.value});
     if(scrollTo){const el=document.getElementById(scrollTo); if(el) el.scrollIntoView();}
     else window.scrollTo(0,0);
     onScroll();
@@ -475,7 +476,7 @@ footer a{color:var(--ink)}
     stopSpeech();
     const h=decodeURIComponent(location.hash.slice(1));
     let m=h.match(/^(?:n|a)-(\d{4}-\d{2}-\d{2})/);
-    const e=(m&&DATA.find(x=>x.date===m[1]))||DATA[0];
+    const e=(m&&DATA.find(x=>x.date===m[1]))||DATA.find(x=>x.date===ISSUE)||DATA[0];
     if(!e) return;
     const target=h.startsWith('a-')?h:null;
     if(app.dataset.cur===e.date && target){const el=document.getElementById(target); if(el) el.scrollIntoView(); return;}
@@ -541,9 +542,11 @@ footer a{color:var(--ink)}
     const l=ev.target.closest('[data-listen]'); if(l){listen(l);return}
     const t=ev.target.closest('[data-toc]');
     if(t){ev.preventDefault();const el=document.getElementById(t.getAttribute('href').slice(1)); if(el) el.scrollIntoView(); return}
+    // nelle pagine statiche <base> punta a settimanale/: i link interni (#...) restano sulla pagina
+    const h=ISSUE&&ev.target.closest('a[href^="#"]'); if(h){ev.preventDefault();location.hash=h.getAttribute('href');return}
     const b=ev.target.closest('.share[data-id]'); if(!b) return;
     // il link passa dalla pagina statica del numero (settimanale/numero/<data>/), che ha la sua anteprima
-    const id=b.dataset.id, link=BASE.startsWith('http')&&!BASE.includes('claude.ai')?new URL('numero/'+id.slice(2,12)+'/#'+id,BASE).href:BASE+'#'+id;
+    const id=b.dataset.id, link=BASE.startsWith('http')&&!BASE.includes('claude.ai')?new URL('numero/'+id.slice(2,12)+'/#'+id,document.baseURI).href:BASE+'#'+id;
     try{navigator.clipboard.writeText(link).then(()=>say('Link copied'),()=>say(link))}catch(_){say(link)}
   });
 

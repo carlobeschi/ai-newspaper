@@ -11,6 +11,8 @@ on:
       - "en/settimanale/data/issues.json"
       - "scripts/feeds.py"
       - "scripts/pagine.py"
+      - "settimanale/index.html"
+      - "en/settimanale/index.html"
   workflow_dispatch:
 
 permissions:

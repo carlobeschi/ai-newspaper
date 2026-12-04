@@ -542,7 +542,8 @@ footer a{color:var(--ink)}
     const t=ev.target.closest('[data-toc]');
     if(t){ev.preventDefault();const el=document.getElementById(t.getAttribute('href').slice(1)); if(el) el.scrollIntoView(); return}
     const b=ev.target.closest('.share[data-id]'); if(!b) return;
-    const link=BASE+'#'+b.dataset.id;
+    // il link passa dalla pagina statica del numero (settimanale/numero/<data>/), che ha la sua anteprima
+    const id=b.dataset.id, link=BASE.startsWith('http')&&!BASE.includes('claude.ai')?new URL('numero/'+id.slice(2,12)+'/#'+id,BASE).href:BASE+'#'+id;
     try{navigator.clipboard.writeText(link).then(()=>say('Link copiato'),()=>say(link))}catch(_){say(link)}
   });
 

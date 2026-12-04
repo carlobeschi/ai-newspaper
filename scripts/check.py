@@ -140,6 +140,9 @@ def check_weekly(rel):
         for k in ("range", "from", "to"):
             if not is_text(x.get(k)):
                 err(w, f"manca {k}")
+        for k in ("brief", "features", "numbers", "society", "watch"):
+            if not isinstance(x.get(k), list):
+                err(w, f"{k} deve essere una lista (anche vuota)")
         arts = [("cover", x.get("cover"))]
         arts += [(f"features[{j}]", a) for j, a in enumerate(x.get("features") or [])]
         arts += [("opinion", x.get("opinion"))]

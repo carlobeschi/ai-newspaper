@@ -11,6 +11,7 @@ on:
       - "scripts/check.py"
       - "scripts/feeds.py"
       - "scripts/check_parser.py"
+      - "scripts/en_settimanale.py"
       - ".github/workflows/check.yml"
   pull_request:
   workflow_dispatch:
@@ -28,3 +29,4 @@ jobs:
           python-version: "3.12"
       - run: python3 scripts/check.py
       - run: python3 scripts/check_parser.py
+      - run: python3 scripts/en_settimanale.py --check

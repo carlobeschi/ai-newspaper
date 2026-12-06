@@ -61,14 +61,14 @@
       "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/"
      }
     ],
-    "photo": {
+    "art": {
      "file": "img/2026-12-06-copertina.webp",
-     "author": "Dietmar Rabich",
-     "license": "CC BY-SA 4.0",
-     "source": "Wikimedia Commons",
-     "page": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_Tanjong_Pagar_Terminal_--_2019_--_4728.jpg",
-     "alt": "Il porto container di Tanjong Pagar a Singapore, con le gru di banchina, visto dall'alto tra i grattacieli",
-     "caption": "Immagine di repertorio: il terminal container di Tanjong Pagar, a Singapore."
+     "small": "img/2026-12-06-copertina-900.webp",
+     "width": 1456,
+     "height": 816,
+     "alt": "Illustrazione: un lungo nastro trasportatore sale in diagonale davanti a un grande muro rosso; persone in silhouette di età diverse controllano pacchi e casse lungo il nastro, una legge un registro accanto a un carrello di scatole",
+     "credit": "Illustrazione generata con Midjourney",
+     "figColor": "#16171b"
     }
    },
    "brief": [

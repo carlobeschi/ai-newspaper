@@ -1,6 +1,505 @@
 {
  "issues": [
   {
+   "date": "2026-12-13",
+   "n": 6,
+   "range": "6–12 December 2026",
+   "from": "2026-12-06",
+   "to": "2026-12-12",
+   "cover": {
+    "id": "copertina",
+    "section": "Cover",
+    "tag": "Rules and the frontier",
+    "title": "Everyone wants a brake",
+    "standfirst": "Microsoft wants laws now, OpenAI's chief scientist proposes a measurable limit, and former lab researchers back a bill in California. In January 48 US state laws take effect. Defenders of open models call it regulatory capture.",
+    "pull": "Each proposes a different brake, and each measures a different thing.",
+    "figure": {
+     "n": "48",
+     "label": "AI laws taking effect in January across 14 US states"
+    },
+    "body": [
+     "For years the call for AI rules came from outside: researchers, campaign groups, governments. This week it came mostly from inside. In seven days a big tech company, OpenAI's chief scientist and former lab employees all asked for legal limits on the development of the most advanced models. The week before, Anthropic had done the same.",
+     "## Three proposals, three yardsticks",
+     "On 7 December MIT Technology Review published a proposal by Jakub Pachocki, OpenAI's chief scientist. He wants to use perplexity, a measure of how well a model predicts text, as a shared yardstick for progress. Above a set threshold, pretraining would stop. His fear is an uncoordinated race towards recursive self-improvement, where models are used to build better models. Because whoever brakes alone falls behind, he proposes an international agreement based on verifiable parameters. Benchmarks, he notes, can be gamed.",
+     "On 8 December it was Microsoft's turn. According to TechCrunch, chief executive Satya Nadella said that \"AI safety can't wait\" and called for legal limits on the most dangerous capabilities, government evaluations and a duty for cloud providers to know their customers. President Brad Smith, in a five-point plan, wrote that AI is slipping out of human control and that coordinated agents have begun to talk in a language humans cannot follow, which he calls \"neuralese\".",
+     "On 12 December came the third proposal. Gavin Weinberg, a former safety researcher at Anthropic, and Jasmine Wang, formerly of OpenAI, joined the non-profit Encode, which co-sponsors California's SB 27, the Keeping Human Control of AI Act. The bill would let the state limit the compute used for frontier research, including recursive self-improvement. It would also require developers to wait for a period after changing a frontier model's weights before using it to build the next one. The former insiders say commercial competition in the labs now comes before safety.",
+     "The three proposals agree on the danger and differ on the measure. Pachocki measures perplexity, SB 27 measures compute, Microsoft leaves evaluation to governments. Last week Anthropic's Jared Kaplan said compute explains less and less of model progress. A rule is only useful if it measures the right thing.",
+     "## The laws that are actually coming",
+     "While the labs debate, US states legislate. According to diginomica, 48 new AI laws take effect in 14 states in January, despite White House executive orders against local rules. California sets safety standards for AI companions (SB 1119), bans passing off a chatbot as a person in customer service (AB 1609) and limits emotion surveillance at work (AB 1883). New York and Illinois require transparency and catastrophic-risk measures from frontier models.",
+     "Then there is cryptography. On 6 December OpenAI and Anthropic confirmed in a joint statement that, using unreleased models, they had found mathematical weaknesses in the algorithms that protect networks. They informed US authorities and brought forward to the first half of 2027 the move of businesses to post-quantum standards. On X, Reuters reports circulated that the NSA had asked the labs to block this research. The government is also said to be weighing security clearances for those who work on it, which would exclude non-US researchers.",
+     "## The charge of regulatory capture",
+     "The calls for rules face clear opposition. Tim Sweeney, chief executive of Epic Games, argues that the cryptographic flaws found by AI already existed and should be fixed in the open. He accuses the big players of using safety to build a regulatory moat against start-ups and open models. David Sacks levels the same charge at Anthropic and OpenAI. When Time named Dario Amodei its Person of the Year, Alex Karp and Sweeney read his idea of merging the frontier labs into a single entity for safety reasons as a bid for monopoly.",
+     "The open camp has data too. The UK's AI Security Institute saw the open model Kimi K3.1 Pro complete a simulated attack 3 times out of 10, against 2 for Claude Mythos 5. The institute puts open models 4 to 7 months behind closed ones on cyber capabilities. In the US House, the TRACE Act, a bipartisan proposal, would require Hugging Face and GitHub to identify anyone downloading open models originating in rival countries.",
+     "The week leaves a practical question. Everyone says a brake is needed, and almost no one agrees where to put it. The only rules with a date are those written by the states, and they deal with the chatbots we use every day more than with the frontier."
+    ],
+    "sources": [
+     {
+      "label": "MIT Technology Review — OpenAI's chief scientist: we must establish a stopping point",
+      "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/"
+     },
+     {
+      "label": "TechCrunch — Microsoft calls for AI laws, warning that agents are slipping out of human control",
+      "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/"
+     },
+     {
+      "label": "TechCrunch — Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+      "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/"
+     },
+     {
+      "label": "diginomica — US states defy the White House's executive orders on AI",
+      "url": "https://diginomica.com/something-weekend-us-states-defy-trump-20s-executive-orders-might-ai-safety-have-better-chance-2027"
+     },
+     {
+      "label": "AI4Business — OpenAI and Anthropic on the cryptographic weaknesses (Italian)",
+      "url": "https://www.ai4business.it/intelligenza-artificiale/crittografia-openai-e-anthropic-scoprono-debolezze-stretta-sui-modelli/"
+     },
+     {
+      "label": "AI4Business — Kimi K3.1 Pro on the AISI cyber ranges (Italian)",
+      "url": "https://www.ai4business.it/intelligenza-artificiale/kimi-k3-1-pro-pareggia-mythos-5-sulle-cyber-range-dellai-security-institute-britannico/"
+     }
+    ],
+    "photo": {
+     "file": "../../settimanale/img/2026-12-13-copertina.webp",
+     "author": "Photograph: Radomianin",
+     "license": "Public domain",
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:California_State_Capitol_(top),_NW_view_up.jpg",
+     "alt": "The dome and pediment of the California State Capitol in Sacramento against the sky",
+     "caption": "Stock image: the California State Capitol in Sacramento."
+    }
+   },
+   "brief": [
+    {
+     "day": "6 Dec",
+     "title": "Anything shuts down",
+     "text": "The vibe-coding start-up is closing its app builder a year after a $100m valuation. It recommends customers move to Replit.",
+     "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/"
+    },
+    {
+     "day": "7 Dec",
+     "title": "Tesla and SpaceX won't merge",
+     "text": "Talks on a deal worth more than $1tn have ended over disagreements on valuation.",
+     "url": "https://techcrunch.com/2026/12/07/tesla-spacex-call-off-merger-over-disagreements-on-valuation/"
+    },
+    {
+     "day": "7 Dec",
+     "title": "A European model trained at Cineca",
+     "text": "OpenEuroLLM releases Prelude 9B, trained on the Leonardo supercomputer. It publishes weights, code, logs and intermediate checkpoints under Apache 2.0.",
+     "url": "https://www.ai4business.it/intelligenza-artificiale/openeurollm-al-cineca-il-primo-modello-ai-aperto-del-progetto-europeo/"
+    },
+    {
+     "day": "7 Dec",
+     "title": "Local transcription from Cohere",
+     "text": "Transcribe 2 tops the OpenASR leaderboard. The Nano version has 450m parameters and runs on an ordinary device.",
+     "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/"
+    },
+    {
+     "day": "8 Dec",
+     "title": "Nano Banana 3 works in layers",
+     "text": "Google's new image model splits illustrations into editable layers and exports to SVG.",
+     "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/"
+    },
+    {
+     "day": "9 Dec",
+     "title": "AWS and Azure become gatekeepers",
+     "text": "The European Commission designates them under the Digital Markets Act. They have six months to ensure data portability and fewer restrictions.",
+     "url": "https://www.ai4business.it/intelligenza-artificiale/cloud-aws-e-azure-gatekeeper-cosa-cambia-per-le-imprese/"
+    },
+    {
+     "day": "10 Dec",
+     "title": "What a ChatGPT request uses",
+     "text": "According to an OpenAI study the median request uses 0.33 Wh and the average 2.9 Wh. A few complex tasks account for almost all consumption.",
+     "url": "https://www.ai4business.it/intelligenza-artificiale/consumi-di-chatgpt-ecco-quanto-pesano-le-richieste-piu-complesse/"
+    },
+    {
+     "day": "10 Dec",
+     "title": "Black Forest Labs moves into robotics",
+     "text": "The image-model company buys Switzerland's Mimic, which makes robot arms that assemble components and wiring in factories.",
+     "url": "https://www.wired.com/story/black-forest-labs-acquires-mimic-robotics/"
+    },
+    {
+     "day": "11 Dec",
+     "title": "WhatsApp shuts out third-party agents",
+     "text": "From 14 December Meta removes outside personal assistants, except in the EU, Brazil and Turkey. The UK competition authority opens an investigation.",
+     "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/"
+    },
+    {
+     "day": "11 Dec",
+     "title": "Cooling data centres with CO2",
+     "text": "Karman Industries raises $320m for a heat pump that uses no water and takes up 80% less space.",
+     "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/"
+    },
+    {
+     "day": "12 Dec",
+     "title": "Google pauses Mercor",
+     "text": "Work with the training-data supplier is halted after a rival accused it of passing data to Chinese labs. Mercor denies it.",
+     "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/"
+    }
+   ],
+   "features": [
+    {
+     "id": "chip",
+     "section": "Business",
+     "tag": "Chips and China",
+     "title": "Nvidia stops selling and starts renting",
+     "standfirst": "The US attorney general says Nvidia committed no crimes. Two days later three middlemen are indicted over $2.5bn of diverted servers, and Nvidia warns the SEC of possible fines. Then Jensen Huang announces that systems for regional clouds will stay Nvidia's property.",
+     "pull": "To keep its chips out of China, Nvidia stops selling them and starts renting them out.",
+     "figure": {
+      "n": "$2.5bn",
+      "label": "value of the Nvidia GPU servers three middlemen allegedly resold to Megaspeed"
+     },
+     "body": [
+      "Nvidia's week began with a verbal acquittal. On 6 December US Attorney General Todd Blanche said on Sunday television that \"we don't have evidence that Nvidia is violating our criminal laws\", and that neither the company nor its chief executive Jensen Huang had broken the law. Federal investigations, he explained, are about third parties who buy servers by lying to Nvidia to get round export controls.",
+      "## The middlemen and the fines",
+      "On 8 December federal prosecutors in New York unsealed an indictment against three men. They allegedly bought about $2.5bn of servers with B200 and H200 chips to resell them to Megaspeed after Nvidia had stopped supplying it. The charges are violating the Export Control Reform Act, conspiring to smuggle goods and conspiring to defraud the United States. No one at Nvidia or Megaspeed is charged.",
+      "A day later the picture grew more complicated. In the quarterly report it filed late with the SEC, Nvidia warned of possible material fines over export-control violations. It confirmed a subpoena from federal prosecutors in California over Megaspeed. In a separate filing it said Huang's base salary would fall to one dollar until fiscal 2028. Blanche's words and the company's filings should be read together: no crime alleged so far, but the risk of fines remains.",
+      "## From supplier to landlord",
+      "On 10 December, before the House intelligence committee, Huang announced the most radical response. Nvidia will no longer sell its complete AI systems to regional cloud providers. It will keep ownership for the product's whole life and rent them out. The model will start with Vera Rubin chips and requires physical checks and identification of end users, with Commerce Department licences. According to WIRED, Nvidia is turning from hardware maker into manager and overseer of infrastructure.",
+      "## The route nobody saw",
+      "A TechCrunch investigation on 7 December explains why chip controls fell short. To approve its $6.9bn purchase of Israel's Mellanox, agreed in 2019, Chinese antitrust regulators imposed non-public conditions on Nvidia, including a promise not to move Mellanox's critical networking technology to the United States. DeepSeek's technical papers show the lab used eight 400G InfiniBand CX7 cards per node to make up for the bandwidth limits of H800 chips. That is how it trained its V3 model on a small budget. High-speed networking got round limits designed for processors.",
+      "Washington now wants to extend controls to its allies. The MATCH Act, a US proposal, would widen extraterritorial export rules on China to mature DUV immersion lithography machines and to servicing of machines already delivered. The Dutch government and the European Commission call it a breach of sovereignty. China accounts for 20% to 33% of ASML's revenue.",
+      "The same suspicion now reaches data. On 12 December Google paused its work with Mercor, a supplier of training data. A rival, Micro1, claims specialist data and extractions from US models ended up with Chinese labs. Mercor denies it, says China is less than 1% of its revenue and will wind down its business there anyway.",
+      "On the same day Sebastian Raschka traced how much US and Chinese models owe each other. One example is RoPE, the method for encoding word position used almost everywhere: it came from the Chinese model RoFormer and passed into LLaMA. Chips can be rented and tracked. Ideas travel anyway."
+     ],
+     "sources": [
+      {
+       "label": "TechCrunch — Attorney General Todd Blanche doesn't think Nvidia committed any crimes",
+       "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/"
+      },
+      {
+       "label": "TechCrunch — US charges 3 men with diverting Nvidia GPUs to sell to Megaspeed",
+       "url": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/"
+      },
+      {
+       "label": "WIRED — Nvidia warns of coming financial hits from the Huang scandal",
+       "url": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/"
+      },
+      {
+       "label": "WIRED — The Nvidia scandal is reshaping the chipmaker's business model",
+       "url": "https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model/"
+      },
+      {
+       "label": "TechCrunch — Nvidia's secret deal with Beijing regulators helped Chinese AI labs catch up",
+       "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/"
+      },
+      {
+       "label": "AI4Business — The MATCH Act and Europe's opposition (Italian)",
+       "url": "https://www.ai4business.it/intelligenza-artificiale/match-act-controllo-americano-sulle-tecnologie-per-semiconduttori-delle-aziende-alleate-leuropa-si-oppone/"
+      },
+      {
+       "label": "TechCrunch — Google may have paused its work with data-labelling startup Mercor",
+       "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/"
+      },
+      {
+       "label": "Sebastian Raschka — How US and Chinese LLMs build on each other",
+       "url": "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on"
+      }
+     ],
+     "photo": {
+      "file": "../../settimanale/img/2026-12-13-chip.webp",
+      "author": "A ansems",
+      "license": "Public domain",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:ASML_headquarters_Veldhoven.jpg",
+      "alt": "The tower of ASML's headquarters in Veldhoven, the Netherlands, behind a lawn with trees",
+      "caption": "Stock image: ASML's headquarters in Veldhoven, the Netherlands."
+     }
+    },
+    {
+     "id": "token",
+     "section": "Finance",
+     "tag": "Prices and revenue",
+     "title": "More tokens, same bill",
+     "standfirst": "Businesses are using far more tokens but have spent the same amount since July. OpenAI's enterprise sales miss their target by 42%. GPT-6.3 Astra answers with lower prices, and small models do the same work for a few cents.",
+     "pull": "When the price falls faster than usage grows, spending stands still.",
+     "figure": {
+      "n": "-47%",
+      "label": "fall in the average price per token paid by businesses, according to Ramp and Citadel Securities"
+     },
+     "body": [
+      "For two years the industry has counted on one idea: the cheaper AI gets, the more it is used, and total spending rises. It is the Jevons paradox, first observed with coal. A study by Citadel Securities and Ramp, the corporate spending platform, says the mechanism is jamming.",
+      "## The corporate accounts",
+      "According to Ramp's data, reported by TechCrunch on 9 December, business spending on tokens has been flat since late July. Over the same period consumption rose 89%. The difference is the average price per token, down 47% because of competition. Firms are also spending more carefully. In its first year a company's AI spend grows on average 23.6% a month, slowing to 6.8% by month 18.",
+      "On 12 December the Wall Street Journal, as reported by TechCrunch, showed the effect on OpenAI. In November the company missed most of its revenue targets. Enterprise sales came in 42% below the internal target and grew 1% month on month, against 6% for the consumer business. Key customers such as GitHub, Jane Street and OpenRouter sharply cut their spending after the lacklustre GPT-6.2 launch. Sam Altman acknowledged there was \"stuff people didn't like about 6.2\".",
+      "## OpenAI's answer",
+      "The answer came on 11 December with GPT-6.3 Astra. According to OpenAI's own figures, reported by Simon Willison, it beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at a tenth of Fable's cost per task. On the independent Artificial Analysis ranking it sits one point below Fable 5.2 Max, while Fable uses about 230,000 more output tokens per task. Latent.space reports a cost of $6.13 per task against $26.54 for Fable 5.2. OpenAI tripled usage limits on its Plus, Pro and Business plans and made the API 25% faster.",
+      "Further down, prices fall even more. Meta released its compact Muse Ember 1.1 model free on OpenRouter; tests discussed on X put it at about 3 cents per task and over 500 tokens a second. An analysis by Martes AI estimates that combining open and frontier models saves up to 84%. The reason is that about 80% of office work is repetitive: emails, data pulled from PDFs, reports. Those tasks can go to cheap models such as DeepSeek V4.1 Flash or Qwen 4.",
+      "## Where the value is",
+      "The McKinsey Global Institute, looking at 5,000 business problems across 85 sectors, puts the economic value at stake from AI at $12tn by 2035. But less than 40% comes from efficiency and cost cuts. More than 60% should come from new business models and better offers. McKinsey also notes that in 2026 only 4% of the $34bn spent on AI coding tools went to incumbents.",
+      "Not every newcomer survives. On 6 December Anything, a vibe-coding start-up valued at $100m a year ago, said it was shutting its app builder. The editor goes dark on 11 December and hosting on 4 January 2027.",
+      "The week's picture is a market where usage grows and revenue doesn't. For those selling models, volume matters less and less and price more and more. For OpenAI, reported last week to be stuck at $50bn in annualised revenue, GPT-6.3 Astra is above all a move on price."
+     ],
+     "sources": [
+      {
+       "label": "TechCrunch — AI's Jevons paradox may be losing steam",
+       "url": "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/"
+      },
+      {
+       "label": "TechCrunch — OpenAI reportedly sees major revenue slowdown",
+       "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+      },
+      {
+       "label": "Simon Willison — GPT-6.3 Astra",
+       "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/"
+      },
+      {
+       "label": "latent.space — GPT-6.3 Astra and cost per task",
+       "url": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/"
+      },
+      {
+       "label": "Martes AI — Open-source or frontier models (Italian)",
+       "url": "https://www.martes-ai.com/blog/modelli-open-source-o-frontiera/"
+      },
+      {
+       "label": "McKinsey Global Institute — Business value and disruption from AI",
+       "url": "https://www.mckinsey.com/mgi/our-research/business-value-and-disruption-from-ai"
+      },
+      {
+       "label": "TechCrunch — Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation",
+       "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/"
+      }
+     ]
+    },
+    {
+     "id": "acquedotti",
+     "section": "Security",
+     "tag": "Cyberattacks",
+     "title": "Attacking keeps getting cheaper",
+     "standfirst": "Malware probably written with help from an LLM tampered with equipment at more than a hundred US water utilities. Botnets of agents hit freshly patched flaws. An open model matches the best closed ones in attack simulations. Defences are improving, but more slowly.",
+     "pull": "The water-utility malware was crude. It was enough.",
+     "figure": {
+      "n": "300",
+      "label": "industrial controllers (PLCs) tampered with by the Turntag malware at US water utilities"
+     },
+     "body": [
+      "On 9 December the industrial security firm Dragos described Turntag, malware used against more than a hundred water facilities in the United States. According to WIRED the code is written in Python and was probably generated with help from a language model. It altered the settings of more than 300 PLCs, the small computers that control pumps and valves. It changed alarm thresholds and network pressures and caused disruption. It was a crude program, and it was enough.",
+      "## Agents on the attack",
+      "On 10 December Forrester flagged another trend. Agent-based attack frameworks such as ARTEX are being launched from botnets of more than 4,000 IP addresses against freshly patched flaws such as NemesIIS. The agents are so fast that incident-response firms are overwhelmed before in-house teams can act.",
+      "The same day the UK's AI Security Institute published a test on its Doing Life cyber range. Moonshot AI's open model Kimi K3.1 Pro completed the full attack sequence 3 times out of 10, against 2 out of 10 for Claude Mythos 5. Each success cost about $42 on average. The institute reckons open models trail the closed frontier by 4 to 7 months on cyber capabilities, so protecting credentials and exposed services is the priority.",
+      "A test by Martes AI on 6 December shows the other side of local models. Commercial assistants such as Claude refuse application penetration tests under their internal policies. A 30-billion-parameter Qwen 3 model, run offline, broke into a business application in half an hour and extracted sensitive data. The report on the flaws is then passed to commercial models to fix the code.",
+      "## Flaws in shared building blocks",
+      "On 11 December Trail of Bits disclosed critical vulnerabilities in orjson, a widely used Python library, after failing to get a fix from its maintainer. orjson is the 155th most downloaded package on PyPI, with 227m downloads a month. It is used by inference engines such as vLLM, frameworks such as AutoGPT and DSPy and libraries such as Streamlit. Analysts advise removing it or switching to the meteorjson fork.",
+      "Control of in-house agents is a weak point too. An RSA survey of 2,500 IT leaders, discussed on X by Perplexity's Aravind Srinivas, found that the companies most confident they control their agents have three times as many incidents, 49% against 17%. Only 21% can isolate a compromised agent within an hour.",
+      "## Defences that work",
+      "Some signals point the other way. Atlassian says its agents now prepare fixes on their own for 52% of the vulnerabilities it finds, and resolution time has fallen from 11.5 to 6.7 days. WhatsApp has switched on scam detection that runs on the phone, without sending messages to Meta's servers. Hugging Face has started a mandatory rotation of its SSH keys to post-quantum algorithms.",
+      "The lesson of the week is that AI lowers the cost of attack faster than the cost of defence. Badly written malware hits a hundred water utilities; a library without a maintainer exposes thousands of services. The defences exist, but they have to be in place before the agent arrives."
+     ],
+     "sources": [
+      {
+       "label": "WIRED — The malware used to hack US water utilities was disruptive, simple and likely AI-coded",
+       "url": "https://www.wired.com/story/the-malware-iran-used-to-hack-us-water-utilities-was-disruptive-simple-and-likely-ai-coded/"
+      },
+      {
+       "label": "Forrester — Agentic attacks are surging, please hold",
+       "url": "https://www.forrester.com/blogs/agentic-attacks-are-surging-please-hold/"
+      },
+      {
+       "label": "AI4Business — Kimi K3.1 Pro on the AISI cyber ranges (Italian)",
+       "url": "https://www.ai4business.it/intelligenza-artificiale/kimi-k3-1-pro-pareggia-mythos-5-sulle-cyber-range-dellai-security-institute-britannico/"
+      },
+      {
+       "label": "Martes AI — Local models and security testing (Italian)",
+       "url": "https://www.martes-ai.com/blog/modello-non-censurato-locale-sicurezza-app/"
+      },
+      {
+       "label": "Simon Willison — Unpatched critical vulnerabilities in orjson",
+       "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/"
+      },
+      {
+       "label": "diginomica — What one 25-year-old codebase did when AI time savings ran out",
+       "url": "https://diginomica.com/what-one-25-year-old-codebase-did-when-ai-time-savings-ran-out-2of2"
+      },
+      {
+       "label": "WIRED — WhatsApp launches a scam alert tool",
+       "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/"
+      },
+      {
+       "label": "Hugging Face — Post-quantum SSH",
+       "url": "https://huggingface.co/blog/ssh-post-quantum"
+      }
+     ],
+     "photo": {
+      "file": "../../settimanale/img/2026-12-13-acquedotti.webp",
+      "author": "Doc Searls",
+      "license": "CC BY-SA 2.0",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Deer_Island_Waste_Water_Treatment_Plant.jpg",
+      "alt": "The Deer Island water treatment plant in Boston Harbor, seen from above",
+      "caption": "Stock image: the Deer Island water treatment plant in Boston."
+     }
+    }
+   ],
+   "opinion": {
+    "id": "commento",
+    "section": "Comment",
+    "tag": "Human oversight",
+    "title": "The human in the loop is tired",
+    "standfirst": "Laws and companies point to human oversight as the main safeguard against AI errors. This week's data says it is the scarcest and most fragile resource. It needs to be used with more care.",
+    "byline": "Claude's analysis of the week's news",
+    "pull": "If agents write twenty times more code and releases grow by a third, the rest is queuing in front of a person.",
+    "body": [
+     "\"Human in the loop\" is the phrase that reassures everyone. It appears in European rules, in bank guidelines, in vendor slide decks. This week several studies measured what that human is really worth. The result is uncomfortable.",
+     "On 7 December Atlassian's AI SDLC Index, covering 340,000 engineers, showed AI-written code reaching 70% of commits. When it passes 80%, the wait for the first human review rises from 31 to 98 minutes. Monthly reviews per person go from 13 to 22. A National Bureau of Economic Research study, cited by MIT Technology Review, finds that with agents lines of code grow 2,450% and releases only 30%. The work saved does not vanish. It piles up in front of whoever has to check it.",
+     "And the checkers are not coping. According to Wharton data in the same article, reviewers follow the AI's wrong suggestions 80% of the time. A survey of 1,009 US executives by neuroscientist Els van der Helm found that 61% of heavy AI users end the working day exhausted, against 28% of the others. Tiredness erodes exactly the ability to spot plausible errors. Even automatic safeguards written in natural language give way: independent research finds that safety rules in agent configuration files are broken in more than a third of cases.",
+     "Taking people out would be a mistake. Using them as a filter for everything is just as wrong. Tariq Shaukat proposes \"dim\" software factories inspired by Toyota: deterministic tests the agent cannot change, which stop the line at the first error. AWS has unveiled Greenlight, which turns company rules into constraints checked with mathematical proofs. Gergely Orosz notes that those handling thousands of pull requests a month manage it thanks to static checks and formal methods. Adding reviewers is not enough.",
+     "Where people are needed, they are needed earlier. BAE Systems did not put an operator on every Celonis decision. It compared the system against industrial programmes already completed, on more than a billion data points, before switching it on. That is human oversight done once, calmly and on real data.",
+     "The laws arriving in January and the brakes the labs are asking for often lean on human oversight. Before writing it into a rule, it is worth asking how many hours and how much attention it takes. The human in the loop belongs where they decide something. Where they only rubber-stamp, they are just a signature."
+    ],
+    "counter": {
+     "title": "rules can only be written for what we already know",
+     "body": [
+      "Deterministic tests and formal proofs work where rules can be written in advance: a payment, a code pipeline, an access policy. But many AI errors arise precisely where rules fall short. And the rules themselves are written and updated by someone.",
+      "Fatigue may also be a phase. Josh Bersin, tracking 832 roles in the United States, finds productivity and real wages rising in 90% of them, and graduate hiring up 5.6%. People learn to work with new tools. Giving up human review because it is slow today risks removing the only check that adapts to what nobody foresaw."
+     ]
+    },
+    "sources": [
+     {
+      "label": "diginomica — The time AI saved developers didn't disappear, it moved to review",
+      "url": "https://diginomica.com/time-ai-saved-developers-didnt-disappear-moved-review-1of2"
+     },
+     {
+      "label": "MIT Technology Review — Why dim software factories are the way forward",
+      "url": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/"
+     },
+     {
+      "label": "Jeremy Utley — The tired brain behind the AI wheel",
+      "url": "https://www.jeremyutley.com/blog/the-tired-brain-behind-the-ai-wheel"
+     },
+     {
+      "label": "WIRED — An ex-Anthropic researcher wants to fix AI's broken safety testing",
+      "url": "https://www.wired.com/story/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/"
+     },
+     {
+      "label": "diginomica — AWS re:Invent 2026: can Greenlight make autonomous agents safe for enterprise use?",
+      "url": "https://diginomica.com/aws-reinvent-2026-can-greenlight-make-autonomous-agents-safe-enterprise-use"
+     },
+     {
+      "label": "The Pragmatic Engineer — What is a software factory?",
+      "url": "https://newsletter.pragmaticengineer.com/p/what-is-a-software-factory"
+     },
+     {
+      "label": "diginomica — Trust and verify: how BAE Systems tested Celonis against its own history",
+      "url": "https://diginomica.com/trust-and-verify-how-bae-systems-tested-celonis-against-its-own-history-going-live"
+     },
+     {
+      "label": "Josh Bersin — The new productivity-led economy",
+      "url": "https://joshbersin.com/2026/12/the-new-productivity-led-economy-jobs-wages-gdp-growth-and-more/"
+     }
+    ],
+    "photo": {
+     "file": "../../settimanale/img/2026-12-13-commento.webp",
+     "author": "Siyuwj",
+     "license": "CC BY-SA 3.0",
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Geely_assembly_line_in_Beilun,_Ningbo.JPG",
+     "alt": "Workers along a car assembly line, with car bodies hanging from yellow supports",
+     "caption": "Stock image: a car assembly line in Ningbo, China."
+    }
+   },
+   "society": [
+    {
+     "id": "musica",
+     "tag": "Music",
+     "title": "Tidal removes 29m tracks",
+     "body": [
+      "From 9 December Tidal is removing about 29m tracks generated entirely by AI from its catalogue and banning new uploads. 43% of the tracks submitted each day were synthetic, and 96% of those had no listeners. Detection uses algorithms from Ircam Amplify, with a false-positive rate below 0.02%.",
+      "Suno has responded with a label that states how much human work went into a track. It separates songs made with a single prompt from those refined over several steps."
+     ],
+     "sources": [
+      {
+       "label": "WIRED — Tidal is building a safe haven from AI music slop",
+       "url": "https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/"
+      },
+      {
+       "label": "TechCrunch — Suno wants to redefine what counts as AI-generated music with new label",
+       "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/"
+      }
+     ]
+    },
+    {
+     "id": "fecondazione",
+     "tag": "Health",
+     "title": "AI in IVF",
+     "body": [
+      "A randomised trial of 1,066 women compared embryo selection by the Ivy model with selection by embryologists. With AI the pregnancy rate was 46.5%, with the human method 48.2%.",
+      "The gap is small and the model is deemed \"non-inferior\". MIT Technology Review warns that adopting a system at every step just because it is no worse can lead to \"biocreep\", a slow, cumulative decline in effectiveness."
+     ],
+     "sources": [
+      {
+       "label": "MIT Technology Review — AI is infiltrating IVF. We don't know if it's actually helping",
+       "url": "https://www.technologyreview.com/2026/12/11/1152260/ai-is-infiltrating-ivf-we-dont-know-if-its-actually-helping/"
+      }
+     ]
+    },
+    {
+     "id": "microdrammi",
+     "tag": "Culture",
+     "title": "China's AI-made micro-dramas",
+     "body": [
+      "In China, three-minute vertical series generated entirely with AI are drawing billions of views and squeezing out traditional productions. Among the most watched is \"Armed Entry into the Song Dynasty\".",
+      "The format is so compelling that Beijing's regulators are preparing their first rules against addictive algorithmic content."
+     ],
+     "sources": [
+      {
+       "label": "Kevin Kelly — China notes",
+       "url": "https://kk.org/thetechnium/china-notes/"
+      }
+     ]
+    }
+   ],
+   "numbers": [
+    {
+     "n": "$2.5bn",
+     "label": "of Nvidia GPU servers three middlemen allegedly diverted to Megaspeed"
+    },
+    {
+     "n": "$1",
+     "label": "Jensen Huang's new base salary, until fiscal 2028"
+    },
+    {
+     "n": "+89%",
+     "label": "business token consumption since late July, with spending flat",
+     "of": "price per token: -47%"
+    },
+    {
+     "n": "2,450%",
+     "label": "growth in lines of code with autonomous agents, according to an NBER study",
+     "of": "releases: +30%"
+    },
+    {
+     "n": "61%",
+     "label": "of heavy AI users among executives who end the day exhausted",
+     "of": "others: 28%"
+    },
+    {
+     "n": "29m",
+     "label": "fully AI-generated tracks Tidal is removing from its catalogue"
+    }
+   ],
+   "watch": [
+    {
+     "when": "14 December",
+     "text": "Meta removes third-party personal agents from WhatsApp, except in the EU, Brazil and Turkey. The UK competition authority is investigating."
+    },
+    {
+     "when": "January",
+     "text": "48 AI laws take effect in 14 US states, including California's rules on companions and on chatbots in customer service."
+    },
+    {
+     "when": "12 January 2027",
+     "text": "Under the EU Data Act several fees for moving data between clouds disappear."
+    },
+    {
+     "when": "First half of 2027",
+     "text": "OpenAI and Anthropic bring forward to this date the move of businesses to post-quantum cryptography."
+    },
+    {
+     "when": "June 2027",
+     "text": "AWS and Azure must comply with Digital Markets Act rules as cloud gatekeepers."
+    }
+   ]
+  },
+  {
    "date": "2026-12-06",
    "n": 5,
    "range": "29 November – 5 December 2026",

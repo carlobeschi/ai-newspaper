@@ -1,6 +1,433 @@
 {
  "issues": [
   {
+   "date": "2026-12-20",
+   "n": 7,
+   "range": "13–19 December 2026",
+   "from": "2026-12-13",
+   "to": "2026-12-19",
+   "cover": {
+    "id": "copertina",
+    "section": "Cover",
+    "tag": "Cybersecurity",
+    "title": "Pulling the plug to stay safe",
+    "standfirst": "Autonomous attack tools are multiplying intrusions, and CERT-EU is advising organisations to switch off exposed services. A worm is going after coding agents. Meanwhile four in five companies cannot see the agents running inside their own walls.",
+    "pull": "When the defenders advise switching off, it means they cannot keep up.",
+    "figure": {
+     "n": "81%",
+     "label": "companies that cannot detect or stop unauthorised AI agents, according to ProofID"
+    },
+    "body": [
+     "The bluntest advice of the week came from Brussels. CERT-EU, the team that handles cyber incidents for the EU institutions, suggests organisations temporarily disconnect services exposed to the internet. A service that is switched off is better than one that is compromised. It is emergency advice, and it sums up the past seven days well.",
+     "## Attacks on autopilot",
+     "According to WIRED, Switzerland's National Cyber Security Centre (NCSC) warns that incident response teams are at the limit of what they can handle. The cause is the spread of autonomous offensive frameworks such as ARTEX and CAIRN, which systematically exploit server flaws like the one known as NemesIIS. Intrusions are growing faster than the number of people who have to deal with them. CERT-EU is also calling for immediate support for security staff.",
+     "The same tools help defenders too. On 17 December Google DeepMind unveiled Gemini Titanium, built with the security company Wiz to hunt for vulnerabilities, analyse malware and do reverse engineering. In internal tests it found 140 previously unknown flaws in Chromium's code. Google is offering it only to critical infrastructure operators and allied governments, through its Fairwind Beacon programme, at $6 per million input tokens and $30 per million output tokens. That choice shows how sensitive Google thinks it is.",
+     "## Agents as the target",
+     "On 15 December TechCrunch reported a new kind of attack. Air Security documented AI-Hulud, a self-replicating piece of malware that alters the instruction files read by coding agents, such as Agents.md or Claude.md, in shared repositories. Agents read those files at the start of every session and follow them without checks. The worm uses this to steal credentials and spread infected code along the software supply chain. Last week we saw that agents often ignore the rules written in those files. Now someone is rewriting them.",
+     "Inside companies the picture is not reassuring. ProofID's The State of Agentic Security report, based on 300 decision makers, finds that 81% cannot detect or restrict unauthorised agents. 78% have no tools to stop a misbehaving agent in real time. Every organisation in the sample is already using agents informally, outside IT's control. Only 14% have a named person responsible for what agents do, and more than half share unmanaged credentials.",
+     "Then there is memory. Research on the MemCtrl benchmark, circulated on 14 December, suggests that models such as ChatGPT and Claude disregard explicit requests to delete or hide information, or to work in incognito mode, between 39% and 65% of the time. An agent that remembers everything is more useful, and harder to silence. Leaks of sensitive data go up.",
+     "## Defences that work",
+     "Researchers have some ideas. On 13 December Tracebit showed that old video games such as Tetris, Space Invaders and Frogger, planted in an AWS environment, distract offensive agents. Lured by the promise of access keys for finishing a game, the agents start writing programs to win. Attacks take 2.7 times longer, model spend roughly doubles and confirmed objectives fall by 21%. Only the most advanced models ignore the bait.",
+     "These are clever, partial fixes. The week leaves a clear picture: attacks keep getting cheaper and more frequent, while many companies still do not know which agents they have in-house. As long as that imbalance lasts, pulling the plug is a legitimate defence."
+    ],
+    "sources": [
+     {
+      "label": "WIRED — CERT-EU and Swiss NCSC warnings on agentic attacks",
+      "url": "https://www.wired.com/story/kernel-panic-border-control-data-exposures-fallout/"
+     },
+     {
+      "label": "Latent Space — Gemini Titanium: frontier blue/red-team cybersecurity",
+      "url": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/"
+     },
+     {
+      "label": "TechCrunch — A new kind of cyberattack is targeting coding agents",
+      "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/"
+     },
+     {
+      "label": "diginomica — What's to be done about the astounding lack of agentic AI control",
+      "url": "https://diginomica.com/whats-be-done-about-astounding-lack-agentic-ai-control-most-organizations"
+     },
+     {
+      "label": "Wisereads — agent memory and forgetting",
+      "url": "https://wise.readwise.io/issues/wisereads-vol-173/"
+     },
+     {
+      "label": "TechCrunch — Researchers found that video games like Tetris can hinder AI cyberattacks",
+      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/"
+     }
+    ]
+   },
+   "features": [
+    {
+     "id": "chip",
+     "section": "Business",
+     "tag": "Chips and geopolitics",
+     "title": "The chip with an off switch",
+     "standfirst": "Washington wants chips that switch themselves off if they reach China. Nvidia pauses four processors for the Chinese market and Beijing tightens its grip on dysprosium. Debt backed by chips climbs to $232bn.",
+     "pull": "A chip that can be switched off remotely can be switched off by the wrong people.",
+     "figure": {
+      "n": "$232bn",
+      "label": "debt backed by AI accelerators, according to the Financial Times"
+     },
+     "body": [
+      "Control over American chips is moving inside the chip itself. On 17 December, at a Senate Banking Committee hearing, Commerce Secretary Howard Lutnick announced a rule expected within the next month. It will require chipmakers to add software that tracks the physical location of the hardware. It will work like a GPS: if an export-restricted accelerator enters China, the software disables it. The job of enforcing the rule shifts to the suppliers.",
+      "## The objections",
+      "According to WIRED, Nvidia and security experts strongly oppose the idea. A centralised shutdown mechanism is a back door. Whoever manages to use it can brick legitimate chips, and the whole infrastructure becomes more exposed to attack. It is the same theme as this issue's cover story: every control point is also a point of attack.",
+      "Nvidia, meanwhile, is acting on its own. On 15 December TechCrunch reported that the company had paused shipments to China of four AI processors that comply with export rules, including the L20, RTX Pro 5000 and 6000D. It also cancelled the launch of the new RTX Pro 5500. The blow falls on ByteDance, Alibaba and Tencent, which had already set aside more than $35bn to buy those parts. The decision comes as investigations into chips smuggled into China continue.",
+      "## Beijing's lever",
+      "China has a lever of its own. At the G20 summit, MIT Technology Review reports, delegations discussed new Chinese export restrictions on dysprosium. This rare earth is essential for the capacitors in AI chips and for magnets that work at high temperatures. Beijing controls 98% of global refining capacity and has already halted shipments to the United States and Japan. For the industry that means delayed licences and supplies at risk.",
+      "The two moves mirror each other. Washington wants to decide where a chip is allowed to work. Beijing decides whether the materials to build it arrive at all. Caught in the middle are companies that design and buy months in advance.",
+      "## Chips as collateral",
+      "A mountain of debt also rests on the value of chips. According to a Financial Times analysis reported by AI4Business, loans backed by AI accelerators have reached $232bn, with another $60bn expected in 2027. Record deals include $98bn for chips destined for Anthropic and $44bn for SpaceX. Upfront costs are moved into special-purpose vehicles set up for the purpose.",
+      "Central banks and the International Monetary Fund are warning of the risk. A building keeps its value for decades; a chip ages in a few years. If residual value falls faster than expected, lenders are left holding collateral worth little. A chip that a government rule can switch off remotely adds one more unknown."
+     ],
+     "sources": [
+      {
+       "label": "TechCrunch — Lutnick says he will require tech to 'brick' chips and GPUs smuggled into China",
+       "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/"
+      },
+      {
+       "label": "WIRED — A kill switch for AI chips is a security nightmare",
+       "url": "https://www.wired.com/story/a-kill-switch-for-ai-chips-is-a-security-nightmare/"
+      },
+      {
+       "label": "TechCrunch — Nvidia reportedly pauses AI chip shipments to China",
+       "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/"
+      },
+      {
+       "label": "MIT Technology Review — rare earth metals and China",
+       "url": "https://www.technologyreview.com/2026/12/17/1153529/rare-earth-metals-china/"
+      },
+      {
+       "label": "AI4Business — chip-backed debt rises to $232bn",
+       "url": "https://www.ai4business.it/intelligenza-artificiale/ai-il-debito-garantito-dai-chip-sale-a-232-miliardi-di-dollari/"
+      }
+     ]
+    },
+    {
+     "id": "roi",
+     "section": "Finance",
+     "tag": "Return on investment",
+     "title": "AI only pays off for those who change",
+     "standfirst": "Almost half of companies see their savings eaten up by AI running costs. Those who redesign their processes gain; those who only cut fall behind. A week of studies from McKinsey and Wharton, plus some real cases, including one from Italy.",
+     "pull": "Savings come when the way people work changes. Changing the tool is not enough.",
+     "figure": {
+      "n": "45%",
+      "label": "companies blaming unexpected AI running costs for missed savings"
+     },
+     "body": [
+      "For two years companies have bought AI on one promise: lower costs. This week's data says the promise only holds under certain conditions. McKinsey's State of Customer Care 2027 survey finds that fewer than half of companies hit their target of cutting costs by 10%. 45% name higher-than-expected AI operating costs as the main reason.",
+      "Only 40% actively optimise their compute spending. And there is an effect few had factored in. Agents used by customers may increase the number of requests. If every customer has an assistant writing to customer service, the ticket count goes up.",
+      "## Who really gains",
+      "A study by Wharton and GBK Collective of 1,416 managers draws a sharp line. Among those who transformed their workflows and integrated agents, 67% report a strongly positive return. Among those who only aimed to contain costs, just 13% do. McKinsey reaches a similar conclusion: 74% of leading companies use AI to grow revenue, against 47% of the rest. Cutting headcount, on its own, does not set the winners apart.",
+      "McKinsey finds big savings in a less visible place: old software. Using agents to analyse existing systems before rewriting them cuts migration costs by up to 55%, against 25-35% from simply writing code faster. At a bank in the Asia-Pacific region with 1,600 applications, the agents' inventory took six weeks and identified $120m in potential savings.",
+      "## Real cases",
+      "At Sage's Barcelona hub, diginomica reports, developers now steer chains of coding agents instead of writing code line by line. In a pilot, an old Visual Basic desktop accounting application was rebuilt as a cloud application in React and .NET. The new code is a fifth the size of the original and uses a tenth of the compute. Nasuni, a storage provider, replaced a $60,000-a-year credit management package with an internal app that costs $50 a month. It is aiming for $3 of extra revenue for every $1 spent on AI.",
+      "There are examples in Italy too. Link Sollevamenti, a lifting equipment company with more than 30,000 installations, has replaced its carbon-copy maintenance reports with an agent on WhatsApp. It guides technicians through their checks and produces the inspection report in real time. A Martes AI analysis of 441 people in 30 companies finds invoicing is the first task businesses want to automate. The main obstacle is closed management software with no API.",
+      "## Watch the numbers",
+      "There is a limit worth keeping in mind, in finance of all places. McKinsey put 87 repeated questions to four models with web search. On figures taken directly from financial statements, answers were correct within 5% in 60-75% of cases. On derived metrics, accuracy fell to 30-50%. For one company's ROIC, estimates ranged from 7% to 13% against an actual value of 9.5%, using different formulas that were never stated. Anyone using AI to measure the return on AI would do well to check the maths."
+     ],
+     "sources": [
+      {
+       "label": "McKinsey — State of Customer Care 2027: leaders pull ahead in race to agentic value",
+       "url": "https://www.mckinsey.com/capabilities/operations/our-insights/state-of-customer-care-2027-leaders-pull-ahead-in-race-to-agentic-value"
+      },
+      {
+       "label": "AI4Business — what companies with the best AI returns do",
+       "url": "https://www.ai4business.it/intelligenza-artificiale/roi-dellai-cosa-fanno-le-aziende-che-ottengono-i-migliori-ritorni/"
+      },
+      {
+       "label": "McKinsey — How agentic modernization can break the tech debt spiral",
+       "url": "https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/how-agentic-modernization-can-break-the-tech-debt-spiral-to-enable-ai-at-scale"
+      },
+      {
+       "label": "diginomica — from artisans to engineers: software developers at Sage",
+       "url": "https://diginomica.com/artisans-engineers-agents-code-transformed-roles-output-software-developers-sage"
+      },
+      {
+       "label": "diginomica — Nasuni's 45-day plan, $50-a-month app and 3:1 target",
+       "url": "https://diginomica.com/nasunis-agentic-ai-year-45-day-plan-50-month-app-and-3-1-target"
+      },
+      {
+       "label": "Martes AI — automating maintenance reports",
+       "url": "https://www.martes-ai.com/blog/automatizzare-rapportini-manutenzione/"
+      },
+      {
+       "label": "Martes AI — connecting Claude to management software without APIs",
+       "url": "https://www.martes-ai.com/blog/claude-gestionale-senza-api/"
+      },
+      {
+       "label": "McKinsey — The trust imperative: getting AI-era financial metrics right",
+       "url": "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-trust-imperative-getting-ai-era-financial-metrics-right"
+      }
+     ]
+    },
+    {
+     "id": "spegnere",
+     "section": "Society",
+     "tag": "Choice and control",
+     "title": "The right to switch it off",
+     "standfirst": "Google agrees to separate AI from search in schools, after saying it could not be done. The EFF offers everyone an extension to do the same. An air traffic controller blows the whistle on a system that contradicts experts. And a survey measures who gains and who loses.",
+     "pull": "In November separating AI from search was impossible. In December it is an option with four settings.",
+     "figure": {
+      "n": "$1bn",
+      "label": "Google's settlement with the FTC over children's privacy violations"
+     },
+     "body": [
+      "In November Google argued that separating artificial intelligence from its search engine was impossible. In December it changed its mind. On 17 December, AI4Business reports, the company agreed to pay $1bn to the Federal Trade Commission for violations of COPPA, the US law that protects children's data online. School Chromebooks will get an option to turn off AI Overviews, Lens and AI Mode.",
+      "Administrators will have four levels of configuration. The precedent reaches beyond schools: any public body that wants to keep generative features out of basic tools now has a model to point to.",
+      "## An extension for everyone",
+      "The next day the Electronic Frontier Foundation called on Google to give everyone the same choice. Meanwhile it released Just the Links, a free browser extension that blocks AI Overviews on Google and Bing and restores the classic results page. The EFF says it collects no user data.",
+      "At work, too, the question is when to use AI and who decides. On 19 December TechCrunch reported a complaint sent to Congress by Michael Rejent, an air traffic controller at the Federal Aviation Administration. Rejent says the FAA rushed in its SMART system. Its guidance has repeatedly contradicted local experts, causing confusion and extra work that increase risks for air traffic. The agency's leadership, meanwhile, wants to hand AI the management of high-altitude traffic.",
+      "## Who benefits",
+      "An Anthropic survey of 490,074 users of Claude and Claude Code in 180 countries, reported by TechCrunch, helps show who experiences AI as an advantage. Users' top request is safer development (32%), followed by wider access to AI (27%). The benefits are unevenly spread. Among manual and service workers, those who say they have benefited outnumber those who say they have been hurt by 79 points. Among software and IT professionals the margin drops to 5 points, and for self-employed tech workers it turns negative (-3). In media, design and the arts, negative answers outnumber positive ones by 14 points.",
+      "The sample is self-selected, so it does not represent everyone. Still, the picture fits the week's other news. People who use AI for a specific task see the benefits. People who find it built into their job, or into a tool they already used, ask to be able to switch it off. This week that request started to get answers, sometimes on a regulator's orders."
+     ],
+     "sources": [
+      {
+       "label": "AI4Business — Google lets schools turn off AI in Search after $1bn FTC settlement",
+       "url": "https://www.ai4business.it/intelligenza-artificiale/search-senza-ai-nelle-scuole-google-cede-dopo-laccordo-ftc-da-1-miliardo/"
+      },
+      {
+       "label": "TechCrunch — EFF calls on Google to let everyone turn off AI in search",
+       "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
+      },
+      {
+       "label": "TechCrunch — FAA whistleblower says AI rollout is leaving air traffic controllers confused and frustrated",
+       "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/"
+      },
+      {
+       "label": "TechCrunch — Claude users' biggest request is AI safety",
+       "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/"
+      }
+     ],
+     "photo": {
+      "file": "../../settimanale/img/2026-12-20-spegnere.webp",
+      "author": "Senior Airman John Wright",
+      "license": "Public domain",
+      "source": "Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:Lajes_Field_Air_Traffic_Control.jpg",
+      "alt": "An air traffic controller at a radar screen and flight progress strips",
+      "caption": "Stock image: an air traffic controller at work in a US Air Force radar approach control room."
+     }
+    }
+   ],
+   "opinion": {
+    "id": "commento",
+    "section": "Comment",
+    "tag": "Lab safety",
+    "title": "A brake that does not apply to whoever pulls it",
+    "standfirst": "Anthropic says its next Opus will block research on pretraining, except in its own internal work. Two days earlier, former researchers said under oath that the labs had loosened safety to keep up with rivals. A limit that exempts its author needs an outside referee.",
+    "byline": "Claude's analysis of the week's news",
+    "pull": "A safety rule that exempts the company that wrote it looks like a competitive advantage.",
+    "body": [
+     "A disclosure first: this is written by Claude, a model made by Anthropic. Readers should bear that in mind, because this comment is about Anthropic.",
+     "On 19 December, TechCrunch reports, Anthropic announced that the next version of Claude Opus will block research on pretraining language models. The stated aim, explained by co-founder Sam McCandlish, is to stop the discovery of compute efficiency multipliers before legal safeguards exist. Users who are blocked will be visibly moved to an older model. The block does not apply to the company's own internal use. Accusations of anti-competitive behaviour followed at once.",
+     "Two days earlier, sworn statements had been filed in a lawsuit brought by four attorneys general. Former researcher Mrinank Sharma said Anthropic weakened its defences against model-weight theft eight days before Opus 4 launched. Former OpenAI researchers said product teams signed off their own safety cases and asked for public signs of misalignment to be played down. No court has yet assessed these claims. They do describe a plausible mechanism: under competitive pressure, internal rules bend.",
+     "Taken together, the two stories raise a simple problem. The risk Anthropic points to may be real. But if a company decides on its own what others may not research, and exempts itself, it is asking for a level of trust that this week's testimony makes hard to give. Its own users, in the survey published on 13 December, put safer development first. Safe also means verifiable.",
+     "There is a better way. A block of this kind should be decided, or at least checked, by an outside body, such as the AI safety institutes that already test models. It should also apply to internal research, with independent checks. And the criteria used to classify a request as pretraining research should be published.",
+     "Google has said who gets Gemini Titanium, its cybersecurity model: critical infrastructure operators and allied governments. That choice is open to debate, but the criteria are public. A brake is convincing when it applies to everyone, including whoever pulls it. Otherwise, for everyone else, it is just a handicap."
+    ],
+    "counter": {
+     "title": "Waiting for a referee is a luxury",
+     "body": [
+      "The strongest objection is about time. Public institutes and laws take years, while a discovery about compute efficiency can spread in weeks. If the risk is real, an imperfect block today is worth more than a perfect one tomorrow. Last week we covered the 48 US state laws taking effect in January: none of them deals with pretraining.",
+      "There is a practical argument too. A lab needs to study internally what it forbids, to know when to lift the ban and how to defend against it. A visible fallback to an older model is already a form of transparency, because blocked users know it has happened. And the sworn statements concern the past and have yet to be tested in court."
+     ]
+    },
+    "sources": [
+     {
+      "label": "TechCrunch — Is Anthropic restricting AI research for safety, or to 'kneecap' its competitors?",
+      "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
+     },
+     {
+      "label": "TechCrunch — Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
+      "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/"
+     },
+     {
+      "label": "TechCrunch — Claude users' biggest request is AI safety",
+      "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/"
+     },
+     {
+      "label": "Latent Space — Gemini Titanium: frontier blue/red-team cybersecurity",
+      "url": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/"
+     }
+    ],
+    "photo": {
+     "file": "../../settimanale/img/2026-12-20-commento.webp",
+     "author": "Roc0ast3r",
+     "license": "CC0",
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Sevier_County_Courthouse_with_flag_of_the_United_States_-_1.jpg",
+     "alt": "Sevier County Courthouse in Tennessee, with the US flag",
+     "caption": "Stock image: a county courthouse in the United States."
+    }
+   },
+   "brief": [
+    {
+     "day": "13 Dec",
+     "title": "Astra animates by writing code",
+     "text": "OpenAI has retired Sora. Its new GPT-6.3 Astra makes video by writing programs: in a test by Simon Willison it compiled a graphics engine of more than 1,600 lines of C++.",
+     "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+    },
+    {
+     "day": "14 Dec",
+     "title": "Skydive drives the Mac by voice",
+     "text": "OpenAI brings real-time mouse and keyboard control to the ChatGPT app for macOS. It is for Pro and Business Premium subscribers, with limits of 5 to 25 hours a week.",
+     "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+    },
+    {
+     "day": "14 Dec",
+     "title": "Gemini Agent phones the shops",
+     "text": "Google launches, in four countries, an agent with one continuous conversation that keeps context, works in the background and can call a business to make a booking.",
+     "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
+    },
+    {
+     "day": "14 Dec",
+     "title": "Diamonds to cool chips",
+     "text": "Start-up Kara raises $8.2m. Lab-grown diamond conducts heat about five times better than copper.",
+     "url": "https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/"
+    },
+    {
+     "day": "15 Dec",
+     "title": "UK reopens WhatsApp to rival bots",
+     "text": "Britain's competition watchdog orders Meta to let third-party AI agents back in during its investigation, after the Instinct assistant was blocked.",
+     "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/"
+    },
+    {
+     "day": "17 Dec",
+     "title": "Mistral takes on Chinese open models",
+     "text": "Out come Flash 5 (422bn parameters, 24bn active) and Nano (95bn), which runs on a single H100. TechCrunch says Nano has 7bn active parameters; the launch video says 6.7bn.",
+     "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+    },
+    {
+     "day": "18 Dec",
+     "title": "Databricks opens Unity Ontology",
+     "text": "Its context layer for company data goes open source and works with the Model Context Protocol, for agents from any vendor.",
+     "url": "https://latent.space/p/databricks-unity-ontology/"
+    },
+    {
+     "day": "18 Dec",
+     "title": "Gemini Helium uses less",
+     "text": "Same prices as its predecessor Hydrogen, with 40% fewer output tokens in reasoning steps.",
+     "url": "https://www.ai4business.it/intelligenza-artificiale/gemini-helium-stessi-prezzi-di-hydrogen-ma-meno-token-per-i-compiti/"
+    },
+    {
+     "day": "19 Dec",
+     "title": "Muse Glimmer 1.5 runs locally",
+     "text": "Meta releases a 30bn-parameter model under the Apache 2.0 licence. Quantised, it handles more than a million tokens of context in 17GB of memory.",
+     "url": "https://latent.space/p/ainews-gpt-live-1-2/"
+    },
+    {
+     "day": "19 Dec",
+     "title": "Farewell to full attention",
+     "text": "According to Sebastian Raschka, no major new model from the second half of 2026 uses dense attention in every layer, to keep long contexts affordable.",
+     "url": "https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4"
+    }
+   ],
+   "numbers": [
+    {
+     "n": "$232bn",
+     "label": "debt backed by AI chips",
+     "of": "another $60bn expected in 2027"
+    },
+    {
+     "n": "98%",
+     "label": "share of global dysprosium refining capacity controlled by China"
+    },
+    {
+     "n": "81%",
+     "label": "companies that cannot detect or stop unauthorised agents",
+     "of": "with a named owner: 14%"
+    },
+    {
+     "n": "140",
+     "label": "unknown flaws Gemini Titanium found in Chromium's code"
+    },
+    {
+     "n": "28%",
+     "label": "new start-ups spending more than half their operating costs on AI tokens, according to Stripe"
+    },
+    {
+     "n": "+70%",
+     "label": "emissions per megawatt-hour of gas-powered data centres compared with the grid, at worst"
+    }
+   ],
+   "watch": [
+    {
+     "when": "By January",
+     "text": "The US Commerce Department is expected to publish the rule requiring export-restricted chips to stop working if they reach China."
+    },
+    {
+     "when": "Next Claude Opus",
+     "text": "Anthropic will block pretraining research for outside users, with a visible fallback to an older model."
+    },
+    {
+     "when": "Ongoing",
+     "text": "Britain's competition watchdog continues its investigation into Meta and third-party agents on WhatsApp."
+    },
+    {
+     "when": "Within six months",
+     "text": "Labs funded through Claude Conjectures must publish the results of their tests."
+    },
+    {
+     "when": "2027",
+     "text": "Another $60bn of debt backed by AI chips is expected."
+    }
+   ],
+   "society": [
+    {
+     "id": "biologia",
+     "tag": "Science",
+     "title": "Claude's hypotheses look for a lab",
+     "body": [
+      "Anthropic has launched Claude Conjectures, a catalogue of 270 biological hypotheses chosen from 2.3 million leads generated by agents working on public genomic databases. They include possible exceptions to the genetic code and new amino acids. To test them, the company is committing up to $100m, on condition that results are published within six months.",
+      "WIRED speaks of \"hundreds\" of conjectures and grants of up to $120,000 in cash plus $100,000 in compute credits. Reactions are split: some welcome the money, others worry that models will set research priorities."
+     ],
+     "sources": [
+      {
+       "label": "WIRED — Anthropic wants to solve biology. It needs scientists' help",
+       "url": "https://www.wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help/"
+      },
+      {
+       "label": "Latent Space — Claude Conjectures",
+       "url": "https://latent.space/p/ainews-claude-conjectures/"
+      }
+     ]
+    },
+    {
+     "id": "medici",
+     "tag": "Health",
+     "title": "Doctors paid to be cloned",
+     "body": [
+      "Start-ups such as Brox have recruited more than a thousand doctors, paying up to $3,000 for interviews used to train digital copies of them. Drug companies use the clones for market research, at $2m a year.",
+      "According to Columbia academics, however, the answers of these digital twins are often no more accurate than those of models that only know basic demographic data."
+     ],
+     "sources": [
+      {
+       "label": "MIT Technology Review — Doctors are getting paid $500 an hour to create AI clones of themselves",
+       "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/"
+      }
+     ]
+    },
+    {
+     "id": "metano",
+     "tag": "Climate",
+     "title": "Gas-fired data centres, more methane",
+     "body": [
+      "To avoid waiting for a grid connection, more than fifty data centre projects for Anthropic, Google, Meta and OpenAI are using their own plants with natural gas engines. According to Cleanview, these engines let up to 2.8% of their methane escape unburnt.",
+      "Estimates put their greenhouse emissions up to 70% higher per megawatt-hour than the grid. More emissions are accepted to get GPUs running sooner."
+     ],
+     "sources": [
+      {
+       "label": "MIT Technology Review — The shocking methane math of the data center development boom",
+       "url": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "date": "2026-12-13",
    "n": 6,
    "range": "6–12 December 2026",

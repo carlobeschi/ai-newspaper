@@ -1,43 +1,76 @@
-# ai-newspaper
+# The AI Newspaper
 
-Web view over PierG AI newsletter :-)
+## Sometimes I'd rather browse a newspaper than read an email.
 
-I giornali dell'AI di Carlo, generati da Claude a partire dalla newsletter *Daily Brief* di PierG, pubblicati con GitHub Pages.
+Piergiorgio Grossi (PierG), someone I've been following on LinkedIn for quite some time, had put together a daily newsletter about AI for his own consumption.
 
-| Percorso | Cosa contiene |
-|---|---|
-| `index.html` | Pagina d'ingresso con i link ai giornali |
-| `quotidiano/` | **Il Quotidiano dell'AI**: `index.html`, `data/issues.json` (edizioni, la più recente per prima), `img/<data>.webp` (foto di apertura) |
-| `settimanale/` | **Il Settimanale dell'AI**: `index.html`, `data/issues.json` (numeri, il più recente per primo), `img/<data>-<pezzo>.webp` |
-| `scripts/foto.py` | Immagine d'apertura: foto con licenza libera da Wikimedia Commons, poi Pexels (se c'è `PEXELS_API_KEY`), poi un poster generato nel colore del giorno. Le regole per la routine sono in `scripts/FOTO.md`, insieme alle linee guida Better Images of AI per foto, poster e prompt Midjourney |
-| `scripts/feeds.py` | Genera i feed RSS `quotidiano/feed.xml`, `settimanale/feed.xml` e le versioni inglesi `en/quotidiano/feed.xml`, `en/settimanale/feed.xml` (lo lancia la GitHub Action `feeds.yml` a ogni nuova edizione) |
-| `scripts/check.py` | Controlla i quattro `data/issues.json`: JSON valido, campi obbligatori, date uniche e dalla più recente, immagini esistenti, numeri del Settimanale presenti in entrambe le lingue (lo lancia la GitHub Action `check.yml`) |
-| `scripts/check_parser.py` | Controlla con node che `feeds.py` e `quotidiano/index.html` leggano il markdown delle edizioni allo stesso modo (lo lancia `check.yml`) |
-| `scripts/en_settimanale.py` | Costruisce `en/settimanale/index.html` da `settimanale/index.html`: si modifica solo la pagina italiana, poi si lancia lo script (`check.yml` controlla che siano allineate) |
-| `scripts/pagine.py` | Scrive `settimanale/numero/<data>/` (e la versione inglese): una pagina statica per numero, con titolo e copertina per le anteprime dei link. La lancia `feeds.yml` |
-| `*/img/og.png`, `og.png` | Immagini di anteprima per i link condivisi (WhatsApp, social) |
+One day he asked whether anyone else would be interested in trying it out.
 
-## Aggiornamento
+I said yes.
 
-Il Quotidiano (italiano e inglese) è uscito dal 5 novembre al 4 dicembre 2026 ed è ora un archivio congelato: l'attività pianificata che aggiungeva un'edizione ogni mattina è disattivata (per riattivarlo basta riaccenderla). I dati in `quotidiano/` e `en/quotidiano/` restano: la home e il Settimanale li leggono. Vedi [MEMO.md](MEMO.md).
+I spent a few days reading it, exchanging messages with him and sharing some feedback. And then I started wondering what his *Daily Brief* might look like as the front page of a newspaper.
 
-Ogni domenica un'attività pianificata di Claude scrive il nuovo numero del Settimanale (italiano e inglese) a partire dalle newsletter della settimana e fa commit su `main`. Il campo facoltativo `note` = `{"body": ["paragrafo", ...]}` è «La nota di Carlo» sotto la copertina: la scrive Carlo, mai Claude. Per il numero di domenica Carlo può scriverla in `settimanale/nota.md`, che la routine copia nel numero e poi svuota. GitHub Pages pubblica il sito dalla radice di `main`.
+I was also having quite a bit of fun building things with Claude at the time.
 
-Prima di ogni commit dei dati lanciare `python3 scripts/check.py` e `python3 scripts/pagine.py`: se segnala problemi, correggerli prima di pubblicare.
+So I made one.
 
-Formato di un'edizione:
+### Il Quotidiano dell'AI
 
-```json
-{"date": "YYYY-MM-DD", "markdown": "...", "photo": {"file": "img/YYYY-MM-DD.webp", "author": "...", "license": "...", "source": "Wikimedia Commons", "page": "...", "alt": "...", "caption": "Immagine di repertorio: ..."}}
-```
+[![Il Quotidiano dell'AI, 4 December 2026. A blue and orange front page on post-quantum cryptography.](docs/images/daily.jpg)](https://carlobeschi.github.io/ai-newspaper/quotidiano/)
 
-Il Settimanale ha lo stesso schema (`settimanale/data/issues.json`). Sotto il commento, il campo facoltativo `opinion.counter` = `{"title": "...", "body": ["paragrafo", ...]}` diventa il riquadro «Un'altra lettura»: l'obiezione più forte alla tesi del commento. Nelle brevi la testata viene ricavata dall'url; per forzarla, aggiungere `"source": "Nome testata"`.
+A little experiment in editorial design, typography, visual hierarchy and the pleasure of browsing.
 
-I due giornali si leggono a vicenda: il Quotidiano segnala le notizie riprese dal Settimanale, il Settimanale rimanda alle notizie del Quotidiano da cui nasce (confrontando gli url delle fonti).
+A different colour for each day of the week.
 
-## Anteprima locale
+[Browse the daily archive in Italian](https://carlobeschi.github.io/ai-newspaper/quotidiano/) · [English](https://carlobeschi.github.io/ai-newspaper/en/quotidiano/)
 
-```sh
-python3 -m http.server 8000
-# poi apri http://localhost:8000/quotidiano/
-```
+### Il Settimanale dell'AI
+
+I've always liked *The Guardian Weekly*. The selection of stories, the covers, the opportunity to take a little distance from the daily news cycle.
+
+What if we did something similar with a week's worth of PierG's newsletters?
+
+<p>
+  <a href="https://carlobeschi.github.io/ai-newspaper/settimanale/numero/2026-11-22/"><img src="docs/images/weekly-03.jpg" width="49%" alt="Issue 3, 22 November 2026. Le porte si chiudono agli agenti"></a>
+  <a href="https://carlobeschi.github.io/ai-newspaper/settimanale/numero/2026-11-29/"><img src="docs/images/weekly-04.jpg" width="49%" alt="Issue 4, 29 November 2026. Chi rilegge il codice degli agenti"></a>
+</p>
+
+Every Sunday, Claude goes back through the week's newsletters, identifies recurring themes and puts together a weekly edition, with a cover story, three features and a selection of shorter pieces.
+
+I also experimented with Midjourney to illustrate some of the stories.
+
+[Read the weekly in Italian](https://carlobeschi.github.io/ai-newspaper/settimanale/) · [English](https://carlobeschi.github.io/ai-newspaper/en/settimanale/)
+
+## Just because we can…
+
+At some point I found myself running two newspapers, in two languages.
+
+Building things has become remarkably cheap. Deciding what's worth building, and what's worth keeping alive, is another matter.
+
+I [stopped publishing the daily edition](MEMO.en.md) after a month. The archive is still there.
+
+The weekly has been a more interesting experiment in selection, synthesis and editorial judgement.
+
+There's also a rather personal question I've been exploring along the way.
+
+**Which bits do I still want to do myself?**
+
+Spending fifteen minutes playing with Midjourney to find the right illustration for a cover, for example.
+
+I quite enjoy that.
+
+## Credits
+
+- **PierG** — the original *Daily Brief* newsletter, on which both publications are based.
+- **Claude** — software development, automated production and editorial synthesis.
+- **Me** — the idea, the experiments, the editorial and design choices, and the occasional personal note.
+
+[More about how the newspapers are made](https://carlobeschi.github.io/ai-newspaper/en/chi-siamo/)
+
+## Under the hood
+
+- [Project structure](docs/maintenance.md#struttura)
+- [Editorial workflow](docs/maintenance.md#flusso-editoriale)
+- [Images and attribution](docs/maintenance.md#immagini-e-attribuzione)
+- [Publishing and automation](docs/maintenance.md#pubblicazione-e-automazione)
+- [Running locally](docs/maintenance.md#anteprima-locale)
